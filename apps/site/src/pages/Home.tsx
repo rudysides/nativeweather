@@ -73,7 +73,7 @@ const HomePage = () => {
 				{/* <img src={windowsIcon} width="60" height="60" alt="Windows icon" /> */}
 			</div>
 			<div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm">
-				<a href="mailto:[REPLACE-WITH-SUPPORT-EMAIL]" className="hover:underline">
+				<a href="mailto:support@nativeweather.app" className="hover:underline">
 					Contact support
 				</a>
 				<Text className="text-left opacity-40">|</Text>

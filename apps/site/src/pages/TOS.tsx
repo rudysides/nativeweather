@@ -103,8 +103,8 @@ const TOSPage = () => {
 				<Section title="10. Contact">
 					<Text as="p" className="text-left">
 						Questions about these Terms can be sent to the Service operator at{' '}
-						<a className="underline underline-offset-4" href="mailto:[REPLACE-WITH-SUPPORT-EMAIL]">
-							[REPLACE-WITH-SUPPORT-EMAIL]
+						<a className="underline underline-offset-4" href="mailto:support@nativeweather.app">
+							support@nativeweather.app
 						</a>
 						.
 					</Text>

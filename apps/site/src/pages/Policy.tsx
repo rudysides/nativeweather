@@ -109,8 +109,8 @@ const PolicyPage = () => {
 						date. Questions or privacy requests can be sent to:
 					</Text>
 					<Text as="p" className="text-left">
-						<a className="underline underline-offset-4" href="mailto:[REPLACE-WITH-PRIVACY-EMAIL]">
-							[REPLACE-WITH-PRIVACY-EMAIL]
+						<a className="underline underline-offset-4" href="mailto:support@nativeweather.app">
+							support@nativeweather.app
 						</a>
 					</Text>
 				</Section>
