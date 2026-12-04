@@ -5,14 +5,14 @@ interface __BaseEnv_Env {
 	WEATHER_API_KEY: string;
 	EMAILJS_PUBLIC_KEY: string;
 	EMAILJS_PRIVATE_KEY: string;
-	EMAILJS_SERVICE_ID: "service_vokedf9";
-	EMAILJS_TEMPLATE_ID: "template_tix3tiv";
-	FEEDBACK_EMAIL: "support@nativeweather.app";
+	EMAILJS_SERVICE_ID: 'service_vokedf9';
+	EMAILJS_TEMPLATE_ID: 'template_tix3tiv';
+	FEEDBACK_EMAIL: 'support@nativeweather.app';
 	FEEDBACK_RATE_LIMITER: RateLimit;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
-		mainModule: typeof import("./src/index");
+		mainModule: typeof import('./src/index');
 	}
 	interface Env extends __BaseEnv_Env {}
 }
@@ -21,7 +21,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "WEATHER_API_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, 'WEATHER_API_KEY'>> {}
 }
 
 // Begin runtime types
@@ -112,7 +112,7 @@ declare abstract class WorkerGlobalScope extends EventTarget<WorkerGlobalScopeEv
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/console)
  */
 interface Console {
-	'assert'(condition?: boolean, ...data: any[]): void;
+	assert(condition?: boolean, ...data: any[]): void;
 	/**
 	 * The **`console.clear()`** static method clears the console if possible.
 	 *
