@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Text as NativeText, type TextProps as NativeTextProps } from 'react-native';
 
-export type TextType =
+type TextType =
 	| 'screentitle'
 	| 'herotitle'
 	| 'display'

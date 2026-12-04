@@ -60,7 +60,7 @@ const languages: Record<string, LanguageOption> = {
 
 export type SettingOptionKey = 'theme' | 'language' | 'temperature' | 'units' | 'aqi';
 
-export const settingOptions: Record<SettingOptionKey, SettingOption> = {
+const settingOptions: Record<SettingOptionKey, SettingOption> = {
 	theme: {
 		storageKey: 'currentTheme',
 		titleKey: 'theme.title',

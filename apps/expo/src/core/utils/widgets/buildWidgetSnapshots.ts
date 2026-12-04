@@ -1,31 +1,12 @@
 import type { NormalizedData, OpenMeteoAQI } from '@nativeweather/types';
 import { formatTemperature } from '../formatting/formatTemperature';
 import { getAirQualityLevel } from '../mappings/airQuality';
-import type { AirQualityLevel } from '../mappings/airQuality';
 import { getConditionLabelKey } from '../mappings/conditionLabel';
 import { getLandscapeKey } from '../mappings/landscapeColors';
-import type { LandscapeKey } from '../mappings/landscapeColors';
 
 export interface WidgetPreferences {
 	currentTemp: string;
 	currentAQI: string;
-}
-
-export interface LocalWidgetSnapshot {
-	city: string;
-	region: string;
-	temperature: string;
-	minTemperature: string;
-	maxTemperature: string;
-	conditionKey: string;
-	code: number;
-	isDay: 0 | 1;
-	landscape: LandscapeKey | null;
-}
-
-export interface AirQualityWidgetSnapshot {
-	aqi: number;
-	pollutants: { label: string; value: number; level: AirQualityLevel }[];
 }
 
 export const buildLocalWidgetSnapshot = (weather: NormalizedData, { currentTemp }: WidgetPreferences) => {

@@ -1,4 +1,4 @@
-export type AlertSeverityLevel = 'fair' | 'moderate' | 'unhealthy';
+type AlertSeverityLevel = 'fair' | 'moderate' | 'unhealthy';
 
 const severityLevels: Record<string, AlertSeverityLevel> = {
 	Moderate: 'moderate',

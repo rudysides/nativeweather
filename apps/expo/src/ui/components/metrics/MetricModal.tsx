@@ -22,7 +22,7 @@ interface ContentSection {
 	content: ReactNode;
 }
 
-export type MetricSection = TextSection | ValuesSection | ContentSection;
+type MetricSection = TextSection | ValuesSection | ContentSection;
 
 interface SectionBodyProps {
 	section: MetricSection;

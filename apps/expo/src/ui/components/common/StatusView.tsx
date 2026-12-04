@@ -4,7 +4,7 @@ import { ErrorIcon } from '../icons/ui/ErrorIcon';
 import { NotFoundIcon } from '../icons/ui/NotFoundIcon';
 import { Text } from './Text';
 
-export type StatusIcon = 'notfound' | 'error';
+type StatusIcon = 'notfound' | 'error';
 
 interface StatusViewProps {
 	icon: StatusIcon;
