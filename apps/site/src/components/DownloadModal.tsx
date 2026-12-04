@@ -2,10 +2,9 @@ import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Text } from './Text';
 
-// Bump with each release, together with the .dmg in public/downloads.
-const VERSION = '2.1.2';
-const DMG_URL = `/downloads/NativeWeather_${VERSION}_aarch64.dmg`;
-const COMMAND = 'xattr -cr /Applications/NativeWeather.app';
+const version = '2.1.2';
+const dmgUrl = `/downloads/NativeWeather_${version}_aarch64.dmg`;
+const installCommand = 'xattr -cr /Applications/NativeWeather.app';
 
 interface DownloadModalProps {
 	open: boolean;
@@ -25,7 +24,7 @@ export const DownloadModal = ({ open, onClose }: DownloadModalProps) => {
 
 	const copy = async () => {
 		try {
-			await navigator.clipboard.writeText(COMMAND);
+			await navigator.clipboard.writeText(installCommand);
 			setCopied(true);
 			setTimeout(() => setCopied(false), 2000);
 		} catch {
@@ -37,12 +36,12 @@ export const DownloadModal = ({ open, onClose }: DownloadModalProps) => {
 		<dialog
 			ref={dialogRef}
 			onClose={onClose}
-			onClick={(e) => e.target === dialogRef.current && onClose()}
+			onClick={(event) => event.target === dialogRef.current && onClose()}
 			className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-card-background p-6 text-black backdrop:bg-black/50 dark:text-white"
 		>
 			<div className="flex flex-col gap-4">
 				<Text as="h2" className="text-xl font-semibold">
-					NativeWeather {VERSION} for macOS
+					NativeWeather {version} for macOS
 				</Text>
 				<Text as="p" className="text-left text-sm text-zinc-600 dark:text-zinc-300">
 					NativeWeather for macOS (Apple Silicon) isn&apos;t notarized yet. Open the .dmg, drag NativeWeather to
@@ -50,7 +49,7 @@ export const DownloadModal = ({ open, onClose }: DownloadModalProps) => {
 					and choose Open.
 				</Text>
 				<div className="flex items-center justify-between gap-2 rounded-xl bg-zinc-100 p-3 dark:bg-black/40">
-					<code className="overflow-x-auto text-xs whitespace-nowrap">{COMMAND}</code>
+					<code className="overflow-x-auto text-xs whitespace-nowrap">{installCommand}</code>
 					<button
 						type="button"
 						onClick={copy}
@@ -69,7 +68,7 @@ export const DownloadModal = ({ open, onClose }: DownloadModalProps) => {
 						Close
 					</button>
 					<a
-						href={DMG_URL}
+						href={dmgUrl}
 						download
 						onClick={onClose}
 						className="flex-1 rounded-full bg-primary-blue px-4 py-2 text-center text-sm font-semibold text-white hover:bg-primary-blue/90"

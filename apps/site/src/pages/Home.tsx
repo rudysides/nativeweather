@@ -11,7 +11,7 @@ import { PlatformCard } from '../components/PlatformCard';
 import { Separator } from '../components/Separator';
 import { Text } from '../components/Text';
 
-const YEAR = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
 const HomePage = () => {
 	const [downloadOpen, setDownloadOpen] = useState(false);
@@ -70,7 +70,6 @@ const HomePage = () => {
 					onAction={() => setDownloadOpen(true)}
 					iconClassName="dark:invert"
 				/>
-				{/* <img src={windowsIcon} width="60" height="60" alt="Windows icon" /> */}
 			</div>
 			<div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm">
 				<a href="mailto:support@nativeweather.app" className="hover:underline">
@@ -86,7 +85,7 @@ const HomePage = () => {
 				</Link>
 			</div>
 			<Text as="p" className="text-sm opacity-60">
-				© {YEAR}{' '}
+				© {currentYear}{' '}
 				<a href="https://bitwebs.pages.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
 					bitwebs
 				</a>
