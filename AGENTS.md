@@ -25,6 +25,7 @@
 ## Code Quality
 
 - Use TypeScript for application code.
+- Follow the code style in `.claude/skills/nativeweather-style/SKILL.md` (no comments, no `let`, camelCase constants, minimal types).
 - Keep implementations simple and cross-platform.
 - Run lint and type checks after changes.
 - Avoid unnecessary dependencies, duplicated configuration, and platform-specific code unless required.
