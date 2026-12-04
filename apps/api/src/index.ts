@@ -1,47 +1,43 @@
-const WEATHER_API_BASE_URL = 'https://api.weatherapi.com/v1';
-const AIR_QUALITY_API_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
-const FEEDBACK_TYPES = new Set(['bug', 'feature', 'message', 'question']);
-const FEEDBACK_MAX_MESSAGE_LENGTH = 5000;
-const EMAILJS_URL = 'https://api.emailjs.com/api/v1.0/email/send';
-const CORS_HEADERS = {
+const weatherApiBaseUrl = 'https://api.weatherapi.com/v1';
+const airQualityApiUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality';
+const feedbackTypes = new Set(['bug', 'feature', 'message', 'question']);
+const feedbackMaxMessageLength = 5000;
+const emailJsUrl = 'https://api.emailjs.com/api/v1.0/email/send';
+const corsHeaders = {
 	'Access-Control-Allow-Origin': '*',
 	'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 	'Access-Control-Allow-Headers': 'Content-Type',
 };
 
+const route = async (request: Request, env: Env) => {
+	const url = new URL(request.url);
+
+	if (url.pathname === '/favicon.ico') return new Response(null, { status: 204 });
+	if (url.pathname === '/forecast.json') return fetchForecast(url.searchParams, env);
+	if (url.pathname === '/search.json') return fetchLocation(url.searchParams, env);
+	if (url.pathname === '/air-quality') return fetchAirQuality(url.searchParams);
+	if (url.pathname === '/weather') return fetchWeather(url.searchParams, env);
+	if (url.pathname === '/feedback' && request.method === 'POST') return sendFeedback(request, env);
+
+	return Response.json({ error: 'Not found' }, { status: 404 });
+};
+
 export default {
-	async fetch(request: Request, env: Env): Promise<Response> {
+	fetch: async (request: Request, env: Env) => {
 		if (request.method === 'OPTIONS') {
-			return new Response(null, { status: 204, headers: CORS_HEADERS });
+			return new Response(null, { status: 204, headers: corsHeaders });
 		}
 
-		const url = new URL(request.url);
-		let response: Response;
-
-		if (url.pathname === '/favicon.ico') {
-			response = new Response(null, { status: 204 });
-		} else if (url.pathname === '/forecast.json') {
-			response = await fetchForecast(url.searchParams, env);
-		} else if (url.pathname === '/search.json') {
-			response = await fetchLocation(url.searchParams, env);
-		} else if (url.pathname === '/air-quality') {
-			response = await fetchAirQuality(url.searchParams);
-		} else if (url.pathname === '/weather') {
-			response = await fetchWeather(url.searchParams, env);
-		} else if (url.pathname === '/feedback' && request.method === 'POST') {
-			response = await sendFeedback(request, env);
-		} else {
-			response = Response.json({ error: 'Not found' }, { status: 404 });
-		}
+		const response = await route(request, env);
 
 		return withCorsHeaders(response);
 	},
 } satisfies ExportedHandler<Env>;
 
-const withCorsHeaders = (response: Response): Response => {
+const withCorsHeaders = (response: Response) => {
 	const headers = new Headers(response.headers);
 
-	for (const [key, value] of Object.entries(CORS_HEADERS)) {
+	for (const [key, value] of Object.entries(corsHeaders)) {
 		headers.set(key, value);
 	}
 
@@ -52,7 +48,7 @@ const withCorsHeaders = (response: Response): Response => {
 	});
 };
 
-const fetchForecast = async (params: URLSearchParams, env: Env): Promise<Response> => {
+const fetchForecast = async (params: URLSearchParams, env: Env) => {
 	const query = params.get('q');
 
 	if (!query) {
@@ -60,7 +56,7 @@ const fetchForecast = async (params: URLSearchParams, env: Env): Promise<Respons
 	}
 
 	try {
-		const weatherUrl = `${WEATHER_API_BASE_URL}/forecast.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(query)}&days=7&aqi=no&alerts=yes`;
+		const weatherUrl = `${weatherApiBaseUrl}/forecast.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(query)}&days=7&aqi=no&alerts=yes`;
 
 		const response = await fetch(weatherUrl);
 
@@ -81,9 +77,9 @@ const fetchForecast = async (params: URLSearchParams, env: Env): Promise<Respons
 	}
 };
 
-const fetchLocation = async (params: URLSearchParams, env: Env): Promise<Response> => {
+const fetchLocation = async (params: URLSearchParams, env: Env) => {
 	const searchedLocation = params.get('q');
-	const locationUrl = `${WEATHER_API_BASE_URL}/search.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(searchedLocation ?? '')}`;
+	const locationUrl = `${weatherApiBaseUrl}/search.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(searchedLocation ?? '')}`;
 
 	try {
 		if (!searchedLocation) {
@@ -109,10 +105,10 @@ const fetchLocation = async (params: URLSearchParams, env: Env): Promise<Respons
 	}
 };
 
-const fetchAirQuality = async (params: URLSearchParams): Promise<Response> => {
+const fetchAirQuality = async (params: URLSearchParams) => {
 	const lat = params.get('lat');
 	const lon = params.get('lon');
-	const airQualityUrl = `${AIR_QUALITY_API_URL}?latitude=${lat}&longitude=${lon}&current=european_aqi,us_aqi,pm10,pm2_5,ozone,nitrogen_dioxide,carbon_monoxide`;
+	const airQualityUrl = `${airQualityApiUrl}?latitude=${lat}&longitude=${lon}&current=european_aqi,us_aqi,pm10,pm2_5,ozone,nitrogen_dioxide,carbon_monoxide`;
 
 	try {
 		if (!lat || !lon) {
@@ -134,7 +130,7 @@ const fetchAirQuality = async (params: URLSearchParams): Promise<Response> => {
 	}
 };
 
-const fetchWeather = async (params: URLSearchParams, env: Env): Promise<Response> => {
+const fetchWeather = async (params: URLSearchParams, env: Env) => {
 	const query = params.get('q');
 
 	if (!query) {
@@ -142,7 +138,7 @@ const fetchWeather = async (params: URLSearchParams, env: Env): Promise<Response
 	}
 
 	try {
-		const weatherUrl = `${WEATHER_API_BASE_URL}/forecast.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(query)}&days=7&aqi=no&alerts=yes`;
+		const weatherUrl = `${weatherApiBaseUrl}/forecast.json?key=${env.WEATHER_API_KEY}&q=${encodeURIComponent(query)}&days=7&aqi=no&alerts=yes`;
 
 		const weatherResponse = await fetch(weatherUrl);
 
@@ -150,9 +146,7 @@ const fetchWeather = async (params: URLSearchParams, env: Env): Promise<Response
 			return await weatherApiError(weatherResponse);
 		}
 
-		const weatherData = (await weatherResponse.json()) as {
-			location: { lat: number; lon: number };
-		};
+		const weatherData: { location: { lat: number; lon: number } } = await weatherResponse.json();
 
 		if (!weatherData) {
 			throw new Error('City not found');
@@ -164,9 +158,7 @@ const fetchWeather = async (params: URLSearchParams, env: Env): Promise<Response
 				lon: String(weatherData.location.lon),
 			})
 		);
-		const airQualityData = (await airQualityResponse.json()) as {
-			error?: string;
-		};
+		const airQualityData: { error?: string } = await airQualityResponse.json();
 
 		return Response.json({
 			weatherData,
@@ -178,14 +170,12 @@ const fetchWeather = async (params: URLSearchParams, env: Env): Promise<Response
 	}
 };
 
-// WeatherAPI answers a place it doesn't know with 400 and error code 1006. That one is the client's 404; every other
-// failure (bad key, quota, outage) is ours, a 502, so the apps can tell "no such city" from "try again later".
-const LOCATION_NOT_FOUND = 1006;
+const locationNotFoundCode = 1006;
 
-const weatherApiError = async (response: Response): Promise<Response> => {
-	const body = (await response.json().catch(() => null)) as { error?: { code?: number } } | null;
+const weatherApiError = async (response: Response) => {
+	const body = await response.json<{ error?: { code?: number } }>().catch(() => null);
 
-	if (body?.error?.code === LOCATION_NOT_FOUND) {
+	if (body?.error?.code === locationNotFoundCode) {
 		return Response.json({ error: 'City not found' }, { status: 404 });
 	}
 
@@ -193,7 +183,7 @@ const weatherApiError = async (response: Response): Promise<Response> => {
 	return Response.json({ error: `Error: ${response.status}` }, { status: 502 });
 };
 
-const sendFeedback = async (request: Request, env: Env): Promise<Response> => {
+const sendFeedback = async (request: Request, env: Env) => {
 	const { success } = await env.FEEDBACK_RATE_LIMITER.limit({
 		key: request.headers.get('CF-Connecting-IP') ?? 'unknown',
 	});
@@ -202,23 +192,21 @@ const sendFeedback = async (request: Request, env: Env): Promise<Response> => {
 		return Response.json({ error: 'Too many requests' }, { status: 429 });
 	}
 
-	let body: { type?: unknown; message?: unknown };
+	const body = await request.json<{ type?: unknown; message?: unknown }>().catch(() => null);
 
-	try {
-		body = await request.json();
-	} catch {
+	if (!body) {
 		return Response.json({ error: 'Invalid JSON' }, { status: 400 });
 	}
 
 	const type = typeof body.type === 'string' ? body.type.trim() : '';
 	const message = typeof body.message === 'string' ? body.message.trim() : '';
 
-	if (!FEEDBACK_TYPES.has(type) || !message || message.length > FEEDBACK_MAX_MESSAGE_LENGTH) {
+	if (!feedbackTypes.has(type) || !message || message.length > feedbackMaxMessageLength) {
 		return Response.json({ error: 'Invalid feedback' }, { status: 400 });
 	}
 
 	try {
-		const emailResponse = await fetch(EMAILJS_URL, {
+		const emailResponse = await fetch(emailJsUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({

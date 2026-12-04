@@ -1,35 +1,43 @@
 import { buildSlug, fetchWeatherResult, getCityTitle, isReservedSlug } from '@nativeweather/api';
+import type { WeatherResult } from '@nativeweather/api';
 import type { NormalizedData } from '@nativeweather/types';
 
-type Env = { ASSETS: Fetcher };
-type Meta = { title: string; description: string; tags: string };
+interface Env {
+	ASSETS: Fetcher;
+}
+
+interface Meta {
+	title: string;
+	description: string;
+	tags: string;
+}
 
 const siteUrl = 'https://nativeweather.app';
 const previewImage = new URL('/preview-image.png', siteUrl).href;
 
 const escape = (value: string) =>
 	value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-// Analytics for the public site only: the Tauri app and the dev server serve the same index.html without it.
 const analytics =
 	'<script defer src="https://cloud.umami.is/script.js" data-website-id="456c4be6-edf0-4594-9050-f577163b5be7" data-domains="nativeweather.app"></script>';
-
-// `/prague`: one path segment that is not a file (`/favicon.svg`) or an app route (`/search`). `undefined` for a path
-// that is not a city, `null` for one that can't be decoded (`/%E0%A4%A`), which can't name any page.
-const getCitySlug = (pathname: string) => {
-	let slug: string;
+const decodePath = (pathname: string) => {
 	try {
-		slug = decodeURIComponent(pathname.slice(1));
+		return decodeURIComponent(pathname.slice(1));
 	} catch {
 		return null;
 	}
+};
+
+const getCitySlug = (pathname: string) => {
+	const slug = decodePath(pathname);
+
+	if (slug === null) return null;
+
 	return slug && !slug.includes('/') && !slug.includes('.') && !isReservedSlug(slug) ? slug : undefined;
 };
 
-const getCityMeta = ({ location }: NormalizedData): Meta => {
+const getCityMeta = ({ location }: NormalizedData) => {
 	const { name, region, country } = location;
 	const title = getCityTitle(location);
-	// Region and country are often the same as the city or each other.
 	const place = [name, region, country]
 		.map((part) => part.trim())
 		.filter(
@@ -62,6 +70,8 @@ const getCityMeta = ({ location }: NormalizedData): Meta => {
 	return { title, description, tags: tags.join('') };
 };
 
+const notFoundResult: WeatherResult = { weather: null, error: 'notfound' };
+
 const notFoundMeta: Meta = {
 	title: 'Page not found | NativeWeather',
 	description: "We couldn't find that location or page. Search for another city with NativeWeather.",
@@ -72,12 +82,9 @@ const withHead = (response: Response, head: string) =>
 	new HTMLRewriter()
 		.on('head', { element: (element) => void element.append(head, { html: true }) })
 		.transform(response);
-
-// The app is a client-rendered SPA; link previews and crawlers don't run its JS, so city pages get their <head> here.
 export default {
-	async fetch(request, env) {
+	fetch: async (request, env) => {
 		const url = new URL(request.url);
-		// HEAD too: link checkers and crawlers use it to see whether a page exists, so it must get the same status.
 		const city = ['GET', 'HEAD'].includes(request.method) ? getCitySlug(url.pathname) : undefined;
 
 		if (city === undefined) {
@@ -88,10 +95,8 @@ export default {
 		const query = [city, url.searchParams.get('r'), url.searchParams.get('cr')].filter(Boolean).join(', ');
 		const [page, { weather, error }] = await Promise.all([
 			env.ASSETS.fetch(new URL('/', url)),
-			city === null ? { weather: null, error: 'notfound' as const } : fetchWeatherResult(query),
+			city === null ? notFoundResult : fetchWeatherResult(query),
 		]);
-		// Only a place the API doesn't know is a 404. When the API fails, the city may well exist: the page keeps its
-		// default <head>, and a 503 tells crawlers to come back instead of dropping it.
 		const found = Boolean(weather);
 		const missing = error === 'notfound';
 		const meta = weather ? getCityMeta(weather) : missing ? notFoundMeta : null;
@@ -106,10 +111,11 @@ export default {
 			: withHead(page, analytics);
 
 		const headers = new Headers(html.headers);
-		// Shared caches (Cloudflare) may keep a city page for five minutes, but never an outage.
 		if (found) headers.set('Cache-Control', 'public, s-maxage=300');
 		else if (!missing) headers.set('Cache-Control', 'no-store');
 
-		return new Response(html.body, { status: found ? 200 : missing ? 404 : 503, headers });
+		const status = found ? 200 : missing ? 404 : 503;
+
+		return new Response(html.body, { status, headers });
 	},
 } satisfies ExportedHandler<Env>;
