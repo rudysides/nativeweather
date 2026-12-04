@@ -19,7 +19,8 @@
 		"deploy:web": "pnpm build:web && pnpm --filter @nativeweather/worker run deploy",
 		"deploy:site": "pnpm --filter @nativeweather/site run deploy",
 		"deploy:api": "pnpm --filter @nativeweather/api-worker run deploy",
-		"deploy:site:preview": "pnpm --filter @nativeweather/site run deploy:preview"
+		"deploy:site:preview": "pnpm --filter @nativeweather/site run deploy:preview",
+		"knip": "knip"
 	},
 	"devEngines": {
 		"packageManager": {
@@ -31,6 +32,7 @@
 	"packageManager": "pnpm@12.9.1",
 	"type": "module",
 	"devDependencies": {
+		"knip": "^6.51.0",
 		"oxfmt": "^0.78.0",
 		"oxlint": "^1.91.0"
 	}
