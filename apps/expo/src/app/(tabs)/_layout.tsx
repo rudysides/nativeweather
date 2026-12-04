@@ -1,10 +1,10 @@
 import { useTranslate } from '@tolgee/react';
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '@/ui/utils/useCssColors';
 
 export default function TabsLayout() {
 	const { t } = useTranslate('common');
-	const [label, primary] = useCSSVariable(['--color-label', '--color-primary-blue']) as string[];
+	const [label, primary] = useCssColors(['--color-label', '--color-primary-blue']);
 
 	return (
 		<NativeTabs labelStyle={{ selected: { color: label } }}>

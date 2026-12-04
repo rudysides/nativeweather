@@ -12,7 +12,6 @@ export default function SettingsScreen() {
 
 	return (
 		<ScreenWrapper>
-			{/* Native has a large title in the navigation bar; the web has no bar. */}
 			<View className={clsx(desktopWidth)}>
 				{Platform.OS === 'web' && (
 					<Text type="screentitle" className="mb-3">

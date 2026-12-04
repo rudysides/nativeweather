@@ -9,7 +9,6 @@ export default function AirQualityModal() {
 	const hasData = useWeather((state) => Boolean(state.airQualityData));
 	const { onClose } = useStackedModal();
 
-	// Air quality only lives in memory for now, so a reload of this URL has nothing to show.
 	if (!hasData) return <Redirect href="/" />;
 
 	return (

@@ -9,7 +9,6 @@ export default function AlertsModal() {
 	const { alerts, mostSevere } = useAlerts();
 	const { onClose } = useStackedModal();
 
-	// Weather only lives in memory for now, so a reload of this URL has nothing to show.
 	if (!alerts.length) return <Redirect href="/" />;
 
 	return (

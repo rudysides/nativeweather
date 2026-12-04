@@ -3,7 +3,6 @@ import type { NormalizedData } from '@nativeweather/types';
 import { favoriteToast } from '@/ui';
 import { useTranslate } from '@tolgee/react';
 
-/** Whether the city of this weather is a favourite, and a toggle that confirms with a toast. */
 export const useFavoriteToggle = (weather: NormalizedData) => {
 	const { t } = useTranslate('common');
 	const { favoriteCitiesValue, handleFavoriteToggle } = useFavoriteCities();

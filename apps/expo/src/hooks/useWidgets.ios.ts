@@ -4,23 +4,22 @@ import { getLandscapeColor } from '@/ui/utils/mappings/landscapeColors';
 import { getWeatherIconUri } from '@/ui/utils/mappings/weatherIconAssets';
 import { useTranslate } from '@tolgee/react';
 import { useEffect } from 'react';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '@/ui/utils/useCssColors';
 
 const levels: AirQualityLevel[] = ['good', 'fair', 'moderate', 'sensitive', 'unhealthy', 'very-unhealthy', 'hazardous'];
 const levelVariables = levels.map((level) => `--color-${level}`);
 
-/** Pushes the local weather and air quality to the four home-screen widgets. Mount once. */
 export const useWidgets = () => {
 	const { t } = useTranslate('weather');
 	const weather = useLocalWeather((state) => state.weatherData);
 	const airQuality = useLocalWeather((state) => state.airQualityData);
 	const [currentTemp] = useStorageString('currentTemp');
 	const [currentAQI] = useStorageString('currentAQI');
-	const colors = useCSSVariable(levelVariables) as string[];
+	const colors = useCssColors(levelVariables);
 
 	useEffect(() => {
 		if (!weather) return;
-		let cancelled = false;
+		const request = { cancelled: false };
 		const local = buildLocalWidgetSnapshot(weather, { currentTemp, currentAQI });
 		const bgColor = getLandscapeColor(local.landscape, local.isDay);
 
@@ -30,7 +29,7 @@ export const useWidgets = () => {
 				import('@/ui/components/widgets/SmallLocal'),
 				import('@/ui/components/widgets/MediumLocal'),
 			]);
-			if (cancelled) return;
+			if (request.cancelled) return;
 			SmallLocal.updateSnapshot({
 				location: local.city,
 				temperature: local.temperature,
@@ -53,13 +52,13 @@ export const useWidgets = () => {
 		update().catch((error) => console.warn('Failed to update local weather widgets', error));
 
 		return () => {
-			cancelled = true;
+			request.cancelled = true;
 		};
 	}, [weather, currentTemp, currentAQI, t]);
 
 	useEffect(() => {
 		if (!weather || !airQuality) return;
-		let cancelled = false;
+		const request = { cancelled: false };
 		const local = buildLocalWidgetSnapshot(weather, { currentTemp, currentAQI });
 		const bgColor = getLandscapeColor(local.landscape, local.isDay);
 		const snapshot = buildAirQualityWidgetSnapshot(airQuality, { currentTemp, currentAQI });
@@ -69,7 +68,7 @@ export const useWidgets = () => {
 				import('@/ui/components/widgets/SmallAQI'),
 				import('@/ui/components/widgets/MediumAQI'),
 			]);
-			if (cancelled) return;
+			if (request.cancelled) return;
 			SmallAQI.updateSnapshot({ aqi: snapshot.aqi, label: t('airquality.title'), bgColor });
 			MediumAQI.updateSnapshot({
 				city: local.city,
@@ -77,7 +76,7 @@ export const useWidgets = () => {
 				pollutants: snapshot.pollutants.map(({ label, value, level }) => ({
 					label,
 					value,
-					color: colors[levels.indexOf(level)],
+					color: colors[levels.indexOf(level)] ?? '',
 				})),
 				bgColor,
 			});
@@ -85,7 +84,7 @@ export const useWidgets = () => {
 		update().catch((error) => console.warn('Failed to update air quality widgets', error));
 
 		return () => {
-			cancelled = true;
+			request.cancelled = true;
 		};
 	}, [weather, airQuality, currentTemp, currentAQI, colors, t]);
 };

@@ -23,9 +23,11 @@ import { useCallback, useState } from 'react';
 import { Platform, RefreshControl, View } from 'react-native';
 import { openCity } from '@/navigation';
 
-// iOS has glass buttons in the header (CityHeaderButtons); Android shows the share and favourite buttons there and
-// web puts the star in the main card.
-const AndroidHeaderActions = ({ weather }: { weather: NormalizedData }) => {
+interface AndroidHeaderActionsProps {
+	weather: NormalizedData;
+}
+
+const AndroidHeaderActions = ({ weather }: AndroidHeaderActionsProps) => {
 	const { t } = useTranslate('common');
 
 	return (
@@ -36,7 +38,11 @@ const AndroidHeaderActions = ({ weather }: { weather: NormalizedData }) => {
 	);
 };
 
-type CityParams = { city: string; r?: string; cr?: string };
+type CityParams = {
+	city: string;
+	r?: string;
+	cr?: string;
+};
 
 const isShownAt = (weather: NormalizedData | null, { city, r, cr }: CityParams) => {
 	if (!weather) return false;
@@ -54,17 +60,14 @@ const CityWeather = (params: CityParams) => {
 	const shownAtUrl = isShownAt(weather, params);
 	const focused = useIsFocused();
 
-	// A new URL loads a new city, except when it is only the shown city's own slug written back below.
 	if (requested !== query && !shownAtUrl) setQuery(requested);
 
-	// The cards and modals read the open city from the shared store.
 	useFocusEffect(
 		useCallback(() => {
 			if (weather) void setWeatherData(weather);
 		}, [weather, setWeatherData])
 	);
 
-	// `/prague` becomes `/prague?r=hlavni-mesto-praha&cr=cz`, the URL that sharing and the Worker's canonical use.
 	useFocusEffect(
 		useCallback(() => {
 			if (weather && !shownAtUrl) router.setParams(getCityRoute(weather.location));
@@ -83,12 +86,10 @@ const CityWeather = (params: CityParams) => {
 
 	return (
 		<View className="flex-1 bg-screen-background">
-			{/* The web page shows the city inside the main card instead of a header. */}
 			<Stack.Screen
 				options={{
 					title: weather?.location.name ?? '',
 					...(sky && {
-						// The header takes the sky colour of the landscape it sits above.
 						headerTransparent: Platform.OS === 'ios',
 						headerShadowVisible: false,
 						headerTitleStyle: { color: 'white' },
@@ -97,7 +98,6 @@ const CityWeather = (params: CityParams) => {
 					}),
 				}}
 			/>
-			{/* The browser tab title. */}
 			{Platform.OS === 'web' && focused && weather && (
 				<Head>
 					<title>{getCityTitle(weather.location)}</title>

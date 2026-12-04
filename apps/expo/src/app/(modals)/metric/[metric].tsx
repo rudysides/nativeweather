@@ -10,7 +10,6 @@ export default function MetricModal() {
 	const { stacked, onBack, onClose } = useStackedModal();
 	const days = useWeather((state) => state.weatherData?.forecast.forecastday);
 
-	// Weather only lives in memory for now, so a reload of this URL has nothing to show.
 	if (!days?.length || !isMetricId(metric)) return <Redirect href="/" />;
 
 	const { Icon, titleKey, Modal } = metricDefinitions[metric];

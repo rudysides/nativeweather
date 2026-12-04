@@ -5,7 +5,6 @@ import { toast } from '@/ui';
 import { useTranslate } from '@tolgee/react';
 import { openCity } from '@/navigation';
 
-/** City search that opens the chosen city, shared by the search screen and the web header. */
 export const useCitySelection = () => {
 	const { t } = useTranslate('common');
 	const { query, setQuery, suggestions, recents, addRecent } = useCitySearch();
@@ -16,7 +15,6 @@ export const useCitySelection = () => {
 		openCity(city);
 	};
 
-	// Free text and coordinates have no name yet, so the weather is fetched to learn it.
 	const submit = async () => {
 		const text = query.trim();
 		if (!text) return;

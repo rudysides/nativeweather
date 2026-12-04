@@ -1,11 +1,11 @@
 import { useTranslate } from '@tolgee/react';
 import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '@/ui/utils/useCssColors';
 
 export default function SearchLayout() {
 	const { t } = useTranslate('common');
-	const [background, text] = useCSSVariable(['--color-screen-background', '--color-label']) as string[];
+	const [background, text] = useCssColors(['--color-screen-background', '--color-label']);
 
 	return (
 		<Stack unstable_nativeProps={{ nativeContainerStyle: { backgroundColor: background } }}>

@@ -4,7 +4,6 @@ import { favoriteToast } from '@/ui';
 import { useTranslate } from '@tolgee/react';
 import { useEffect } from 'react';
 
-/** Local weather and favourites with their toasts, shared by the home screen and the desktop sidebar. */
 export const useHomeLists = () => {
 	const { t } = useTranslate('common');
 	const [showLocalWeather] = useStorageBoolean('showLocalWeather');

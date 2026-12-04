@@ -27,7 +27,9 @@ import weatherIT from './weather/it-IT.json';
 import weatherPL from './weather/pl-PL.json';
 import weatherZH from './weather/zh-CN.json';
 
-export const availableLanguages = ['en-US', 'cs-CZ', 'de-DE', 'zh-CN', 'fr-FR', 'it-IT', 'pl-PL'] as const;
+export type Language = 'en-US' | 'cs-CZ' | 'de-DE' | 'zh-CN' | 'fr-FR' | 'it-IT' | 'pl-PL';
+
+export const availableLanguages: Language[] = ['en-US', 'cs-CZ', 'de-DE', 'zh-CN', 'fr-FR', 'it-IT', 'pl-PL'];
 
 export const localeData = {
 	'en-US:common': commonEN,

@@ -11,7 +11,6 @@ export default function SearchScreen() {
 
 	return (
 		<ScreenWrapper dismissKeyboard>
-			{/* Native has a title in the navigation bar; the web has no bar. */}
 			<View className={clsx('gap-4', desktopWidth)}>
 				{Platform.OS === 'web' && <Text type="screentitle">{t('search.title')}</Text>}
 				<SearchField

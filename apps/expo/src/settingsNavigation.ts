@@ -2,7 +2,6 @@ import type { SettingOptionKey } from '@/ui';
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
-// The web opens every setting as a modal over the page; native pushes a screen onto the settings stack.
 export const openSettingOption = (option: SettingOptionKey) =>
 	Platform.OS === 'web'
 		? router.push({ pathname: '/setting/[option]', params: { option } })

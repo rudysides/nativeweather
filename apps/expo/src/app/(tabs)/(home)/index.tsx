@@ -20,9 +20,7 @@ export default function Home() {
 	return isTauri() ? <DesktopHome /> : <HomeScreen />;
 }
 
-// The Tauri sidebar lists the cities and opens the first one on launch: a skeleton stands in until it does, and a
-// hint to pick a city once it has nothing to open or the user comes back here.
-function DesktopHome() {
+const DesktopHome = () => {
 	const { t } = useTranslate('common');
 	const settled = useStartupCitySettled((state) => state.settled);
 
@@ -37,9 +35,9 @@ function DesktopHome() {
 			</ScreenWrapper>
 		</View>
 	);
-}
+};
 
-function HomeScreen() {
+const HomeScreen = () => {
 	const { t } = useTranslate('common');
 	const { top } = useSafeAreaInsets();
 	const { showLocalWeather, favorites, error, onRemove } = useHomeLists();
@@ -49,7 +47,6 @@ function HomeScreen() {
 		setRefreshing(true);
 		const result = await favorites.refreshFavoriteCities({ showLoading: false });
 		setRefreshing(false);
-		// No result means a newer refresh replaced this one.
 		if (result) {
 			if (result.hasError) toast.error(t('toast.notrefreshed'));
 			else toast.success(t('toast.refreshed'));
@@ -59,9 +56,7 @@ function HomeScreen() {
 	return (
 		<View className="flex-1 bg-screen-background">
 			<ScreenWrapper refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-				{/* iOS adds the status bar inset itself; there is no header on this screen. */}
 				<View className="gap-4" style={Platform.OS === 'ios' ? undefined : { paddingTop: top }}>
-					{/* The web header already carries the logo. */}
 					{Platform.OS !== 'web' && (
 						<View className="pt-2">
 							<NativeWeatherLogo colorClassName="accent-label" />
@@ -73,4 +68,4 @@ function HomeScreen() {
 			</ScreenWrapper>
 		</View>
 	);
-}
+};

@@ -5,7 +5,6 @@ import { useTranslate } from '@tolgee/react';
 import { router, Slot } from 'expo-router';
 import { openAbout, openFeedback, openSettingOption } from '@/settingsNavigation';
 
-// The Tauri window gets a sidebar; the browser gets a header with search and a settings drawer.
 export default function TabsLayout() {
 	const { t } = useTranslate('settings');
 	const version = useAppVersion();

@@ -9,7 +9,6 @@ export default function AlertModal() {
 	const { stacked, onBack, onClose } = useStackedModal();
 	const alert = findAlert(alerts, key);
 
-	// The alert may have expired since the link was opened, or the weather isn't loaded yet.
 	if (!alert) return <Redirect href="/" />;
 
 	return (

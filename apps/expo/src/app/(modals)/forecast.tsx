@@ -10,7 +10,6 @@ export default function ForecastModal() {
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const days = useWeather((state) => state.weatherData?.forecast.forecastday);
 
-	// Weather only lives in memory for now, so a reload of this URL has nothing to show.
 	if (!days?.length) return <Redirect href="/" />;
 
 	const dayIndex = Math.min(Math.max(0, Number(day) || 0), days.length - 1);
