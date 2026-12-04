@@ -44,9 +44,7 @@ export const ScreenWrapper = ({
 		>
 			{header}
 			{children}
-			{bounce && (
-				<View pointerEvents="none" className="absolute inset-x-0 -bottom-[1000px] h-[1000px] bg-screen-background" />
-			)}
+			{bounce && <View pointerEvents="none" className="absolute inset-x-0 -bottom-250 h-250 bg-screen-background" />}
 		</ScrollView>
 	);
 };
