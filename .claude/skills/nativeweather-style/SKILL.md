@@ -45,3 +45,4 @@ export const Text = ({ type, className, ...rest }: TextProps) => {
 - Props as `interface <Name>Props extends Native<Name>Props { … }` (or plain `interface <Name>Props { … }`), one prop per line; no `type X = { … }` or inline `A & { … }` intersections.
 - Destructure props in the signature with defaults there; pass the rest through with `...rest`.
 - Each derived value gets its own named `const` before `return`; no expressions buried inside JSX or `className`. Blank line before `return`.
+- A component or function whose whole body is one simple expression keeps the short form: `export const MapsView = () => null;`, `const CardSkeleton = () => <Skeleton className="h-32" />;`. Use a block body with `return` only once there are hooks, derived values or JSX spanning several lines.

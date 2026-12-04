@@ -4,6 +4,4 @@ interface CityHeaderButtonsProps {
 	weather: NormalizedData;
 }
 
-export const CityHeaderButtons = (_props: CityHeaderButtonsProps) => {
-	return null;
-};
+export const CityHeaderButtons = (_props: CityHeaderButtonsProps) => null;
