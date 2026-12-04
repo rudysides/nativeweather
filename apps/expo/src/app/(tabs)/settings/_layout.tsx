@@ -6,8 +6,7 @@ import { useCssColors } from '@/ui/utils/useCssColors';
 export default function SettingsLayout() {
 	const { t } = useTranslate('settings');
 	const [background, text] = useCssColors(['--color-screen-background', '--color-label']);
-	const backgroundStyle = { backgroundColor: background };
-	const nativeProps = { nativeContainerStyle: backgroundStyle };
+	const nativeProps = { nativeContainerStyle: { backgroundColor: background } };
 	const headerShown = Platform.OS !== 'web';
 
 	return (
@@ -18,7 +17,7 @@ export default function SettingsLayout() {
 				headerTransparent: true,
 				headerTintColor: text,
 				headerBackButtonDisplayMode: 'minimal',
-				contentStyle: backgroundStyle,
+				contentStyle: { backgroundColor: background },
 			}}
 		>
 			<Stack.Screen

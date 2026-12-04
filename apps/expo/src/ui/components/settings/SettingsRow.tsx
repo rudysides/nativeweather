@@ -50,8 +50,6 @@ const Trailing = ({ toggle, selected, value }: TrailingProps) => {
 	);
 };
 
-const borderStyle = { borderBottomWidth: StyleSheet.hairlineWidth };
-
 interface SettingsRowProps {
 	icon: ReactNode;
 	title: string;
@@ -73,13 +71,13 @@ export const SettingsRow = ({
 	selected,
 	border = false,
 }: SettingsRowProps) => {
-	const rowClassName = clsx('w-full flex-row items-center justify-between pb-4', border && 'border-b border-separator');
-	const rowStyle = border ? borderStyle : undefined;
-	const tileClass = clsx('rounded-xl p-2', tileClassName);
 	const row = (
-		<View className={rowClassName} style={rowStyle}>
+		<View
+			className={clsx('w-full flex-row items-center justify-between pb-4', border && 'border-b border-separator')}
+			style={border ? { borderBottomWidth: StyleSheet.hairlineWidth } : undefined}
+		>
 			<View className="flex-row items-center gap-3">
-				<View className={tileClass}>{icon}</View>
+				<View className={clsx('rounded-xl p-2', tileClassName)}>{icon}</View>
 				<Text type="body" className="font-semibold">
 					{title}
 				</Text>

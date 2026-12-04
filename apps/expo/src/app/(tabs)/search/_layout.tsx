@@ -6,8 +6,7 @@ import { useCssColors } from '@/ui/utils/useCssColors';
 export default function SearchLayout() {
 	const { t } = useTranslate('common');
 	const [background, text] = useCssColors(['--color-screen-background', '--color-label']);
-	const backgroundStyle = { backgroundColor: background };
-	const nativeProps = { nativeContainerStyle: backgroundStyle };
+	const nativeProps = { nativeContainerStyle: { backgroundColor: background } };
 	const headerShown = Platform.OS !== 'web';
 
 	return (
@@ -20,7 +19,7 @@ export default function SearchLayout() {
 					headerTintColor: text,
 					headerTransparent: true,
 					headerShown,
-					contentStyle: backgroundStyle,
+					contentStyle: { backgroundColor: background },
 				}}
 			/>
 		</Stack>

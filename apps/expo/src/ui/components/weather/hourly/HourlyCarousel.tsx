@@ -29,10 +29,6 @@ interface ArrowButtonProps {
 
 const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) => {
 	const accessibilityState = { disabled };
-	const buttonClassName = clsx(
-		'h-8 w-8 cursor-pointer items-center justify-center rounded-full',
-		disabled && 'cursor-default opacity-20'
-	);
 
 	return (
 		<NativePressable
@@ -41,7 +37,10 @@ const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) =
 			accessibilityState={accessibilityState}
 			disabled={disabled}
 			onPress={onPress}
-			className={buttonClassName}
+			className={clsx(
+				'h-8 w-8 cursor-pointer items-center justify-center rounded-full',
+				disabled && 'cursor-default opacity-20'
+			)}
 		>
 			{children}
 		</NativePressable>

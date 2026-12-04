@@ -20,11 +20,6 @@ interface SearchFieldProps {
 export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, autoFocus }: SearchFieldProps) => {
 	const { t } = useTranslate('common');
 	const [focused, setFocused] = useState(false);
-	const fieldClassName = clsx(
-		'w-full flex-row items-center rounded-full bg-tertiary-system-background px-4 dark:bg-secondary-system-background',
-		focused && 'border-primary-blue'
-	);
-	const iconColorClassName = focused ? 'accent-primary-blue' : 'accent-secondary-label';
 
 	const changeFocus = (isFocused: boolean) => {
 		setFocused(isFocused);
@@ -32,9 +27,14 @@ export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, auto
 	};
 
 	return (
-		<RoundView className={fieldClassName}>
+		<RoundView
+			className={clsx(
+				'w-full flex-row items-center rounded-full bg-tertiary-system-background px-4 dark:bg-secondary-system-background',
+				focused && 'border-primary-blue'
+			)}
+		>
 			<Pressable onPress={onSubmit} accessibilityLabel={t('search.title')}>
-				<SearchIcon size={22} colorClassName={iconColorClassName} />
+				<SearchIcon size={22} colorClassName={focused ? 'accent-primary-blue' : 'accent-secondary-label'} />
 			</Pressable>
 			<TextInput
 				value={value}

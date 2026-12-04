@@ -25,7 +25,6 @@ interface Point {
 }
 
 const layerTitleKeys: Record<WeatherMapLayer, number> = { tmp2m: 0, precip: 1, wind: 2 };
-const mapStyle = { width: '100%', height: '100%', borderRadius: 24 };
 const homeZoom = 7;
 const loadingPillDelayMs = 2000;
 
@@ -140,7 +139,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 					ref={mapRef}
 					initialViewState={initialViewState}
 					mapStyle={getBaseMapUrl(baseMap)}
-					style={mapStyle}
+					style={{ width: '100%', height: '100%', borderRadius: 24 }}
 					attributionControl={false}
 					dragRotate={interactive}
 					pitchWithRotate={false}

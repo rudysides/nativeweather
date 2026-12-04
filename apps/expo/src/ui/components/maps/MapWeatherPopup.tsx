@@ -83,14 +83,12 @@ export const MapWeatherPopup = ({
 	const point = clampPopup(anchor, mapSize, popupSize);
 	const { status } = weatherPoint;
 	const isLoading = status === 'loading';
-	const popupClassName = clsx('absolute z-10 rounded-3xl bg-system-background p-3', isLoading && 'w-12');
-	const popupStyle = { left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - popupOffset * 2) };
 
 	return (
 		<NativePressable
 			onLayout={(event: LayoutChangeEvent) => setPopupSize(event.nativeEvent.layout)}
-			className={popupClassName}
-			style={popupStyle}
+			className={clsx('absolute z-10 rounded-3xl bg-system-background p-3', isLoading && 'w-12')}
+			style={{ left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - popupOffset * 2) }}
 		>
 			<View className="flex-row items-start justify-between gap-3">
 				<View className="min-w-0 shrink">

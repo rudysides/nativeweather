@@ -36,20 +36,6 @@ export const ModalScreen = ({
 	const header = <ModalHeader {...headerProps} native={native} />;
 	const fixedHeader = fill ? header : <ModalHeader {...headerProps} toolbar={undefined} />;
 	const headerTitle = icon ? () => <HeaderTitle icon={icon}>{title}</HeaderTitle> : undefined;
-	const scrimClassName = clsx(
-		'hidden web:absolute web:inset-0 web:cursor-default web:md:flex',
-		!stacked && 'web:bg-scrim web:backdrop-blur-md'
-	);
-	const heightClassName = tall ? 'web:md:h-[90vh] web:md:max-h-[90vh]' : 'web:md:max-h-[91vh]';
-	const panelClassName = clsx(
-		'flex-1 bg-modal-background web:w-full web:md:flex-initial web:md:overflow-hidden web:md:rounded-3xl web:md:border web:md:border-hairline',
-		heightClassName,
-		sizeClasses[size],
-		fill && 'web:md:h-[91vh]',
-		!native && 'px-4 pt-4 dark:bg-system-background'
-	);
-	const fillClassName = clsx('flex-1 pb-4', native && 'px-4 pt-[14px]');
-	const scrollContentClassName = clsx('pb-4', native && 'px-4 pt-[14px]');
 	const scrollHeader = native ? header : headerProps.toolbar;
 
 	return (
@@ -74,12 +60,27 @@ export const ModalScreen = ({
 			)}
 			<View className="flex-1 web:fixed web:inset-0 web:z-60 web:items-center web:justify-center">
 				{Platform.OS === 'web' && (
-					<NativePressable onPress={onClose} accessibilityLabel="Close" className={scrimClassName} />
+					<NativePressable
+						onPress={onClose}
+						accessibilityLabel="Close"
+						className={clsx(
+							'hidden web:absolute web:inset-0 web:cursor-default web:md:flex',
+							!stacked && 'web:bg-scrim web:backdrop-blur-md'
+						)}
+					/>
 				)}
-				<View className={panelClassName}>
+				<View
+					className={clsx(
+						'flex-1 bg-modal-background web:w-full web:md:flex-initial web:md:overflow-hidden web:md:rounded-3xl web:md:border web:md:border-hairline',
+						tall ? 'web:md:h-[90vh] web:md:max-h-[90vh]' : 'web:md:max-h-[91vh]',
+						sizeClasses[size],
+						fill && 'web:md:h-[91vh]',
+						!native && 'px-4 pt-4 dark:bg-system-background'
+					)}
+				>
 					{!native && fixedHeader}
 					{fill ? (
-						<View className={fillClassName}>
+						<View className={clsx('flex-1 pb-4', native && 'px-4 pt-[14px]')}>
 							{native && header}
 							{children}
 						</View>
@@ -88,7 +89,7 @@ export const ModalScreen = ({
 							contentInsetAdjustmentBehavior="automatic"
 							showsVerticalScrollIndicator={false}
 							className="web:overscroll-contain"
-							contentContainerClassName={scrollContentClassName}
+							contentContainerClassName={clsx('pb-4', native && 'px-4 pt-[14px]')}
 						>
 							{scrollHeader}
 							{children}

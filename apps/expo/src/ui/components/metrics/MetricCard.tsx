@@ -28,8 +28,6 @@ const subscribe = (onChange: () => void) => {
 
 export const useSixTiles = () => useSyncExternalStore(subscribe, () => sixTiles?.matches ?? false);
 
-const wideGap = 'gap-6 sm:gap-0';
-
 const rowCell = (wide: boolean, squareOnPhones: boolean) => {
 	if (!wide) return clsx(cells.row, 'aspect-square');
 
@@ -87,15 +85,16 @@ interface MetricCardProps {
 
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
 	const { Icon, wide, squareOnPhones, hiddenOnPhones } = definition;
-	const cellClassName = metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones });
-	const cardClassName = clsx(
-		'grow justify-between rounded-3xl border border-hairline p-4',
-		layout === 'row' && wide && !squareOnPhones && wideGap
-	);
 
 	return (
-		<View className={cellClassName}>
-			<Pressable onPress={onPress} className={cardClassName}>
+		<View className={metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones })}>
+			<Pressable
+				onPress={onPress}
+				className={clsx(
+					'grow justify-between rounded-3xl border border-hairline p-4',
+					layout === 'row' && wide && !squareOnPhones && 'gap-6 sm:gap-0'
+				)}
+			>
 				<CardHeader icon={<Icon />} header={title} />
 				<MetricCardBody content={content} square={layout === 'column'} />
 				<Text type="data" className="w-full text-right" numberOfLines={1}>

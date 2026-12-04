@@ -10,7 +10,6 @@ interface ScaleBarProps {
 
 export const ScaleBar = ({ type, label, position }: ScaleBarProps) => {
 	const clampedPosition = Math.min(Math.max(position ?? 0, 0), 1);
-	const markerStyle = { left: `${clampedPosition * 100}%` };
 
 	return (
 		<View className="h-1 w-full justify-center">
@@ -18,7 +17,7 @@ export const ScaleBar = ({ type, label, position }: ScaleBarProps) => {
 			{position !== null && (
 				<View
 					className="absolute h-4 w-1 -translate-x-1/2 rounded-full border border-card-background bg-label"
-					style={markerStyle}
+					style={{ left: `${clampedPosition * 100}%` }}
 				/>
 			)}
 		</View>

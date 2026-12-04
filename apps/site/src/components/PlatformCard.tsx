@@ -2,9 +2,6 @@ import { clsx } from 'clsx';
 import { Text } from './Text';
 
 const buttonClassName = 'shrink-0 rounded-full bg-primary-blue px-4 py-2 text-sm font-semibold text-white';
-const actionClassName = clsx(buttonClassName, 'cursor-pointer hover:bg-primary-blue/90');
-const linkClassName = clsx(buttonClassName, 'hover:bg-primary-blue/90');
-const disabledClassName = clsx(buttonClassName, 'cursor-not-allowed opacity-50');
 
 interface PlatformActionProps {
 	label: string;
@@ -15,7 +12,11 @@ interface PlatformActionProps {
 const PlatformAction = ({ label, href, onAction }: PlatformActionProps) => {
 	if (onAction) {
 		return (
-			<button type="button" onClick={onAction} className={actionClassName}>
+			<button
+				type="button"
+				onClick={onAction}
+				className={clsx(buttonClassName, 'cursor-pointer hover:bg-primary-blue/90')}
+			>
 				{label}
 			</button>
 		);
@@ -23,14 +24,14 @@ const PlatformAction = ({ label, href, onAction }: PlatformActionProps) => {
 
 	if (href) {
 		return (
-			<a href={href} className={linkClassName}>
+			<a href={href} className={clsx(buttonClassName, 'hover:bg-primary-blue/90')}>
 				{label}
 			</a>
 		);
 	}
 
 	return (
-		<span aria-disabled="true" className={disabledClassName}>
+		<span aria-disabled="true" className={clsx(buttonClassName, 'cursor-not-allowed opacity-50')}>
 			{label}
 		</span>
 	);

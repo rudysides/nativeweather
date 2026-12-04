@@ -121,10 +121,9 @@ interface SkeletonTileProps {
 
 const SkeletonTile = ({ tile, layout }: SkeletonTileProps) => {
 	const isWideRow = tile.wide && !tile.squareOnPhones;
-	const tileClassName = clsx(metricCellClassName(layout, tile), isWideRow && 'aspect-[2/1]');
 
 	return (
-		<View className={tileClassName}>
+		<View className={clsx(metricCellClassName(layout, tile), isWideRow && 'aspect-[2/1]')}>
 			<Skeleton fill />
 		</View>
 	);

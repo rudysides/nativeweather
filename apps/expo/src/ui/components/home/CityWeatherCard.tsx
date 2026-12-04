@@ -23,7 +23,6 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 	const [showWorldTime] = useStorageBoolean('showWorldTime');
 	const { current, location } = weather;
 	const sky = getLandscapeColor(getLandscapeKey(current.condition.code), current.isDay);
-	const cardStyle = { backgroundColor: `${sky}E6` };
 	const temperature = formatTemperature({ celsius: current.tempC, fahrenheit: current.tempF, currentTemp });
 	const condition = t(getConditionLabelKey(current.condition.code, current.isDay));
 	const localTime = formatLocalTime(location.tzId, language);
@@ -32,7 +31,7 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 		<Pressable
 			onPress={onPress}
 			className="min-h-[134px] w-full flex-row items-center justify-between gap-4 rounded-3xl p-4 select-none active:opacity-80 web:hover:opacity-90"
-			style={cardStyle}
+			style={{ backgroundColor: `${sky}E6` }}
 		>
 			<View className="flex-1 gap-1">
 				<View>

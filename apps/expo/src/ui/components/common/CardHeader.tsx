@@ -11,13 +11,15 @@ interface CardHeaderProps {
 }
 
 export const CardHeader = ({ header, icon, underline, className }: CardHeaderProps) => {
-	const headerClassName = clsx('w-full min-w-0 flex-row items-center gap-2', className);
-	const titleClassName = clsx('min-w-0 flex-1', underline && 'web:hover:underline');
-
 	return (
-		<View className={headerClassName}>
+		<View className={clsx('w-full min-w-0 flex-row items-center gap-2', className)}>
 			{icon}
-			<Text type="title" className={titleClassName} numberOfLines={1} ellipsizeMode="tail">
+			<Text
+				type="title"
+				className={clsx('min-w-0 flex-1', underline && 'web:hover:underline')}
+				numberOfLines={1}
+				ellipsizeMode="tail"
+			>
 				{header}
 			</Text>
 		</View>

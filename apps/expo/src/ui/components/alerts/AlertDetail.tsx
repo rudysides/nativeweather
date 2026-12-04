@@ -23,14 +23,13 @@ export const AlertDetail = ({ alert }: AlertDetailProps) => {
 	const expires = formatAlertExpiry(alert.expires, language, location?.tzId);
 	const severity = alert.severity.toLowerCase();
 	const severityKey = severityKeys.includes(severity) ? severity : 'unknown';
-	const severityClassName = clsx('font-semibold', levelTextClass[getAlertSeverityLevel(alert.severity)]);
 
 	return (
 		<View className="gap-4">
 			<RoundView className="gap-2 p-4">
 				<View className="items-center gap-1">
 					<Text type="sectiontitle">{t('alerts.severity')}</Text>
-					<Text type="body" className={severityClassName}>
+					<Text type="body" className={clsx('font-semibold', levelTextClass[getAlertSeverityLevel(alert.severity)])}>
 						{t(`alerts.severity.${severityKey}`)}
 					</Text>
 				</View>

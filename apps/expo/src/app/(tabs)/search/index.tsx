@@ -5,8 +5,6 @@ import { clsx } from 'clsx';
 import { Platform, View } from 'react-native';
 import { useCitySelection } from '@/hooks/useCitySelection';
 
-const searchClassName = clsx('gap-4', desktopWidth);
-
 export default function SearchScreen() {
 	const { t } = useTranslate('common');
 	const { query, setQuery, cities, selectCity, submit } = useCitySelection();
@@ -15,7 +13,7 @@ export default function SearchScreen() {
 
 	return (
 		<ScreenWrapper dismissKeyboard>
-			<View className={searchClassName}>
+			<View className={clsx('gap-4', desktopWidth)}>
 				{isWeb && <Text type="screentitle">{t('search.title')}</Text>}
 				<SearchField value={query} onChangeText={setQuery} onSubmit={() => void submit()} autoFocus={autoFocus} />
 				<CityList cities={cities} onSelect={selectCity} />

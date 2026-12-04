@@ -9,10 +9,6 @@ import { Pressable } from 'react-native';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 import { shareWeather } from '../../utils/shareWeather';
 
-const circle = { borderRadius: 999, padding: 10 };
-const circleSize = 44;
-const menuStyle = { width: circleSize, height: circleSize };
-
 interface CityHeaderButtonsProps {
 	weather: NormalizedData;
 }
@@ -39,7 +35,7 @@ export const CityHeaderButtons = ({ weather }: CityHeaderButtonsProps) => {
 			<Stack.Toolbar placement="left">
 				<Stack.Toolbar.View hidesSharedBackground>
 					<Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBackOrHome}>
-						<GlassView glassEffectStyle="clear" isInteractive style={circle}>
+						<GlassView glassEffectStyle="clear" isInteractive style={{ borderRadius: 999, padding: 10 }}>
 							<SymbolView name="chevron.left" size={24} weight="semibold" tintColor="white" />
 						</GlassView>
 					</Pressable>
@@ -48,11 +44,11 @@ export const CityHeaderButtons = ({ weather }: CityHeaderButtonsProps) => {
 			<Stack.Toolbar placement="right">
 				<Stack.Toolbar.View hidesSharedBackground>
 					<MenuView
-						style={menuStyle}
+						style={{ width: 44, height: 44 }}
 						actions={actions}
 						onPressAction={({ nativeEvent }) => onAction(nativeEvent.event)}
 					>
-						<GlassView glassEffectStyle="clear" isInteractive style={circle}>
+						<GlassView glassEffectStyle="clear" isInteractive style={{ borderRadius: 999, padding: 10 }}>
 							<SymbolView name="ellipsis" size={24} weight="semibold" tintColor="white" />
 						</GlassView>
 					</MenuView>

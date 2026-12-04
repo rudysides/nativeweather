@@ -41,18 +41,16 @@ interface ToggleOptionProps {
 
 const ToggleOption = ({ option, selected, selectedColor, onChange }: ToggleOptionProps) => {
 	const accessibilityState = { selected };
-	const optionStyle = selected ? { backgroundColor: selectedColor } : undefined;
-	const labelClassName = clsx('font-semibold', selected && 'text-ui-foreground');
 
 	return (
 		<NativePressable
 			onPress={() => onChange(option)}
 			accessibilityRole="button"
 			accessibilityState={accessibilityState}
-			style={optionStyle}
+			style={selected ? { backgroundColor: selectedColor } : undefined}
 			className="flex-1 items-center rounded-full py-1.5 web:hover:bg-tertiary-system-background"
 		>
-			<Text type="caption" className={labelClassName}>
+			<Text type="caption" className={clsx('font-semibold', selected && 'text-ui-foreground')}>
 				{option}
 			</Text>
 		</NativePressable>

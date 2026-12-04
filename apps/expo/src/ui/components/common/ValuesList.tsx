@@ -44,8 +44,6 @@ interface ValueRowProps {
 const ValueRow = ({ item, index, showIndex, valueClassName }: ValueRowProps) => {
 	const { name, value, description, className, color, leading } = item;
 	const indexBadge = showIndex && <IndexBadge position={index + 1} />;
-	const nameClassName = clsx('font-semibold', valueClassName, className);
-	const nameStyle = color ? { color } : undefined;
 
 	return (
 		<>
@@ -53,7 +51,11 @@ const ValueRow = ({ item, index, showIndex, valueClassName }: ValueRowProps) => 
 			<View className="w-full flex-row items-center gap-4">
 				{leading ?? indexBadge}
 				<View className="flex-1">
-					<Text type="body" className={nameClassName} style={nameStyle}>
+					<Text
+						type="body"
+						className={clsx('font-semibold', valueClassName, className)}
+						style={color ? { color } : undefined}
+					>
 						{name}
 					</Text>
 					{value && (

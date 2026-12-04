@@ -30,8 +30,6 @@ export interface TextProps extends NativeTextProps {
 	type: TextType;
 }
 
-export const Text = ({ type, className, ...rest }: TextProps) => {
-	const textClassName = clsx('text-label', textStyles[type], className);
-
-	return <NativeText {...rest} className={textClassName} />;
-};
+export const Text = ({ type, className, ...rest }: TextProps) => (
+	<NativeText {...rest} className={clsx('text-label', textStyles[type], className)} />
+);

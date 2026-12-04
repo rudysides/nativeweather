@@ -11,8 +11,6 @@ import { WeatherIcon } from '../../../utils/mappings/weatherIcons';
 
 type ForecastDay = NormalizedData['forecast']['forecastday'][number];
 
-const dividerStyle = { borderBottomWidth: StyleSheet.hairlineWidth };
-
 interface DayRowProps {
 	forecastDay: ForecastDay;
 	index: number;
@@ -29,11 +27,13 @@ const DayRow = ({ forecastDay, index, isLast, onSelectDay }: DayRowProps) => {
 	const condition = t(getConditionLabelKey(day.condition.code, 1)).toLowerCase();
 	const minTemperature = formatTemperature({ celsius: day.minTempC, fahrenheit: day.minTempF, currentTemp });
 	const maxTemperature = formatTemperature({ celsius: day.maxTempC, fahrenheit: day.maxTempF, currentTemp });
-	const rowStyle = isLast ? undefined : dividerStyle;
 
 	return (
 		<Pressable onPress={() => onSelectDay(index)} className="px-4">
-			<View className="w-full flex-row items-center justify-between border-separator py-2" style={rowStyle}>
+			<View
+				className="w-full flex-row items-center justify-between border-separator py-2"
+				style={isLast ? undefined : { borderBottomWidth: StyleSheet.hairlineWidth }}
+			>
 				<Text type="body" className="w-14 font-semibold" numberOfLines={1}>
 					{weekday}
 				</Text>

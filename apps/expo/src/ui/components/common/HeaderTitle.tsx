@@ -10,12 +10,10 @@ interface HeaderTitleProps {
 }
 
 export const HeaderTitle = ({ children, icon, className }: HeaderTitleProps) => {
-	const titleClassName = clsx('text-[17px]', className);
-
 	return (
 		<View className="flex-row items-center gap-2">
 			{icon}
-			<Text type="title" numberOfLines={1} className={titleClassName}>
+			<Text type="title" numberOfLines={1} className={clsx('text-[17px]', className)}>
 				{children}
 			</Text>
 		</View>

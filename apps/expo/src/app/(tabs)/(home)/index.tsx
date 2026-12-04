@@ -42,7 +42,6 @@ const HomeScreen = () => {
 	const { top } = useSafeAreaInsets();
 	const { showLocalWeather, favorites, error, onRemove } = useHomeLists();
 	const [refreshing, setRefreshing] = useState(false);
-	const contentStyle = Platform.OS === 'ios' ? undefined : { paddingTop: top };
 	const showLogo = Platform.OS !== 'web';
 
 	const onRefresh = async () => {
@@ -62,7 +61,7 @@ const HomeScreen = () => {
 	return (
 		<View className="flex-1 bg-screen-background">
 			<ScreenWrapper refreshControl={refreshControl}>
-				<View className="gap-4" style={contentStyle}>
+				<View className="gap-4" style={Platform.OS === 'ios' ? undefined : { paddingTop: top }}>
 					{showLogo && (
 						<View className="pt-2">
 							<NativeWeatherLogo colorClassName="accent-label" />

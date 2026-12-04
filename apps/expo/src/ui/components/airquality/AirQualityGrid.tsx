@@ -20,7 +20,6 @@ const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 	const { label, itemKey, units, value: getValue } = pollutants[id];
 	const value = getValue(current);
 	const valueLabel = `${value}${units}`;
-	const dotClassName = clsx('h-2.5 w-2.5 rounded-full', levelBgClass[getAirQualityLevel(id, value)]);
 
 	return (
 		<Pressable
@@ -35,7 +34,7 @@ const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 			</View>
 			<View className="flex-row items-center justify-end gap-2">
 				<Text type="data">{valueLabel}</Text>
-				<View className={dotClassName} />
+				<View className={clsx('h-2.5 w-2.5 rounded-full', levelBgClass[getAirQualityLevel(id, value)])} />
 			</View>
 		</Pressable>
 	);

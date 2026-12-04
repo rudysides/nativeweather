@@ -175,7 +175,6 @@ export const MapNavigation = ({ bearing, onZoomIn, onZoomOut, onLocate, onResetN
 	const { t } = useTranslate('weather');
 	const normalizedBearing = ((bearing % 360) + 360) % 360;
 	const direction = directions[Math.round(normalizedBearing / 22.5) % directions.length];
-	const needleStyle = { transform: [{ rotate: `${-bearing}deg` }] };
 
 	return (
 		<>
@@ -196,7 +195,7 @@ export const MapNavigation = ({ bearing, onZoomIn, onZoomOut, onLocate, onResetN
 					accessibilityLabel="Reset north"
 					className="h-11 w-11 items-center justify-center rounded-full"
 				>
-					<View className="h-7 w-1" style={needleStyle}>
+					<View className="h-7 w-1" style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
 						<View className="h-3.5 w-1 rounded-t-full bg-system-red" />
 						<View className="h-3.5 w-1 rounded-b-full bg-system-gray" />
 					</View>

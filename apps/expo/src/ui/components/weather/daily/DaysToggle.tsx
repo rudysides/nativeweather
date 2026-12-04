@@ -16,20 +16,18 @@ const DayTab = ({ date, index, selected, onSelect }: DayTabProps) => {
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const weekday = formatWeekday(date, language);
 	const accessibilityState = { selected };
-	const tabClassName = clsx(
-		'min-h-10 flex-1 items-center justify-center rounded-3xl border border-hairline py-2',
-		selected && 'border-primary-blue bg-primary-blue active:bg-primary-blue web:hover:bg-primary-blue!'
-	);
-	const labelClassName = clsx('font-semibold', selected && 'text-ui-foreground');
 
 	return (
 		<Pressable
 			onPress={() => onSelect(index)}
 			accessibilityRole="tab"
 			accessibilityState={accessibilityState}
-			className={tabClassName}
+			className={clsx(
+				'min-h-10 flex-1 items-center justify-center rounded-3xl border border-hairline py-2',
+				selected && 'border-primary-blue bg-primary-blue active:bg-primary-blue web:hover:bg-primary-blue!'
+			)}
 		>
-			<Text type="body" className={labelClassName}>
+			<Text type="body" className={clsx('font-semibold', selected && 'text-ui-foreground')}>
 				{weekday}
 			</Text>
 		</Pressable>

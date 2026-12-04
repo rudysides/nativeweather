@@ -1,6 +1,5 @@
 import { selectUnit, useStorageString } from '@/core';
 import type { WeatherMapLayer } from '@/core';
-import type { ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { Text } from '../common/Text';
 
@@ -50,10 +49,6 @@ const windStops: Stop[] = [
 
 const labelled = (stops: Stop[], values: number[]) => stops.filter(({ value }) => values.includes(value));
 
-interface GradientStyle extends ViewStyle {
-	backgroundImage: string;
-}
-
 interface GradientLegendProps {
 	stops: Stop[];
 	labelStops?: Stop[];
@@ -66,33 +61,25 @@ interface LegendLabelProps {
 	left: number;
 }
 
-const LegendLabel = ({ label, left }: LegendLabelProps) => {
-	const labelStyle = { left: `${left}%` };
-
-	return (
-		<View className="absolute items-center" style={labelStyle}>
-			<Text type="caption" className="font-semibold text-black!">
-				{label}
-			</Text>
-			<View className="h-4 w-[2px] bg-black" />
-		</View>
-	);
-};
+const LegendLabel = ({ label, left }: LegendLabelProps) => (
+	<View className="absolute items-center" style={{ left: `${left}%` }}>
+		<Text type="caption" className="font-semibold text-black!">
+			{label}
+		</Text>
+		<View className="h-4 w-[2px] bg-black" />
+	</View>
+);
 
 const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: GradientLegendProps) => {
 	const min = stops[0].value;
 	const max = stops[stops.length - 1].value;
 	const location = (value: number) => ((value - min) / (max - min)) * 100;
 	const gradientStops = stops.map((stop) => `${stop.color} ${location(stop.value)}%`).join(', ');
-	const style: GradientStyle = {
-		flex: 1,
-		backgroundImage: `linear-gradient(90deg, ${gradientStops})`,
-	};
 
 	return (
 		<View className="w-full">
 			<View className="relative mt-2 h-14 w-full overflow-hidden rounded-2xl">
-				<View style={style}>
+				<View style={{ flex: 1, backgroundImage: `linear-gradient(90deg, ${gradientStops})` }}>
 					<View className="mr-6 ml-1 flex-1 md:mr-7">
 						{labelStops.map((stop) => (
 							<LegendLabel key={stop.value} label={formatLabel(stop.value)} left={location(stop.value)} />

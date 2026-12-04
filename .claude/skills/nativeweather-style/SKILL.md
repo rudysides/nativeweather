@@ -33,16 +33,15 @@ interface TextProps extends NativeTextProps {
 	type: TextType;
 }
 
-export const Text = ({ type, className, ...rest }: TextProps) => {
-	const textClassName = clsx('text-label', textStyles[type], className);
-
-	return <NativeText {...rest} className={textClassName} />;
-};
+export const Text = ({ type, className, ...rest }: TextProps) => (
+	<NativeText {...rest} className={clsx('text-label', textStyles[type], className)} />
+);
 ```
 
 - Styling is uniwind `className` (+ `clsx`); variant class maps sit at the top of the file.
 - Allowed values spelled out by name in their own union type (`type TextType = 'a' | 'b'`). Layout is whatever `pnpm format` (oxfmt) produces; never fight the formatter.
 - Props as `interface <Name>Props extends Native<Name>Props { … }` (or plain `interface <Name>Props { … }`), one prop per line; no `type X = { … }` or inline `A & { … }` intersections.
 - Destructure props in the signature with defaults there; pass the rest through with `...rest`.
-- Each derived value gets its own named `const` before `return`; no expressions buried inside JSX or `className`. Blank line before `return`.
+- Styles go straight into the JSX: `className={clsx(…)}`, `style={{ … }}`. Never a `const xClassName`/`xStyle` holding classes or a style object; only variant maps (`textStyles`) and values shared by several files or elements stay as constants.
+- Other derived values get their own named `const` before `return`. Blank line before `return`.
 - A component or function whose whole body is one simple expression keeps the short form: `export const MapsView = () => null;`, `const CardSkeleton = () => <Skeleton className="h-32" />;`. Use a block body with `return` only once there are hooks, derived values or JSX spanning several lines.

@@ -18,8 +18,6 @@ import { SmartSummary } from './SmartSummary';
 
 const openDay = (day: number) => router.push({ pathname: '/forecast', params: { day: String(day) } });
 
-const heroClassName = clsx('gap-4', desktopWidth);
-
 interface WeatherHeroProps {
 	weather: NormalizedData;
 }
@@ -30,7 +28,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 	const isWeb = Platform.OS === 'web';
 
 	return (
-		<View className={heroClassName}>
+		<View className={clsx('gap-4', desktopWidth)}>
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
 					<View>
@@ -65,7 +63,7 @@ export const HeroSkeleton = () => {
 	const threeColumns = useThreeColumns();
 
 	return (
-		<View className={heroClassName} role="status">
+		<View className={clsx('gap-4', desktopWidth)} role="status">
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
 					<Skeleton className="h-72" />

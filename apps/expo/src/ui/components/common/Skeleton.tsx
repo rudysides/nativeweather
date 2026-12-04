@@ -18,12 +18,9 @@ export const Skeleton = ({ className, fill = false }: SkeletonProps) => {
 		return () => pulse.stop();
 	}, [opacity]);
 
-	const animatedStyle = fill ? { opacity, flexGrow: 1 } : { opacity };
-	const skeletonClassName = clsx('w-full rounded-3xl bg-skeleton', fill && 'flex-1', className);
-
 	return (
-		<Animated.View style={animatedStyle}>
-			<View className={skeletonClassName} />
+		<Animated.View style={fill ? { opacity, flexGrow: 1 } : { opacity }}>
+			<View className={clsx('w-full rounded-3xl bg-skeleton', fill && 'flex-1', className)} />
 		</Animated.View>
 	);
 };
