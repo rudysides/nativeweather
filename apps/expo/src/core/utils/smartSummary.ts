@@ -4,11 +4,9 @@ import { formatTemperature } from './formatting/formatTemperature';
 import { selectUnit } from './formatting/selectUnit';
 
 type ForecastDay = NormalizedData['forecast']['forecastday'][number];
-type Variant = 1 | 2 | 3;
 type AQIType = 'eu' | 'us';
 type SummaryCategory = 'precip' | 'wind' | 'uv' | 'visibility' | 'aqi' | 'tempRange';
 
-/** A `summary` namespace key plus its ICU params; the UI translates and joins the parts. */
 export interface SummaryPart {
 	key: string;
 	params?: Record<string, string | number>;
@@ -27,13 +25,13 @@ interface SmartSummaryInput {
 	currentAQI: string;
 }
 
-// Stable per day, so the wording varies between days but not between renders.
-const getVariant = (...values: number[]): Variant => {
+const getVariant = (...values: number[]) => {
 	const seed = values.reduce(
 		(total, value, index) => (Number.isFinite(value) ? total + Math.abs(Math.round(value * 10)) * (index + 1) : total),
 		0
 	);
-	return ((seed % 3) + 1) as Variant;
+
+	return (seed % 3) + 1;
 };
 
 const getTempBucket = (maxTempC: number) => {
@@ -77,7 +75,7 @@ export const getSmartSummary = ({
 	currentTemp,
 	currentUnits,
 	currentAQI,
-}: SmartSummaryInput): SummaryPart[] => {
+}: SmartSummaryInput) => {
 	const snowPrecipIn = day.totalSnowCm * 0.393701;
 	const variant = getVariant(date_epoch, day.maxTempC, day.minTempC, day.totalPrecipMm, day.totalSnowCm);
 	const tempBucket = getTempBucket(day.maxTempC);
@@ -154,10 +152,8 @@ export const getSmartSummary = ({
 
 	add('tempRange', 90, `range_${getTempRangeBucket(tempRangeC)}_${variant}`, { amount: tempRange });
 
-	// Pick at most three details (one with a combo): urgent ones first, then precipitation and range, then the rest.
 	const available = candidates.filter(({ category }) => !combo?.excludes.includes(category));
-	// oxlint-disable-next-line unicorn/no-array-sort -- Hermes does not support Array#toSorted on all targets.
-	const byPriority = [...available].sort((a, b) => a.priority - b.priority);
+	const byPriority = [...available].sort((first, second) => first.priority - second.priority);
 	const preferred = [
 		...byPriority.filter(({ priority }) => priority <= 18),
 		...(hasRain || hasSnow || !combo ? available.filter(({ category }) => category === 'precip') : []),
@@ -186,7 +182,6 @@ export const getSmartSummary = ({
 					},
 				]
 			: []),
-		// Details keep the order they were added in, not the selection order.
 		...candidates.filter((candidate) => selected.includes(candidate)).map(({ key, params }) => ({ key, params })),
 	];
 };

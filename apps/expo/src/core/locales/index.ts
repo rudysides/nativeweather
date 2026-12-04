@@ -29,7 +29,6 @@ import weatherZH from './weather/zh-CN.json';
 
 export const availableLanguages = ['en-US', 'cs-CZ', 'de-DE', 'zh-CN', 'fr-FR', 'it-IT', 'pl-PL'] as const;
 
-// Tolgee's language:namespace keys, exposed through the package barrel.
 export const localeData = {
 	'en-US:common': commonEN,
 	'cs-CZ:common': commonCS,

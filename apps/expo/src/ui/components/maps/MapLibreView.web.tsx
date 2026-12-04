@@ -3,8 +3,8 @@ import {
 	getWeatherTileUrl,
 	useMapWeatherPoint,
 	useWeather,
-	WEATHER_LAYER_ID,
-	WEATHER_SOURCE_ID,
+	weatherLayerId,
+	weatherSourceId,
 	weatherRasterPaint,
 } from '@/core';
 import type { BaseMapStyle, MapLoadStatus, WeatherMapLayer } from '@/core';
@@ -133,14 +133,14 @@ export const MapLibreView = ({ interactive = false }: { interactive?: boolean })
 					{weatherLayerVisible && (
 						<Source
 							key={layer}
-							id={WEATHER_SOURCE_ID}
+							id={weatherSourceId}
 							type="raster"
 							tiles={[getWeatherTileUrl(layer)]}
 							tileSize={256}
 							minzoom={0}
 							maxzoom={6}
 						>
-							<Layer id={WEATHER_LAYER_ID} type="raster" paint={weatherRasterPaint} />
+							<Layer id={weatherLayerId} type="raster" paint={weatherRasterPaint} />
 						</Source>
 					)}
 				</Map>

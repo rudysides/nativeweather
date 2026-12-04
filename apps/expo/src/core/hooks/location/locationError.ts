@@ -11,13 +11,17 @@ export class LocalWeatherError extends Error {
 	}
 }
 
-let failedLocationRequest: LocalWeatherErrorKind | undefined;
+const failedLocationRequest: { kind?: LocalWeatherErrorKind } = {};
 
-export const getLocationRequestFailure = () => failedLocationRequest;
+export const getLocationRequestFailure = () => failedLocationRequest.kind;
 
-export const markLocationRequestFailed = (kind: LocalWeatherErrorKind) => (failedLocationRequest = kind);
+export const markLocationRequestFailed = (kind: LocalWeatherErrorKind) => {
+	failedLocationRequest.kind = kind;
+};
 
-export const clearLocationRequestFailures = () => (failedLocationRequest = undefined);
+export const clearLocationRequestFailures = () => {
+	failedLocationRequest.kind = undefined;
+};
 
 export const isExpectedLocationError = (error: LocalWeatherError) =>
 	error.kind === 'permission' || error.kind === 'unavailable' || error.kind === 'timeout';

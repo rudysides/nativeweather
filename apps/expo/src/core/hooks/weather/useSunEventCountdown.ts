@@ -7,7 +7,6 @@ interface SunEventProps {
 	timeZone: string;
 }
 
-/** Whether today's event, given as `h:mm a`, has already happened in the location's time zone. */
 export const hasSunEventPassed = (data: string, timeZone: string) => {
 	const currentTime = DateTime.now().setZone(timeZone || 'UTC');
 	const eventTime = DateTime.fromFormat(data, 'h:mm a', { zone: timeZone || 'UTC' }).set({
@@ -34,24 +33,21 @@ export const useSunEventCountdown = ({ data, tomorrowData, timeZone }: SunEventP
 	});
 	if (!currentTime.isValid || !eventTime.isValid) return null;
 
-	let nextEventMillis = eventTime.toMillis();
-	if (eventTime.toMillis() <= currentTime.toMillis()) {
-		const nextDayTime = DateTime.fromFormat(tomorrowData ?? data, 'h:mm a', { zone: timeZone || 'UTC' });
-		const nextDay = currentTime.plus({ days: 1 });
-		const nextEvent = nextDayTime.set({
-			year: nextDay.year,
-			month: nextDay.month,
-			day: nextDay.day,
-		});
-		if (!nextEvent.isValid) return null;
-		nextEventMillis = nextEvent.toMillis();
-	}
+	const hasPassed = eventTime.toMillis() <= currentTime.toMillis();
+	const nextDay = currentTime.plus({ days: 1 });
+	const tomorrowEvent = DateTime.fromFormat(tomorrowData ?? data, 'h:mm a', { zone: timeZone || 'UTC' }).set({
+		year: nextDay.year,
+		month: nextDay.month,
+		day: nextDay.day,
+	});
+	const nextEvent = hasPassed ? tomorrowEvent : eventTime;
+	if (!nextEvent.isValid) return null;
 
-	const minutesRemaining = Math.ceil((nextEventMillis - currentTime.toMillis()) / 60_000);
+	const minutesRemaining = Math.ceil((nextEvent.toMillis() - currentTime.toMillis()) / 60_000);
 	const hours = Math.floor(minutesRemaining / 60);
 	const minutes = minutesRemaining % 60;
 
-	return {
-		time: `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
-	};
+	const time = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+
+	return { time };
 };

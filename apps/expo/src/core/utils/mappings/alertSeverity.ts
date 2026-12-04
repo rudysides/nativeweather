@@ -6,4 +6,4 @@ const severityLevels: Record<string, AlertSeverityLevel> = {
 	Extreme: 'unhealthy',
 };
 
-export const getAlertSeverityLevel = (severity: string): AlertSeverityLevel => severityLevels[severity] ?? 'fair';
+export const getAlertSeverityLevel = (severity: string) => severityLevels[severity] ?? 'fair';

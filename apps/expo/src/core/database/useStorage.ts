@@ -2,25 +2,28 @@ import { useMMKVBoolean, useMMKVObject, useMMKVString } from 'react-native-mmkv'
 import { storage } from './initStorage';
 import { booleanStorageDefaults, stringStorageDefaults } from './storageDefaults';
 
-const booleanDefaults: Partial<Record<string, boolean>> = booleanStorageDefaults;
-const stringDefaults: Partial<Record<string, string>> = stringStorageDefaults;
+type StorageBooleanKey = 'showLocalWeather' | 'showWorldTime';
 
-type Fallback<K extends string, Defaults, T> = K extends keyof Defaults ? T : T | undefined;
+export type StorageStringKey = 'currentLang' | 'currentTheme' | 'currentUnits' | 'currentTemp' | 'currentAQI';
 
-export const useStorageBoolean = <K extends string>(key: K) => {
+export const useStorageBoolean = (key: StorageBooleanKey) => {
 	const [value, setValue] = useMMKVBoolean(key, storage);
-	return [value ?? booleanDefaults[key], setValue] as [
-		Fallback<K, typeof booleanStorageDefaults, boolean>,
-		ReturnType<typeof useMMKVBoolean>[1],
-	];
+	const storedValue = value ?? booleanStorageDefaults[key];
+
+	return [storedValue, setValue] as const;
 };
 
-export const useStorageString = <K extends string>(key: K) => {
+export const useStorageString = (key: StorageStringKey) => {
 	const [value, setValue] = useMMKVString(key, storage);
-	return [value ?? stringDefaults[key], setValue] as [
-		Fallback<K, typeof stringStorageDefaults, string>,
-		ReturnType<typeof useMMKVString>[1],
-	];
+	const storedValue = value ?? stringStorageDefaults[key];
+
+	return [storedValue, setValue] as const;
+};
+
+export const useFavoriteCitiesValue = () => {
+	const [favoriteCities] = useMMKVString('favoriteCities', storage);
+
+	return favoriteCities;
 };
 
 export const useStorageObject = <T>(key: string) => useMMKVObject<T>(key, storage);

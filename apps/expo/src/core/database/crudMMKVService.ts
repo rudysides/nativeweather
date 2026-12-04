@@ -16,28 +16,28 @@ const isValidCity = (city: City) =>
 	typeof city.region === 'string' &&
 	typeof city.country === 'string';
 
-// Region falls back to the name. A region equal to the country is the legacy
-// country fallback, so it is treated as missing. This keeps stored favorites
-// and freshly fetched cities comparable.
-const normalizeCity = (city: City): City => {
+const normalizeCity = (city: City) => {
 	const region = city.region === city.country ? '' : city.region;
+
 	return { ...city, region: getCityRegion({ ...city, region }) };
 };
 
-const isSameCityRaw = (a: City, b: City) => a.name === b.name && a.region === b.region && a.country === b.country;
+const hasSameFields = (first: City, second: City) =>
+	first.name === second.name && first.region === second.region && first.country === second.country;
 
-const dedupeCities = (cities: City[]): City[] =>
-	cities.reduce<City[]>((acc, city) => (acc.some((c) => isSameCityRaw(c, city)) ? acc : [...acc, city]), []);
+const dedupeCities = (cities: City[]) =>
+	cities.filter((city, index) => cities.findIndex((other) => hasSameFields(other, city)) === index);
 
 const saveFavoriteCities = (cities: City[]) => storage.set('favoriteCities', JSON.stringify(cities));
 
-export const isSameCity = (a: City, b: City) => isSameCityRaw(normalizeCity(a), normalizeCity(b));
+export const isSameCity = (first: City, second: City) => hasSameFields(normalizeCity(first), normalizeCity(second));
 
-export const getFavoriteCities = (): City[] => {
+export const getFavoriteCities = () => {
 	const data = storage.getString('favoriteCities');
 
 	if (data === undefined) {
 		saveFavoriteCities(defaultFavoriteCities);
+
 		return [...defaultFavoriteCities];
 	}
 
@@ -46,7 +46,6 @@ export const getFavoriteCities = (): City[] => {
 		if (!Array.isArray(parsed)) return [];
 
 		const cities = dedupeCities(parsed.filter(isValidCity).map(normalizeCity));
-		// Persist the migrated list so legacy entries are only normalized once.
 		if (JSON.stringify(cities) !== data) saveFavoriteCities(cities);
 		return cities;
 	} catch (error) {
@@ -57,7 +56,7 @@ export const getFavoriteCities = (): City[] => {
 
 export const isCityInFavorites = (city: City) => getFavoriteCities().some((fav) => isSameCity(fav, city));
 
-export const addFavoriteCity = (city: City): boolean => {
+export const addFavoriteCity = (city: City) => {
 	if (!city.name || !city.region || !city.country) return false;
 
 	const normalized = normalizeCity(city);
@@ -68,7 +67,7 @@ export const addFavoriteCity = (city: City): boolean => {
 	return true;
 };
 
-export const removeFavoriteCity = (city: City): boolean => {
+export const removeFavoriteCity = (city: City) => {
 	const favorites = getFavoriteCities();
 	const updatedFavorites = favorites.filter((fav) => !isSameCity(fav, city));
 	if (favorites.length === updatedFavorites.length) return false;

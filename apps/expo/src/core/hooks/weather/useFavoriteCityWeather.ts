@@ -1,6 +1,6 @@
 import { fetchWeather } from '@nativeweather/api';
 import { getFavoriteCities, isSameCity, removeFavoriteCity } from '../../database/crudMMKVService';
-import { useStorageBoolean, useStorageString } from '../../database/useStorage';
+import { useFavoriteCitiesValue, useStorageBoolean } from '../../database/useStorage';
 import type { City, CityCard } from '@nativeweather/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocalWeather } from './weatherStore';
@@ -15,8 +15,12 @@ interface RefreshFavoritesProps {
 	onSettled?: () => void;
 }
 
-export const useFavoriteCityWeather = ({ refresh = false }: { refresh?: boolean } = {}) => {
-	const [favoriteCitiesValue] = useStorageString('favoriteCities');
+interface UseFavoriteCityWeatherProps {
+	refresh?: boolean;
+}
+
+export const useFavoriteCityWeather = ({ refresh = false }: UseFavoriteCityWeatherProps = {}) => {
+	const favoriteCitiesValue = useFavoriteCitiesValue();
 	const [showLocalWeather] = useStorageBoolean('showLocalWeather');
 	const [favoritesData, setFavoritesData] = useState<FavoriteCity[]>([]);
 	const [loading, setLoading] = useState(refresh);
@@ -31,18 +35,18 @@ export const useFavoriteCityWeather = ({ refresh = false }: { refresh?: boolean 
 
 			try {
 				const cities = getFavoriteCities();
-				let localRefreshFailed = false;
 				const localWeatherData = useLocalWeather.getState().weatherData;
-
-				if (showLocalWeather && localWeatherData) {
-					const weatherData = await fetchWeather([localWeatherData.location.lat, localWeatherData.location.lon], {
-						signal: controller.signal,
-					});
-					if (controller.signal.aborted) return;
-					if (weatherData) await useLocalWeather.getState().setWeatherData(weatherData);
-					else localRefreshFailed = true;
-				}
+				const localWeather =
+					showLocalWeather && localWeatherData
+						? await fetchWeather([localWeatherData.location.lat, localWeatherData.location.lon], {
+								signal: controller.signal,
+							})
+						: undefined;
 				if (controller.signal.aborted) return;
+				if (localWeather) await useLocalWeather.getState().setWeatherData(localWeather);
+				if (controller.signal.aborted) return;
+
+				const localRefreshFailed = localWeather === null;
 
 				const results = await Promise.all(
 					cities.map(async (city) => {
@@ -56,7 +60,7 @@ export const useFavoriteCityWeather = ({ refresh = false }: { refresh?: boolean 
 
 				const hasError = localRefreshFailed || results.some((result) => !result);
 
-				setFavoritesData(results.filter((result): result is NonNullable<typeof result> => result !== null));
+				setFavoritesData(results.filter((result) => result !== null));
 				return { hasError, hasFavorites: cities.length > 0 };
 			} finally {
 				if (refreshAbortRef.current === controller) {
@@ -81,9 +85,11 @@ export const useFavoriteCityWeather = ({ refresh = false }: { refresh?: boolean 
 
 	useEffect(() => () => refreshAbortRef.current?.abort(), []);
 
+	const favoriteCount = favoriteCitiesValue === undefined ? 0 : getFavoriteCities().length;
+
 	return {
 		favoritesData,
-		favoriteCount: favoriteCitiesValue === undefined ? 0 : getFavoriteCities().length,
+		favoriteCount,
 		loading,
 		refreshFavoriteCities,
 		handleRemoveCity,

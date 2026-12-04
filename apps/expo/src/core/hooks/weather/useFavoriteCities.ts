@@ -4,24 +4,26 @@ import {
 	isCityInFavorites,
 	removeFavoriteCity,
 } from '../../database/crudMMKVService';
-import { useStorageString } from '../../database/useStorage';
+import { useFavoriteCitiesValue } from '../../database/useStorage';
 import type { City } from '@nativeweather/types';
 
 const handleFavoriteToggle = (city: City) => {
-	if (isCityInFavorites(city)) {
-		removeFavoriteCity(city);
-		return 'remove' as const;
-	}
-	addFavoriteCity(city);
-	return 'add' as const;
+	const isFavorite = isCityInFavorites(city);
+
+	if (isFavorite) removeFavoriteCity(city);
+	else addFavoriteCity(city);
+
+	return isFavorite ? 'remove' : 'add';
 };
 
 export const useFavoriteCities = () => {
-	const [favoriteCitiesValue] = useStorageString('favoriteCities');
+	const favoriteCitiesValue = useFavoriteCitiesValue();
+
+	const favoriteCount = favoriteCitiesValue === undefined ? 0 : getFavoriteCities().length;
 
 	return {
 		favoriteCitiesValue,
-		favoriteCount: favoriteCitiesValue === undefined ? 0 : getFavoriteCities().length,
+		favoriteCount,
 		handleFavoriteToggle,
 	};
 };

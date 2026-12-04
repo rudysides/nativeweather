@@ -2,8 +2,8 @@ export type WeatherMapLayer = 'tmp2m' | 'precip' | 'wind';
 export type BaseMapStyle = 'liberty' | 'positron';
 export type MapLoadStatus = 'loading' | 'ready' | 'error';
 
-export const WEATHER_SOURCE_ID = 'weatherapi';
-export const WEATHER_LAYER_ID = 'weatherapi-layer';
+export const weatherSourceId = 'weatherapi';
+export const weatherLayerId = 'weatherapi-layer';
 
 export const getBaseMapUrl = (style: BaseMapStyle) => `https://tiles.openfreemap.org/styles/${style}`;
 

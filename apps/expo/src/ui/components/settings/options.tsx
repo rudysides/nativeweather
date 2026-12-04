@@ -1,4 +1,5 @@
 import { availableLanguages } from '@/core';
+import type { StorageStringKey } from '@/core';
 import { Languages, Moon, Paintbrush, Ruler, Sun, Thermometer } from '@/ui/components/icons/lucide';
 import type { ReactNode } from 'react';
 import { AirQualitySettingsIcon } from '../icons/settings/AirQualitySettingsIcon';
@@ -28,7 +29,7 @@ interface SettingValue {
 }
 
 interface SettingOption {
-	storageKey: string;
+	storageKey: StorageStringKey;
 	/** Key in the `settings` namespace. */
 	titleKey: string;
 	/** Title of the choice page, when it differs from the row's. */

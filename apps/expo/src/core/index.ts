@@ -1,5 +1,6 @@
 export { initStorageDefaults } from './database/initStorageDefaults';
 export { useStorageBoolean, useStorageString } from './database/useStorage';
+export type { StorageStringKey } from './database/useStorage';
 export { getFavoriteCities, isCityInFavorites } from './database/crudMMKVService';
 export { useAppVersion } from './hooks/useAppVersion';
 export { useCitySearch } from './hooks/search/useCitySearch';
@@ -16,9 +17,9 @@ export * from './utils';
 export {
 	getBaseMapUrl,
 	getWeatherTileUrl,
+	weatherLayerId,
 	weatherRasterPaint,
-	WEATHER_LAYER_ID,
-	WEATHER_SOURCE_ID,
+	weatherSourceId,
 } from './constants/weatherMap';
 export type { BaseMapStyle, MapLoadStatus, WeatherMapLayer } from './constants/weatherMap';
 export { useMapWeatherPoint } from './hooks/maps/useMapWeatherPoint';

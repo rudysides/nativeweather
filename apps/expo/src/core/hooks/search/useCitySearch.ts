@@ -7,7 +7,6 @@ import { useStorageObject } from '../../database/useStorage';
 const debounceMs = 250;
 const maxRecents = 10;
 
-/** The text being searched, its suggestions (debounced, the previous request is aborted) and the recent picks. */
 export const useCitySearch = () => {
 	const [recents = [], setRecents] = useStorageObject<City[]>('savedRecents');
 	const [query, setQuery] = useState('');

@@ -30,7 +30,6 @@ export const useLocation = () => {
 		setError(null);
 
 		try {
-			// Don't re-prompt after a denied or failed request until the user toggles local weather.
 			const previousFailure = getLocationRequestFailure();
 			if (previousFailure) {
 				setError(previousFailure);

@@ -6,14 +6,16 @@ interface WeatherData {
 	airQualityData: OpenMeteoAQI | null;
 }
 
-const isSameLocation = (a: NormalizedData | null, b: NormalizedData) =>
-	a?.location.lat === b.location.lat && a?.location.lon === b.location.lon;
+const isSameLocation = (current: NormalizedData | null, next: NormalizedData) =>
+	current?.location.lat === next.location.lat && current?.location.lon === next.location.lon;
 
 export const createWeatherDataUpdater = (get: () => WeatherData, set: (state: Partial<WeatherData>) => void) => {
-	let requestId = 0;
+	const latest = { requestId: 0 };
 
 	return async (data: NormalizedData | null) => {
-		const request = ++requestId;
+		latest.requestId += 1;
+
+		const request = latest.requestId;
 
 		if (!data) {
 			set({ weatherData: null, airQualityData: null });
@@ -23,8 +25,7 @@ export const createWeatherDataUpdater = (get: () => WeatherData, set: (state: Pa
 		set(isSameLocation(get().weatherData, data) ? { weatherData: data } : { weatherData: data, airQualityData: null });
 
 		const airQuality = await fetchAirQuality(data.location.lat, data.location.lon);
-		// A newer update may have landed while air quality was loading.
-		if (airQuality && request === requestId && isSameLocation(get().weatherData, data)) {
+		if (airQuality && request === latest.requestId && isSameLocation(get().weatherData, data)) {
 			set({ airQualityData: airQuality });
 		}
 	};

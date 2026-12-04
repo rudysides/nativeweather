@@ -6,14 +6,14 @@ import { useStorageString } from '../../database/useStorage';
 import { formatTemperature } from '../../utils/formatting/formatTemperature';
 import { selectUnit } from '../../utils/formatting/selectUnit';
 
-export type MapWeatherPoint = {
+export interface MapWeatherPoint {
 	lngLat: [number, number];
 	layer: WeatherMapLayer;
 	status: 'loading' | 'ready' | 'error';
 	value?: string;
 	detail?: string;
 	location?: string;
-};
+}
 
 const formatWeatherPoint = (
 	layer: WeatherMapLayer,
@@ -67,7 +67,7 @@ export const useMapWeatherPoint = (gustLabel: string) => {
 		abortRef.current = controller;
 		setWeatherPoint({ lngLat, layer, status: 'loading' });
 
-		const weather = await fetchWeather([lngLat[1], lngLat[0]].map((n) => n.toFixed(4)).join(','), {
+		const weather = await fetchWeather([lngLat[1], lngLat[0]].map((coordinate) => coordinate.toFixed(4)).join(','), {
 			signal: controller.signal,
 		});
 		if (requestRef.current !== requestId) return;

@@ -28,11 +28,7 @@ export interface AirQualityWidgetSnapshot {
 	pollutants: { label: string; value: number; level: AirQualityLevel }[];
 }
 
-/** Display-ready strings and levels; colours, icons and translations are resolved by the caller. */
-export const buildLocalWidgetSnapshot = (
-	weather: NormalizedData,
-	{ currentTemp }: WidgetPreferences
-): LocalWidgetSnapshot => {
+export const buildLocalWidgetSnapshot = (weather: NormalizedData, { currentTemp }: WidgetPreferences) => {
 	const { current, location } = weather;
 	const day = weather.forecast.forecastday[0].day;
 	const format = (celsius: number, fahrenheit: number) => formatTemperature({ celsius, fahrenheit, currentTemp });
@@ -50,10 +46,7 @@ export const buildLocalWidgetSnapshot = (
 	};
 };
 
-export const buildAirQualityWidgetSnapshot = (
-	{ current }: OpenMeteoAQI,
-	{ currentAQI }: WidgetPreferences
-): AirQualityWidgetSnapshot => ({
+export const buildAirQualityWidgetSnapshot = ({ current }: OpenMeteoAQI, { currentAQI }: WidgetPreferences) => ({
 	aqi: currentAQI === 'EU' ? current.european_aqi : current.us_aqi,
 	pollutants: [
 		{ label: 'PM2.5', value: current.pm2_5, level: getAirQualityLevel('pm25', current.pm2_5) },

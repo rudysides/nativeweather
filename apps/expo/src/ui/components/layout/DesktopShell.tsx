@@ -65,11 +65,14 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 
 	return (
 		<View className="flex-1 flex-row bg-screen-background">
-			<View className="w-85 lg:w-96 xl:w-112 border-r border-hairline bg-sidebar-background">
+			<View className="w-85 border-r border-hairline bg-sidebar-background lg:w-96 xl:w-112">
 				{/* Under the overlay title bar the traffic lights sit at the start of this row, centred on it. */}
 				<View
 					{...dragRegion}
-					className={clsx('flex-row items-center justify-between px-4 lg:px-5 xl:px-6 py-4', overlayTitleBar && 'pt-10')}
+					className={clsx(
+						'flex-row items-center justify-between px-4 py-4 lg:px-5 xl:px-6',
+						overlayTitleBar && 'pt-10'
+					)}
 				>
 					{logo}
 					{settingsButton}

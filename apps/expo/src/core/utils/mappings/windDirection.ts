@@ -1,25 +1,30 @@
-export const getDirection = (angle: number | null | undefined, type: 'short' | 'long', t: (key: string) => string) => {
+export const getDirection = (
+	angle: number | null | undefined,
+	type: 'short' | 'long',
+	translate: (key: string) => string
+) => {
 	if (angle == null) return null;
 
-	const DIRECTIONS = [
-		t(`wind.label.${type}.N`),
-		t(`wind.label.${type}.NNE`),
-		t(`wind.label.${type}.NE`),
-		t(`wind.label.${type}.ENE`),
-		t(`wind.label.${type}.E`),
-		t(`wind.label.${type}.ESE`),
-		t(`wind.label.${type}.SE`),
-		t(`wind.label.${type}.SSE`),
-		t(`wind.label.${type}.S`),
-		t(`wind.label.${type}.SSW`),
-		t(`wind.label.${type}.SW`),
-		t(`wind.label.${type}.WSW`),
-		t(`wind.label.${type}.W`),
-		t(`wind.label.${type}.WNW`),
-		t(`wind.label.${type}.NW`),
-		t(`wind.label.${type}.NNW`),
-	] as const;
+	const directions = [
+		translate(`wind.label.${type}.N`),
+		translate(`wind.label.${type}.NNE`),
+		translate(`wind.label.${type}.NE`),
+		translate(`wind.label.${type}.ENE`),
+		translate(`wind.label.${type}.E`),
+		translate(`wind.label.${type}.ESE`),
+		translate(`wind.label.${type}.SE`),
+		translate(`wind.label.${type}.SSE`),
+		translate(`wind.label.${type}.S`),
+		translate(`wind.label.${type}.SSW`),
+		translate(`wind.label.${type}.SW`),
+		translate(`wind.label.${type}.WSW`),
+		translate(`wind.label.${type}.W`),
+		translate(`wind.label.${type}.WNW`),
+		translate(`wind.label.${type}.NW`),
+		translate(`wind.label.${type}.NNW`),
+	];
 
 	const index = Math.round(angle / 22.5) % 16;
-	return DIRECTIONS[index];
+
+	return directions[index];
 };

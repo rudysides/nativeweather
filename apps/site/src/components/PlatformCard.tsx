@@ -33,7 +33,11 @@ export const PlatformCard = ({
 				</div>
 			</div>
 			{onAction ? (
-				<button type="button" onClick={onAction} className={`${buttonClassName} cursor-pointer hover:bg-primary-blue/90`}>
+				<button
+					type="button"
+					onClick={onAction}
+					className={`${buttonClassName} cursor-pointer hover:bg-primary-blue/90`}
+				>
 					{actionLabel}
 				</button>
 			) : href ? (
