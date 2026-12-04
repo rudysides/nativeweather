@@ -31,7 +31,6 @@ export type WeatherCondition = {
 	possible: boolean;
 };
 
-// Canonical WeatherAPI condition IDs. Future source adapters map into these IDs before UI rendering.
 export const weatherConditions: Record<number, WeatherCondition> = {
 	1000: { icon: 'clear', landscape: 'clear', precipitation: 'none', thunder: false, possible: false },
 	1003: {
@@ -293,5 +292,5 @@ export const weatherConditions: Record<number, WeatherCondition> = {
 	},
 };
 
-export const getWeatherCondition = (code: number | null | undefined): WeatherCondition | null =>
+export const getWeatherCondition = (code: number | null | undefined) =>
 	code == null ? null : (weatherConditions[code] ?? null);

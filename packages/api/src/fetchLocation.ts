@@ -1,12 +1,9 @@
 import type { City } from '@nativeweather/types';
 
-export const BASE_URL = 'https://api.nativeweather.app';
+export const baseUrl = 'https://api.nativeweather.app';
 
-export const fetchLocation = async (
-	searchedLocation: string | number[],
-	options?: { signal?: AbortSignal }
-): Promise<City[] | null> => {
-	const locationUrl = `${BASE_URL}/search.json?q=${encodeURIComponent(searchedLocation.toString())}`;
+export const fetchLocation = async (searchedLocation: string | number[], options?: { signal?: AbortSignal }) => {
+	const locationUrl = `${baseUrl}/search.json?q=${encodeURIComponent(searchedLocation.toString())}`;
 
 	try {
 		const response = await fetch(locationUrl, { signal: options?.signal });
@@ -15,7 +12,7 @@ export const fetchLocation = async (
 			throw new Error(`Location request failed (${response.status})`);
 		}
 
-		const locationData = (await response.json()) as City[];
+		const locationData: City[] | null = await response.json();
 
 		if (!locationData) {
 			throw new Error("Can't fetch suggestions");
@@ -25,6 +22,7 @@ export const fetchLocation = async (
 	} catch (error) {
 		if (options?.signal?.aborted) return null;
 		console.error('Failed to fetch suggestions data:', error);
+
 		return null;
 	}
 };

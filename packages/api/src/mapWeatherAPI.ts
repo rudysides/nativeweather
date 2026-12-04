@@ -1,11 +1,11 @@
-import type { NormalizedData, WeatherAPIResponse } from '@nativeweather/types';
+import type { WeatherAPIResponse } from '@nativeweather/types';
 import { normalizeWeatherConditionCode } from './utils/weatherCondition';
 
 const mapCondition = (condition?: { code?: unknown }) => ({
 	code: normalizeWeatherConditionCode(condition?.code),
 });
 
-export const mapWeatherApi = (data: WeatherAPIResponse): NormalizedData => {
+export const mapWeatherApi = (data: WeatherAPIResponse) => {
 	return {
 		location: {
 			name: data.location.name,

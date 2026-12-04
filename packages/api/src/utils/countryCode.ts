@@ -197,4 +197,4 @@ const countries: Record<string, string> = {
 	Zimbabwe: 'zw',
 };
 
-export const countryCode = (name: string): string => countries[name] || 'Unknown country';
+export const countryCode = (name: string) => countries[name] || 'Unknown country';
