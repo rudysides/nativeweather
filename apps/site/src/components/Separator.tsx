@@ -5,5 +5,7 @@ interface SeparatorProps {
 }
 
 export const Separator = ({ className }: SeparatorProps) => {
-	return <div role="separator" className={clsx('border-b border-gray-200 dark:border-zinc-800', className)} />;
+	const separatorClassName = clsx('border-b border-gray-200 dark:border-zinc-800', className);
+
+	return <div role="separator" className={separatorClassName} />;
 };

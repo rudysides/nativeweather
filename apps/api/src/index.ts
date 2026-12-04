@@ -235,6 +235,4 @@ const sendFeedback = async (request: Request, env: Env) => {
 	}
 };
 
-const getErrorMessage = (error: unknown) => {
-	return error instanceof Error ? error.message : 'An unknown error occurred';
-};
+const getErrorMessage = (error: unknown) => (error instanceof Error ? error.message : 'An unknown error occurred');

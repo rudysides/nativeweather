@@ -1,4 +1,40 @@
+import { clsx } from 'clsx';
 import { Text } from './Text';
+
+const buttonClassName = 'shrink-0 rounded-full bg-primary-blue px-4 py-2 text-sm font-semibold text-white';
+const actionClassName = clsx(buttonClassName, 'cursor-pointer hover:bg-primary-blue/90');
+const linkClassName = clsx(buttonClassName, 'hover:bg-primary-blue/90');
+const disabledClassName = clsx(buttonClassName, 'cursor-not-allowed opacity-50');
+
+interface PlatformActionProps {
+	label: string;
+	href?: string;
+	onAction?: () => void;
+}
+
+const PlatformAction = ({ label, href, onAction }: PlatformActionProps) => {
+	if (onAction) {
+		return (
+			<button type="button" onClick={onAction} className={actionClassName}>
+				{label}
+			</button>
+		);
+	}
+
+	if (href) {
+		return (
+			<a href={href} className={linkClassName}>
+				{label}
+			</a>
+		);
+	}
+
+	return (
+		<span aria-disabled="true" className={disabledClassName}>
+			{label}
+		</span>
+	);
+};
 
 interface PlatformCardProps {
 	icon: string;
@@ -21,8 +57,6 @@ export const PlatformCard = ({
 	onAction,
 	iconClassName,
 }: PlatformCardProps) => {
-	const buttonClassName = 'shrink-0 rounded-full bg-primary-blue px-4 py-2 text-sm font-semibold text-white';
-
 	return (
 		<div className="flex flex-row items-center justify-between gap-2">
 			<div className="flex flex-row items-center gap-2">
@@ -32,23 +66,7 @@ export const PlatformCard = ({
 					{subtitle && <Text className="text-left">{subtitle}</Text>}
 				</div>
 			</div>
-			{onAction ? (
-				<button
-					type="button"
-					onClick={onAction}
-					className={`${buttonClassName} cursor-pointer hover:bg-primary-blue/90`}
-				>
-					{actionLabel}
-				</button>
-			) : href ? (
-				<a href={href} className={`${buttonClassName} hover:bg-primary-blue/90`}>
-					{actionLabel}
-				</a>
-			) : (
-				<span aria-disabled="true" className={`${buttonClassName} cursor-not-allowed opacity-50`}>
-					{actionLabel}
-				</span>
-			)}
+			<PlatformAction label={actionLabel} href={href} onAction={onAction} />
 		</div>
 	);
 };

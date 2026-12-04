@@ -9,6 +9,7 @@ interface TextProps {
 
 export const Text = ({ as, children, className }: TextProps) => {
 	const Tag = as ?? 'span';
+	const textClassName = clsx('text-center dark:text-white', className);
 
-	return <Tag className={clsx('text-center dark:text-white', className)}>{children}</Tag>;
+	return <Tag className={textClassName}>{children}</Tag>;
 };
