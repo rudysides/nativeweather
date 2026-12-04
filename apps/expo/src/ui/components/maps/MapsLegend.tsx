@@ -4,7 +4,10 @@ import type { ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { Text } from '../common/Text';
 
-type Stop = { value: number; color: string };
+interface Stop {
+	value: number;
+	color: string;
+}
 
 const celsiusStops: Stop[] = [
 	{ value: -50, color: '#000082' },
@@ -58,13 +61,32 @@ interface GradientLegendProps {
 	unit?: string;
 }
 
+interface LegendLabelProps {
+	label: string;
+	left: number;
+}
+
+const LegendLabel = ({ label, left }: LegendLabelProps) => {
+	const labelStyle = { left: `${left}%` };
+
+	return (
+		<View className="absolute items-center" style={labelStyle}>
+			<Text type="caption" className="font-semibold text-black!">
+				{label}
+			</Text>
+			<View className="h-4 w-[2px] bg-black" />
+		</View>
+	);
+};
+
 const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: GradientLegendProps) => {
 	const min = stops[0].value;
 	const max = stops[stops.length - 1].value;
 	const location = (value: number) => ((value - min) / (max - min)) * 100;
+	const gradientStops = stops.map((stop) => `${stop.color} ${location(stop.value)}%`).join(', ');
 	const style: GradientStyle = {
 		flex: 1,
-		backgroundImage: `linear-gradient(90deg, ${stops.map((stop) => `${stop.color} ${location(stop.value)}%`).join(', ')})`,
+		backgroundImage: `linear-gradient(90deg, ${gradientStops})`,
 	};
 
 	return (
@@ -73,12 +95,7 @@ const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: Gradie
 				<View style={style}>
 					<View className="mr-6 ml-1 flex-1 md:mr-7">
 						{labelStops.map((stop) => (
-							<View key={stop.value} className="absolute items-center" style={{ left: `${location(stop.value)}%` }}>
-								<Text type="caption" className="font-semibold text-black!">
-									{formatLabel(stop.value)}
-								</Text>
-								<View className="h-4 w-[2px] bg-black" />
-							</View>
+							<LegendLabel key={stop.value} label={formatLabel(stop.value)} left={location(stop.value)} />
 						))}
 					</View>
 				</View>
@@ -94,52 +111,52 @@ const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: Gradie
 
 const TemperatureInfo = () => {
 	const [currentTemp] = useStorageString('currentTemp');
+	const stops = currentTemp === 'fahrenheit' ? fahrenheitStops : celsiusStops;
 
-	return (
-		<GradientLegend
-			stops={currentTemp === 'fahrenheit' ? fahrenheitStops : celsiusStops}
-			formatLabel={(value) => `${value}°`}
-		/>
-	);
+	return <GradientLegend stops={stops} formatLabel={(value) => `${value}°`} />;
 };
+
+const precipitationLabelStops = precipitationStops.filter(({ value }) => value !== 4);
+const windLabelStops = labelled(windStops, [0, 8.2, 17, 21, 29, 41, 51]);
 
 const PrecipitationInfo = () => {
 	const [currentUnits] = useStorageString('currentUnits');
+	const unit = selectUnit({ metric: 'mm/h', imperial: 'in/h', currentUnits });
+
+	const formatLabel = (value: number) =>
+		selectUnit({ metric: `${value}`, imperial: `${(value / 25.4).toFixed(1)}`, currentUnits });
 
 	return (
 		<GradientLegend
 			stops={precipitationStops}
-			labelStops={precipitationStops.filter(({ value }) => value !== 4)}
-			formatLabel={(value) =>
-				selectUnit({ metric: `${value}`, imperial: `${(value / 25.4).toFixed(1)}`, currentUnits })
-			}
-			unit={selectUnit({ metric: 'mm/h', imperial: 'in/h', currentUnits })}
+			labelStops={precipitationLabelStops}
+			formatLabel={formatLabel}
+			unit={unit}
 		/>
 	);
 };
 
 const WindInfo = () => {
 	const [currentUnits] = useStorageString('currentUnits');
+	const unit = selectUnit({ metric: 'km/h', imperial: 'mph', currentUnits });
 
-	return (
-		<GradientLegend
-			stops={windStops}
-			labelStops={labelled(windStops, [0, 8.2, 17, 21, 29, 41, 51])}
-			formatLabel={(value) =>
-				selectUnit({
-					metric: `${Math.round(value * 3.6)}`,
-					imperial: `${Math.round(value * 3.6 * 0.621371)}`,
-					currentUnits,
-				})
-			}
-			unit={selectUnit({ metric: 'km/h', imperial: 'mph', currentUnits })}
-		/>
-	);
+	const formatLabel = (value: number) =>
+		selectUnit({
+			metric: `${Math.round(value * 3.6)}`,
+			imperial: `${Math.round(value * 3.6 * 0.621371)}`,
+			currentUnits,
+		});
+
+	return <GradientLegend stops={windStops} labelStops={windLabelStops} formatLabel={formatLabel} unit={unit} />;
 };
 
 interface MapsLegendProps {
 	layer: WeatherMapLayer;
 }
 
-export const MapsLegend = ({ layer }: MapsLegendProps) =>
-	layer === 'precip' ? <PrecipitationInfo /> : layer === 'wind' ? <WindInfo /> : <TemperatureInfo />;
+export const MapsLegend = ({ layer }: MapsLegendProps) => {
+	if (layer === 'precip') return <PrecipitationInfo />;
+	if (layer === 'wind') return <WindInfo />;
+
+	return <TemperatureInfo />;
+};

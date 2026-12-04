@@ -15,16 +15,15 @@ export const AlertsCard = ({ onPress }: AlertsCardProps) => {
 
 	if (!mostSevere) return null;
 
+	const icon = <SeverityDot severity={mostSevere.severity} />;
+	const header = t('alerts.count', { count: alerts.length });
+
 	return (
 		<Pressable
 			onPress={onPress}
 			className="w-full flex-row items-center justify-between gap-2 rounded-3xl border border-hairline p-4"
 		>
-			<CardHeader
-				icon={<SeverityDot severity={mostSevere.severity} />}
-				header={t('alerts.count', { count: alerts.length })}
-				className="flex-1"
-			/>
+			<CardHeader icon={icon} header={header} className="flex-1" />
 			<ChevronIcon colorClassName="accent-label" size={26} />
 		</Pressable>
 	);

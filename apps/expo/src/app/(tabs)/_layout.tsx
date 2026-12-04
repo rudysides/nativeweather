@@ -5,9 +5,10 @@ import { useCssColors } from '@/ui/utils/useCssColors';
 export default function TabsLayout() {
 	const { t } = useTranslate('common');
 	const [label, primary] = useCssColors(['--color-label', '--color-primary-blue']);
+	const labelStyle = { selected: { color: label } };
 
 	return (
-		<NativeTabs labelStyle={{ selected: { color: label } }}>
+		<NativeTabs labelStyle={labelStyle}>
 			<NativeTabs.Trigger name="(home)">
 				<NativeTabs.Trigger.Label>{t('tab.home')}</NativeTabs.Trigger.Label>
 				<NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" selectedColor={primary} />

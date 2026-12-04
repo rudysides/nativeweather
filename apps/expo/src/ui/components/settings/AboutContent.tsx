@@ -43,14 +43,38 @@ const dataSources: DataSource[] = [
 	},
 ];
 
+interface DataSourceRowProps {
+	source: DataSource;
+	onOpen: (url: string) => void;
+}
+
+const DataSourceRow = ({ source, onOpen }: DataSourceRowProps) => {
+	const { t } = useTranslate('settings');
+	const { name, subtitleKey, logo, url } = source;
+
+	return (
+		<Pressable onPress={() => onOpen(url)} accessibilityRole="link" className="flex-row items-center gap-4 p-4">
+			<View className="w-10 items-center">{logo}</View>
+			<View className="min-w-0 flex-1 gap-1">
+				<Text type="sectiontitle">{name}</Text>
+				<Text type="caption" className="opacity-70">
+					{t(subtitleKey)}
+				</Text>
+			</View>
+			<ChevronIcon colorClassName="accent-secondary-label" size={22} />
+		</Pressable>
+	);
+};
+
 interface AboutContentProps {
 	openUrl?: (url: string) => void;
 }
 
 export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: AboutContentProps) => {
-	const open = (url: string) => () => openUrl(url);
 	const { t } = useTranslate('settings');
 	const [year] = useState(() => new Date().getFullYear());
+	const privacyIcon = <TileIcon icon={ShieldCheck} />;
+	const termsIcon = <TileIcon icon={FileText} />;
 
 	return (
 		<View className="gap-4">
@@ -60,19 +84,10 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 			<View className="gap-2">
 				<Text type="sectiontitle">{t('datasource.title')}</Text>
 				<RoundView>
-					{dataSources.map(({ name, subtitleKey, logo, url }, index) => (
-						<View key={name}>
+					{dataSources.map((source, index) => (
+						<View key={source.name}>
 							{index > 0 && <Separator className="mx-4" />}
-							<Pressable onPress={open(url)} accessibilityRole="link" className="flex-row items-center gap-4 p-4">
-								<View className="w-10 items-center">{logo}</View>
-								<View className="min-w-0 flex-1 gap-1">
-									<Text type="sectiontitle">{name}</Text>
-									<Text type="caption" className="opacity-70">
-										{t(subtitleKey)}
-									</Text>
-								</View>
-								<ChevronIcon colorClassName="accent-secondary-label" size={22} />
-							</Pressable>
+							<DataSourceRow source={source} onOpen={openUrl} />
 						</View>
 					))}
 				</RoundView>
@@ -81,23 +96,23 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 				<Text type="sectiontitle">{t('legal.title')}</Text>
 				<RoundView>
 					<SettingsRow
-						icon={<TileIcon icon={ShieldCheck} />}
+						icon={privacyIcon}
 						tileClassName="bg-system-gray"
 						title={t('privacyPolicy')}
-						onPress={open('https://nativeweather.pages.dev/policy')}
+						onPress={() => openUrl('https://nativeweather.pages.dev/policy')}
 						border
 					/>
 					<SettingsRow
-						icon={<TileIcon icon={FileText} />}
+						icon={termsIcon}
 						tileClassName="bg-system-gray"
 						title={t('termsOfService')}
-						onPress={open('https://nativeweather.pages.dev/tos')}
+						onPress={() => openUrl('https://nativeweather.pages.dev/tos')}
 					/>
 				</RoundView>
 			</View>
 			<View className="flex-row items-center justify-center gap-1">
 				<Text type="caption">© {year}</Text>
-				<NativePressable onPress={open('https://bitwebs.pages.dev')} accessibilityRole="link">
+				<NativePressable onPress={() => openUrl('https://bitwebs.pages.dev')} accessibilityRole="link">
 					<Text type="caption" className="web:hover:underline">
 						bitwebs
 					</Text>

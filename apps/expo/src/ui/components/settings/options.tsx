@@ -26,11 +26,16 @@ interface SettingValue {
 	hint?: string;
 }
 
+interface SettingTile {
+	icon: ReactNode;
+	className: string;
+}
+
 interface SettingOption {
 	storageKey: StorageStringKey;
 	titleKey: string;
 	pageTitleKey?: string;
-	tile: { icon: ReactNode; className: string };
+	tile: SettingTile;
 	valueTileClassName: string;
 	values: SettingValue[];
 }
@@ -38,7 +43,12 @@ interface SettingOption {
 const blue = 'bg-primary-blue';
 const flagTile = 'bg-tertiary-system-background';
 
-const languages: Record<string, { name: string; flag: ReactNode }> = {
+interface LanguageOption {
+	name: string;
+	flag: ReactNode;
+}
+
+const languages: Record<string, LanguageOption> = {
 	'en-US': { name: 'English', flag: <EnglishFlag /> },
 	'cs-CZ': { name: 'Čeština', flag: <CzechFlag /> },
 	'de-DE': { name: 'Deutsch', flag: <GermanFlag /> },

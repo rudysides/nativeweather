@@ -3,7 +3,12 @@ import { useTranslate } from '@tolgee/react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../common/Text';
 
-const suggestedCities: { label: string; city: City }[] = [
+interface SuggestedCity {
+	label: string;
+	city: City;
+}
+
+const suggestedCities: SuggestedCity[] = [
 	{ label: 'Prague', city: { name: 'Praha', region: 'Hlavni mesto Praha', country: 'Czech Republic' } },
 	{ label: 'New York', city: { name: 'New York', region: 'New York', country: 'United States of America' } },
 	{ label: 'Osaka', city: { name: 'Osaka-Shi', region: 'Osaka', country: 'Japan' } },

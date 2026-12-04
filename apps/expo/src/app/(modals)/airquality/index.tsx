@@ -2,7 +2,11 @@ import { useWeather } from '@/core';
 import { AirQualityGrid, AirQualityIcon, ModalScreen } from '@/ui';
 import { useTranslate } from '@tolgee/react';
 import { Redirect, router } from 'expo-router';
+import type { Pollutant } from '@/core';
 import { useStackedModal } from '@/hooks/useStackedModal';
+
+const openPollutant = (pollutant: Pollutant) =>
+	router.push({ pathname: '/airquality/[pollutant]', params: { pollutant } });
 
 export default function AirQualityModal() {
 	const { t } = useTranslate('weather');
@@ -11,11 +15,11 @@ export default function AirQualityModal() {
 
 	if (!hasData) return <Redirect href="/" />;
 
+	const icon = <AirQualityIcon />;
+
 	return (
-		<ModalScreen size="medium" header={t('airquality.title')} icon={<AirQualityIcon />} onClose={onClose}>
-			<AirQualityGrid
-				onOpen={(pollutant) => router.push({ pathname: '/airquality/[pollutant]', params: { pollutant } })}
-			/>
+		<ModalScreen size="medium" header={t('airquality.title')} icon={icon} onClose={onClose}>
+			<AirQualityGrid onOpen={openPollutant} />
 		</ModalScreen>
 	);
 }

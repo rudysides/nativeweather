@@ -22,13 +22,43 @@ export const TileIcon = ({ icon: Icon }: TileIconProps) => {
 	return <Icon size={20} color={color} />;
 };
 
+interface RowToggle {
+	value: boolean;
+	onChange: (value: boolean) => void;
+}
+
+interface TrailingProps {
+	toggle?: RowToggle;
+	selected?: boolean;
+	value?: string;
+}
+
+const Trailing = ({ toggle, selected, value }: TrailingProps) => {
+	const chevron = <ChevronIcon colorClassName="accent-label" size={26} />;
+
+	if (toggle) return <Switch value={toggle.value} onValueChange={toggle.onChange} />;
+	if (selected !== undefined) return selected && <CheckIcon colorClassName="accent-label" />;
+	if (value === undefined) return chevron;
+
+	return (
+		<View className="flex-row items-center gap-1">
+			<Text type="body" className="opacity-70">
+				{value}
+			</Text>
+			{chevron}
+		</View>
+	);
+};
+
+const borderStyle = { borderBottomWidth: StyleSheet.hairlineWidth };
+
 interface SettingsRowProps {
 	icon: ReactNode;
 	title: string;
 	tileClassName?: string;
 	value?: string;
 	onPress?: () => void;
-	toggle?: { value: boolean; onChange: (value: boolean) => void };
+	toggle?: RowToggle;
 	selected?: boolean;
 	border?: boolean;
 }
@@ -43,38 +73,24 @@ export const SettingsRow = ({
 	selected,
 	border = false,
 }: SettingsRowProps) => {
-	const chevron = <ChevronIcon colorClassName="accent-label" size={26} />;
+	const rowClassName = clsx('w-full flex-row items-center justify-between pb-4', border && 'border-b border-separator');
+	const rowStyle = border ? borderStyle : undefined;
+	const tileClass = clsx('rounded-xl p-2', tileClassName);
 	const row = (
-		<View
-			className={clsx('w-full flex-row items-center justify-between pb-4', border && 'border-b border-separator')}
-			style={border ? { borderBottomWidth: StyleSheet.hairlineWidth } : undefined}
-		>
+		<View className={rowClassName} style={rowStyle}>
 			<View className="flex-row items-center gap-3">
-				<View className={clsx('rounded-xl p-2', tileClassName)}>{icon}</View>
+				<View className={tileClass}>{icon}</View>
 				<Text type="body" className="font-semibold">
 					{title}
 				</Text>
 			</View>
-			{toggle ? (
-				<Switch value={toggle.value} onValueChange={toggle.onChange} />
-			) : selected !== undefined ? (
-				selected && <CheckIcon colorClassName="accent-label" />
-			) : value !== undefined ? (
-				<View className="flex-row items-center gap-1">
-					<Text type="body" className="opacity-70">
-						{value}
-					</Text>
-					{chevron}
-				</View>
-			) : (
-				chevron
-			)}
+			<Trailing toggle={toggle} selected={selected} value={value} />
 		</View>
 	);
 
-	return toggle ? (
-		<View className="px-4 pt-4 select-none">{row}</View>
-	) : (
+	if (toggle) return <View className="px-4 pt-4 select-none">{row}</View>;
+
+	return (
 		<Pressable onPress={onPress} accessibilityRole="button" className="px-4 pt-4 select-none">
 			{row}
 		</Pressable>

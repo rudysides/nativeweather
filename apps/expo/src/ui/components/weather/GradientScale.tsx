@@ -43,7 +43,7 @@ const scaleStops: Record<GradientScaleType, string[]> = {
 		'#B700BC',
 		'#9E00FF',
 	],
-} as const;
+};
 
 interface GradientScaleProps {
 	type: GradientScaleType;
@@ -52,17 +52,19 @@ interface GradientScaleProps {
 
 export const GradientScale = ({ type, label }: GradientScaleProps) => {
 	const gradientId = useId().replace(/:/g, '');
+	const fill = `url(#${gradientId})`;
+	const stops = scaleStops[type].map((color, index) => ({ color, offset: `${index * 10}%` }));
 
 	return (
 		<Svg width="100%" height="4" viewBox="0 0 100 4" preserveAspectRatio="none" accessibilityLabel={label}>
 			<Defs>
 				<LinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-					{scaleStops[type].map((color, index) => (
-						<Stop key={color} offset={`${index * 10}%`} stopColor={color} />
+					{stops.map(({ color, offset }) => (
+						<Stop key={color} offset={offset} stopColor={color} />
 					))}
 				</LinearGradient>
 			</Defs>
-			<Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
+			<Rect width="100%" height="100%" fill={fill} />
 		</Svg>
 	);
 };

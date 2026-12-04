@@ -6,9 +6,12 @@ import { useCssColors } from '@/ui/utils/useCssColors';
 export default function SearchLayout() {
 	const { t } = useTranslate('common');
 	const [background, text] = useCssColors(['--color-screen-background', '--color-label']);
+	const backgroundStyle = { backgroundColor: background };
+	const nativeProps = { nativeContainerStyle: backgroundStyle };
+	const headerShown = Platform.OS !== 'web';
 
 	return (
-		<Stack unstable_nativeProps={{ nativeContainerStyle: { backgroundColor: background } }}>
+		<Stack unstable_nativeProps={nativeProps}>
 			<Stack.Screen
 				name="index"
 				options={{
@@ -16,8 +19,8 @@ export default function SearchLayout() {
 					headerTitle: t('search.title'),
 					headerTintColor: text,
 					headerTransparent: true,
-					headerShown: Platform.OS !== 'web',
-					contentStyle: { backgroundColor: background },
+					headerShown,
+					contentStyle: backgroundStyle,
 				}}
 			/>
 		</Stack>

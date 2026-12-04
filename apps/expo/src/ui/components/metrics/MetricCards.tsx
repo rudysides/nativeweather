@@ -3,10 +3,36 @@ import { clsx } from 'clsx';
 import { Skeleton } from '../common/Skeleton';
 import { getPrecipitationMetric } from './definitions/precipitation';
 import { MetricCard, metricCellClassName, useSixTiles } from './MetricCard';
-import type { MetricLayout } from './MetricCard';
+import type { MetricCellOptions, MetricLayout } from './MetricCard';
 import { metricDefinitions } from './registry';
 import type { MetricId } from './registry';
+import type { MetricContext } from './types';
 import { useMetricContext } from './useMetricContext';
+
+interface MetricTileProps {
+	metric: MetricId;
+	context: MetricContext;
+	dayIndex?: number;
+	layout: MetricLayout;
+	onOpen: (metric: MetricId, day?: number) => void;
+}
+
+const MetricTile = ({ metric, context, dayIndex, layout, onOpen }: MetricTileProps) => {
+	const definition = metricDefinitions[metric];
+	const title = context.t(definition.titleKey);
+	const content = definition.card(context, dayIndex ?? null);
+	const day = definition.usesDate ? (dayIndex ?? 0) : undefined;
+
+	return (
+		<MetricCard
+			definition={definition}
+			title={title}
+			content={content}
+			onPress={() => onOpen(metric, day)}
+			layout={layout}
+		/>
+	);
+};
 
 interface MetricCardsProps {
 	dayIndex?: number;
@@ -65,31 +91,44 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 
 	return (
 		<View className="-m-2 flex-row flex-wrap">
-			{metrics.map((metric) => {
-				const definition = metricDefinitions[metric];
-				return (
-					<MetricCard
-						key={metric}
-						definition={definition}
-						title={context.t(definition.titleKey)}
-						content={definition.card(context, source)}
-						onPress={() => onOpen(metric, definition.usesDate ? (dayIndex ?? 0) : undefined)}
-						layout={layout}
-					/>
-				);
-			})}
+			{metrics.map((metric) => (
+				<MetricTile
+					key={metric}
+					metric={metric}
+					context={context}
+					dayIndex={dayIndex}
+					layout={layout}
+					onOpen={onOpen}
+				/>
+			))}
 		</View>
 	);
 };
 
-const square = {};
+const square: MetricCellOptions = {};
 const columnTiles = Array.from({ length: 9 }, () => square);
-const wide = { wide: true };
-const uv = { wide: true, squareOnPhones: true };
-const clouds = { hiddenOnPhones: true };
+const wide: MetricCellOptions = { wide: true };
+const uv: MetricCellOptions = { wide: true, squareOnPhones: true };
+const clouds: MetricCellOptions = { hiddenOnPhones: true };
 const squares = (length: number) => Array.from({ length }, () => square);
 const sixTileRow = [...squares(4), uv, square, clouds, ...squares(2), wide];
 const fourTileRow = [...squares(2), uv, ...squares(3), clouds, ...squares(2), wide];
+
+interface SkeletonTileProps {
+	tile: MetricCellOptions;
+	layout: MetricLayout;
+}
+
+const SkeletonTile = ({ tile, layout }: SkeletonTileProps) => {
+	const isWideRow = tile.wide && !tile.squareOnPhones;
+	const tileClassName = clsx(metricCellClassName(layout, tile), isWideRow && 'aspect-[2/1]');
+
+	return (
+		<View className={tileClassName}>
+			<Skeleton fill />
+		</View>
+	);
+};
 
 interface MetricCardsSkeletonProps {
 	column?: boolean;
@@ -97,19 +136,14 @@ interface MetricCardsSkeletonProps {
 
 export const MetricCardsSkeleton = ({ column = false }: MetricCardsSkeletonProps) => {
 	const sixTiles = useSixTiles();
+	const rowTiles = sixTiles ? sixTileRow : fourTileRow;
+	const tiles = column ? columnTiles : rowTiles;
+	const layout = column ? 'column' : 'row';
 
 	return (
 		<View className="-m-2 flex-row flex-wrap">
-			{(column ? columnTiles : sixTiles ? sixTileRow : fourTileRow).map((tile, index) => (
-				<View
-					key={index}
-					className={clsx(
-						metricCellClassName(column ? 'column' : 'row', tile),
-						'wide' in tile && !('squareOnPhones' in tile) && 'aspect-[2/1]'
-					)}
-				>
-					<Skeleton fill />
-				</View>
+			{tiles.map((tile, index) => (
+				<SkeletonTile key={index} tile={tile} layout={layout} />
 			))}
 		</View>
 	);

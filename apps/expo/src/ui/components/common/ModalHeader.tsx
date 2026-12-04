@@ -20,8 +20,13 @@ export interface ModalHeaderProps {
 
 const iconButton = 'rounded-full border border-hairline p-1.5';
 
-export const ModalHeader = ({ header, icon, subHeader, onBack, onClose, toolbar, native = false }: ModalHeaderProps) =>
-	native ? (
+interface NativeModalHeaderProps {
+	subHeader?: ReactNode;
+	toolbar?: ReactNode;
+}
+
+const NativeModalHeader = ({ subHeader, toolbar }: NativeModalHeaderProps) => {
+	return (
 		<View>
 			{subHeader && (
 				<Text type="body" className="pb-4">
@@ -30,7 +35,21 @@ export const ModalHeader = ({ header, icon, subHeader, onBack, onClose, toolbar,
 			)}
 			{toolbar}
 		</View>
-	) : (
+	);
+};
+
+export const ModalHeader = ({
+	header,
+	icon,
+	subHeader,
+	onBack,
+	onClose,
+	toolbar,
+	native = false,
+}: ModalHeaderProps) => {
+	if (native) return <NativeModalHeader subHeader={subHeader} toolbar={toolbar} />;
+
+	return (
 		<View>
 			<View className="flex-row items-center justify-between gap-2 pb-4">
 				<View className="flex-1 gap-1">
@@ -57,3 +76,4 @@ export const ModalHeader = ({ header, icon, subHeader, onBack, onClose, toolbar,
 			{toolbar}
 		</View>
 	);
+};

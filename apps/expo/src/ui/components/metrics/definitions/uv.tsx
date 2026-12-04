@@ -4,10 +4,11 @@ import { UVIcon } from '../../icons/main/MetricIcons';
 import { ScaleBar } from '../../weather/ScaleBar';
 import { WeatherChart } from '../../weather/WeatherChart';
 import { MetricModal } from '../MetricModal';
-import type { MetricDefinition } from '../types';
+import type { MetricDefinition, MetricModalProps } from '../types';
 import { useMetricContext } from '../useMetricContext';
 
 const scaleMax = 15;
+const uvScale = { minimumMax: scaleMax, step: 5 };
 
 const uvLevels = [
 	{ range: '0 - 2', className: 'text-fair!' },
@@ -17,6 +18,37 @@ const uvLevels = [
 	{ range: '11+', className: 'text-very-unhealthy!' },
 ];
 
+const UVModal = ({ dayIndex, onSelectDay }: MetricModalProps) => {
+	const context = useMetricContext();
+
+	if (!context) return null;
+
+	const { t } = context;
+	const values = uvLevels.map(({ range, className }, level) => ({
+		name: t(`description.uv.${level}`),
+		value: range,
+		description: t(`uv.text.${level}`),
+		className,
+	}));
+	const sections = [
+		{ title: t('uv.radiation.title'), text: t('uv.radiation.description') },
+		{ title: t('uv.index.title'), text: t('uv.index.description') },
+		{ title: t('uv.index.values'), values },
+	];
+	const chart = (
+		<WeatherChart
+			dayIndex={dayIndex}
+			onSelectDay={onSelectDay}
+			getValue={(hour) => Math.round(hour.uv)}
+			seriesLabel={t('uv.title')}
+			color="metric-uv"
+			scale={uvScale}
+		/>
+	);
+
+	return <MetricModal chart={chart} sections={sections} />;
+};
+
 export const uv: MetricDefinition = {
 	Icon: UVIcon,
 	titleKey: 'uv.title',
@@ -24,53 +56,19 @@ export const uv: MetricDefinition = {
 	wide: true,
 	squareOnPhones: true,
 	card: ({ weather, t }, dayIndex) => {
-		const index = Math.round(
-			dayIndex === null ? weather.current.uv : (weather.forecast.forecastday[dayIndex]?.day.uv ?? 0)
-		);
+		const dayUv = dayIndex === null ? weather.current.uv : (weather.forecast.forecastday[dayIndex]?.day.uv ?? 0);
+		const index = Math.round(dayUv);
+		const position = index > 0 ? index / scaleMax : null;
 
 		return {
 			value: String(index),
 			description: t(`description.uv.${getRangeIndex(index, metricBounds.uv)}`),
 			extra: (
 				<View className="mt-3">
-					<ScaleBar type="uv" label={t('uv.title')} position={index > 0 ? index / scaleMax : null} />
+					<ScaleBar type="uv" label={t('uv.title')} position={position} />
 				</View>
 			),
 		};
 	},
-	Modal: ({ dayIndex, onSelectDay }) => {
-		const context = useMetricContext();
-
-		if (!context) return null;
-
-		const { t } = context;
-
-		return (
-			<MetricModal
-				chart={
-					<WeatherChart
-						dayIndex={dayIndex}
-						onSelectDay={onSelectDay}
-						getValue={(hour) => Math.round(hour.uv)}
-						seriesLabel={t('uv.title')}
-						color="metric-uv"
-						scale={{ minimumMax: scaleMax, step: 5 }}
-					/>
-				}
-				sections={[
-					{ title: t('uv.radiation.title'), text: t('uv.radiation.description') },
-					{ title: t('uv.index.title'), text: t('uv.index.description') },
-					{
-						title: t('uv.index.values'),
-						values: uvLevels.map(({ range, className }, level) => ({
-							name: t(`description.uv.${level}`),
-							value: range,
-							description: t(`uv.text.${level}`),
-							className,
-						})),
-					},
-				]}
-			/>
-		);
-	},
+	Modal: UVModal,
 };

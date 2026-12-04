@@ -8,14 +8,16 @@ interface SwitchProps {
 
 export const Switch = ({ value, onValueChange }: SwitchProps) => {
 	const [on, off, thumb] = useCssColors(['--color-primary-blue', '--color-switch-off', '--color-ui-foreground']);
+	const trackColor = { false: off, true: on };
+	const webThumb = { activeThumbColor: thumb };
 
 	return (
 		<NativeSwitch
 			value={value}
 			onValueChange={onValueChange}
 			thumbColor={thumb}
-			trackColor={{ false: off, true: on }}
-			{...{ activeThumbColor: thumb }}
+			trackColor={trackColor}
+			{...webThumb}
 		/>
 	);
 };

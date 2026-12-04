@@ -24,20 +24,24 @@ export const ScreenWrapper = ({
 	const bounce = Platform.OS === 'ios' && overscrollColor !== undefined;
 	const header = use(ScreenHeaderContext);
 	const pageScroll = Platform.OS === 'web' ? { dataSet: { pageScroll: '' } } : undefined;
+	const contentClassName = clsx(
+		'w-full max-w-page self-center px-4 pt-2 pb-4 web:max-md:pt-0',
+		(bounce || centered) && 'grow',
+		bounce && 'bg-screen-background',
+		centered && 'justify-center'
+	);
+	const overscrollStyle = bounce ? { backgroundColor: overscrollColor } : undefined;
+	const keyboardTaps = dismissKeyboard ? 'handled' : undefined;
+	const keyboardDismissMode = dismissKeyboard ? 'on-drag' : undefined;
 
 	return (
 		<ScrollView
 			{...pageScroll}
 			contentInsetAdjustmentBehavior="automatic"
-			contentContainerClassName={clsx(
-				'w-full max-w-page self-center px-4 pt-2 pb-4 web:max-md:pt-0',
-				(bounce || centered) && 'grow',
-				bounce && 'bg-screen-background',
-				centered && 'justify-center'
-			)}
-			style={bounce ? { backgroundColor: overscrollColor } : undefined}
-			keyboardShouldPersistTaps={dismissKeyboard ? 'handled' : undefined}
-			keyboardDismissMode={dismissKeyboard ? 'on-drag' : undefined}
+			contentContainerClassName={contentClassName}
+			style={overscrollStyle}
+			keyboardShouldPersistTaps={keyboardTaps}
+			keyboardDismissMode={keyboardDismissMode}
 			refreshControl={refreshControl}
 		>
 			{header}

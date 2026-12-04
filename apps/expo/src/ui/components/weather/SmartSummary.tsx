@@ -27,11 +27,12 @@ export const SmartSummary = ({ dayIndex = 0 }: SmartSummaryProps) => {
 		currentUnits,
 		currentAQI,
 	});
+	const text = summary.map(({ key, params }) => t(key, params)).join(' ');
 
 	return (
 		<RoundView className="w-full gap-2 p-4">
 			<CardHeader icon={<SmartSummaryIcon />} header={t('title')} />
-			<Text type="body">{summary.map(({ key, params }) => t(key, params)).join(' ')}</Text>
+			<Text type="body">{text}</Text>
 		</RoundView>
 	);
 };

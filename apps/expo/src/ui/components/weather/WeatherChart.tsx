@@ -11,7 +11,7 @@ import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
 import { DaysToggle } from './daily/DaysToggle';
 
-interface ChartToggle {
+export interface ChartToggle {
 	options: [string, string];
 	selected: string;
 	onChange: (option: string) => void;
@@ -31,6 +31,94 @@ interface WeatherChartProps {
 }
 
 const chartHeight = 250;
+
+interface ToggleOptionProps {
+	option: string;
+	selected: boolean;
+	selectedColor?: string;
+	onChange: (option: string) => void;
+}
+
+const ToggleOption = ({ option, selected, selectedColor, onChange }: ToggleOptionProps) => {
+	const accessibilityState = { selected };
+	const optionStyle = selected ? { backgroundColor: selectedColor } : undefined;
+	const labelClassName = clsx('font-semibold', selected && 'text-ui-foreground');
+
+	return (
+		<NativePressable
+			onPress={() => onChange(option)}
+			accessibilityRole="button"
+			accessibilityState={accessibilityState}
+			style={optionStyle}
+			className="flex-1 items-center rounded-full py-1.5 web:hover:bg-tertiary-system-background"
+		>
+			<Text type="caption" className={labelClassName}>
+				{option}
+			</Text>
+		</NativePressable>
+	);
+};
+
+interface ChartToggleRowProps {
+	toggle: ChartToggle;
+	selectedColor?: string;
+}
+
+const ChartToggleRow = ({ toggle, selectedColor }: ChartToggleRowProps) => {
+	return (
+		<View className="flex-1 flex-row items-center justify-between px-4">
+			<View>
+				<Text type="body" className="font-semibold">
+					{toggle.dailySummary.label}
+				</Text>
+				<Text type="body">{toggle.dailySummary.value}</Text>
+			</View>
+			<View className="w-24 flex-row gap-1 rounded-full border border-hairline bg-secondary-system-background p-1">
+				{toggle.options.map((option) => (
+					<ToggleOption
+						key={option}
+						option={option}
+						selected={option === toggle.selected}
+						selectedColor={selectedColor}
+						onChange={toggle.onChange}
+					/>
+				))}
+			</View>
+		</View>
+	);
+};
+
+interface ChartTooltipProps {
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+	label: string;
+	value: string;
+	surface?: string;
+	grid?: string;
+	text?: string;
+}
+
+const ChartTooltip = ({ x, y, width, height, label, value, surface, grid, text }: ChartTooltipProps) => {
+	const centerX = x + width / 2;
+	const bottom = y + height;
+
+	return (
+		<G pointerEvents="none">
+			<Rect x={x} y={bottom - 48} width={width} height={48} rx={8} fill={surface} stroke={grid} />
+			<SvgText x={centerX} y={bottom - 29} fill={text} fontSize={12} textAnchor="middle">
+				{label}
+			</SvgText>
+			<SvgText x={centerX} y={bottom - 10} fill={text} fontSize={14} fontWeight="600" textAnchor="middle">
+				{value}
+			</SvgText>
+		</G>
+	);
+};
+
+const interaction = { mode: 'scrub', selectionPersistence: 'whileActive' } as const;
+const tooltipOptions = { shared: true, anchor: 'pointer', placement: 'above', width: 64 } as const;
 
 export const WeatherChart = ({
 	dayIndex,
@@ -66,12 +154,27 @@ export const WeatherChart = ({
 	const formatHour = (time: string | number | Date) =>
 		hourFormatter.formatToParts(new Date(Number(time) * 1000)).find((part) => part.type === 'hour')?.value ?? '';
 	const withSuffix = (value: number) => `${formatValue(value)}${valueSuffix}`;
+	const showDaysToggle = days.filter((day) => day.hour.length).length > 1;
+	const areaFill = { fromColor: series, toColor: series, fromOpacity: 1, toOpacity: 1 };
+	const theme = {
+		background: surface,
+		plotBackground: 'transparent',
+		text,
+		mutedText: text,
+		axis: text,
+		grid,
+		series: seriesColors,
+		tooltip: { background: 'transparent', border: 'transparent', text, mutedText: text },
+	};
+	const yDomain = getChartScale(
+		chartData.map((point) => point.value),
+		scale
+	);
+	const labelMinGap = windowWidth < 768 ? 24 : chartWidth / 12;
 
 	return (
 		<View className="w-full" onLayout={(event) => setContainerWidth(event.nativeEvent.layout.width)}>
-			{days.filter((day) => day.hour.length).length > 1 && (
-				<DaysToggle selectedIndex={dayIndex} onSelect={onSelectDay} />
-			)}
+			{showDaysToggle && <DaysToggle selectedIndex={dayIndex} onSelect={onSelectDay} />}
 			{chartData.length === 0 ? (
 				<Text type="body">{t('chart.unavailable')}</Text>
 			) : (
@@ -83,83 +186,38 @@ export const WeatherChart = ({
 						yKey="value"
 						series={[{ yKey: 'value', label: seriesLabel, color: series, strokeOpacity: 0 }]}
 						area
-						areaFill={{ fromColor: series, toColor: series, fromOpacity: 1, toOpacity: 1 }}
+						areaFill={areaFill}
 						width={chartWidth}
 						height={chartHeight}
-						theme={{
-							background: surface,
-							plotBackground: 'transparent',
-							text,
-							mutedText: text,
-							axis: text,
-							grid,
-							series: seriesColors,
-							tooltip: { background: 'transparent', border: 'transparent', text, mutedText: text },
-						}}
+						theme={theme}
 						curve="monotone"
 						scrollable={false}
 						visiblePoints={chartData.length}
 						showDots={false}
 						showHorizontalGridLines
-						yDomain={getChartScale(
-							chartData.map((point) => point.value),
-							scale
-						)}
+						yDomain={yDomain}
 						formatXLabel={formatHour}
 						formatYLabel={formatValue}
 						labelStrategy="skip"
-						labelMinGap={windowWidth < 768 ? 24 : chartWidth / 12}
-						interaction={{ mode: 'scrub', selectionPersistence: 'whileActive' }}
+						labelMinGap={labelMinGap}
+						interaction={interaction}
 						crosshair
-						tooltip={{ shared: true, anchor: 'pointer', placement: 'above', width: 64 }}
+						tooltip={tooltipOptions}
 						renderTooltip={({ x, y, width, height, xLabel, series: points }) => (
-							<G pointerEvents="none">
-								<Rect x={x} y={y + height - 48} width={width} height={48} rx={8} fill={surface} stroke={grid} />
-								<SvgText x={x + width / 2} y={y + height - 29} fill={text} fontSize={12} textAnchor="middle">
-									{xLabel}
-								</SvgText>
-								<SvgText
-									x={x + width / 2}
-									y={y + height - 10}
-									fill={text}
-									fontSize={14}
-									fontWeight="600"
-									textAnchor="middle"
-								>
-									{points[0]?.value == null ? '' : withSuffix(points[0].value)}
-								</SvgText>
-							</G>
+							<ChartTooltip
+								x={x}
+								y={y}
+								width={width}
+								height={height}
+								label={xLabel}
+								value={points[0]?.value == null ? '' : withSuffix(points[0].value)}
+								surface={surface}
+								grid={grid}
+								text={text}
+							/>
 						)}
 					/>
-					{toggle && (
-						<View className="flex-1 flex-row items-center justify-between px-4">
-							<View>
-								<Text type="body" className="font-semibold">
-									{toggle.dailySummary.label}
-								</Text>
-								<Text type="body">{toggle.dailySummary.value}</Text>
-							</View>
-							<View className="w-24 flex-row gap-1 rounded-full border border-hairline bg-secondary-system-background p-1">
-								{toggle.options.map((option) => {
-									const selected = option === toggle.selected;
-									return (
-										<NativePressable
-											key={option}
-											onPress={() => toggle.onChange(option)}
-											accessibilityRole="button"
-											accessibilityState={{ selected }}
-											style={selected ? { backgroundColor: series } : undefined}
-											className="flex-1 items-center rounded-full py-1.5 web:hover:bg-tertiary-system-background"
-										>
-											<Text type="caption" className={clsx('font-semibold', selected && 'text-ui-foreground')}>
-												{option}
-											</Text>
-										</NativePressable>
-									);
-								})}
-							</View>
-						</View>
-					)}
+					{toggle && <ChartToggleRow toggle={toggle} selectedColor={series} />}
 				</RoundView>
 			)}
 		</View>

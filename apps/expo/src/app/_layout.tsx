@@ -9,20 +9,20 @@ export const unstable_settings = {
 	anchor: '(tabs)',
 };
 
+const isWeb = Platform.OS === 'web';
+const modalPresentation = isWeb ? 'transparentModal' : 'modal';
+
 export default function RootLayout() {
 	return (
 		<AppProviders>
-			{Platform.OS === 'web' && (
+			{isWeb && (
 				<Head>
 					<title>NativeWeather</title>
 				</Head>
 			)}
 			<Stack screenOptions={{ headerShown: false }}>
 				<Stack.Screen name="(tabs)" />
-				<Stack.Screen
-					name="(modals)"
-					options={{ presentation: Platform.OS === 'web' ? 'transparentModal' : 'modal' }}
-				/>
+				<Stack.Screen name="(modals)" options={{ presentation: modalPresentation }} />
 			</Stack>
 		</AppProviders>
 	);

@@ -4,6 +4,8 @@ import { useTranslate } from '@tolgee/react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useStackedModal } from '@/hooks/useStackedModal';
 
+const selectDay = (index: number) => router.setParams({ day: String(index) });
+
 export default function MetricModal() {
 	const { metric, day } = useLocalSearchParams<{ metric: string; day?: string }>();
 	const { t } = useTranslate('weather');
@@ -14,10 +16,11 @@ export default function MetricModal() {
 
 	const { Icon, titleKey, Modal } = metricDefinitions[metric];
 	const dayIndex = Math.min(Math.max(0, Number(day) || 0), days.length - 1);
+	const icon = <Icon />;
 
 	return (
-		<ModalScreen header={t(titleKey)} icon={<Icon />} stacked={stacked} onBack={onBack} onClose={onClose}>
-			<Modal dayIndex={dayIndex} onSelectDay={(index) => router.setParams({ day: String(index) })} />
+		<ModalScreen header={t(titleKey)} icon={icon} stacked={stacked} onBack={onBack} onClose={onClose}>
+			<Modal dayIndex={dayIndex} onSelectDay={selectDay} />
 		</ModalScreen>
 	);
 }

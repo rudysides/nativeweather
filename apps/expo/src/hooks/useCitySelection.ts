@@ -18,14 +18,20 @@ export const useCitySelection = () => {
 	const submit = async () => {
 		const text = query.trim();
 		if (!text) return;
+
 		const weather = await fetchWeather(text);
+
 		if (!weather) {
 			toast.error(t('search.input.error'));
+
 			return;
 		}
+
 		setQuery('');
 		openCity(weather.location);
 	};
 
-	return { query, setQuery, cities: query.trim() ? suggestions : recents, selectCity, submit };
+	const cities = query.trim() ? suggestions : recents;
+
+	return { query, setQuery, cities, selectCity, submit };
 };

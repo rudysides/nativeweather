@@ -23,12 +23,16 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 	const [showWorldTime] = useStorageBoolean('showWorldTime');
 	const { current, location } = weather;
 	const sky = getLandscapeColor(getLandscapeKey(current.condition.code), current.isDay);
+	const cardStyle = { backgroundColor: `${sky}E6` };
+	const temperature = formatTemperature({ celsius: current.tempC, fahrenheit: current.tempF, currentTemp });
+	const condition = t(getConditionLabelKey(current.condition.code, current.isDay));
+	const localTime = formatLocalTime(location.tzId, language);
 
 	return (
 		<Pressable
 			onPress={onPress}
 			className="min-h-[134px] w-full flex-row items-center justify-between gap-4 rounded-3xl p-4 select-none active:opacity-80 web:hover:opacity-90"
-			style={{ backgroundColor: `${sky}E6` }}
+			style={cardStyle}
 		>
 			<View className="flex-1 gap-1">
 				<View>
@@ -41,10 +45,10 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 				</View>
 				<View>
 					<Text type="title" className="text-white">
-						{formatTemperature({ celsius: current.tempC, fahrenheit: current.tempF, currentTemp })}
+						{temperature}
 					</Text>
 					<Text type="body" className="font-semibold text-white" numberOfLines={1}>
-						{t(getConditionLabelKey(current.condition.code, current.isDay))}
+						{condition}
 					</Text>
 				</View>
 			</View>
@@ -52,7 +56,7 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 				<WeatherIcon code={current.condition.code} isDay={current.isDay} size={80} strokeWidth={0} />
 				{showWorldTime && (
 					<Text type="caption" className="text-white opacity-70">
-						{formatLocalTime(location.tzId, language)}
+						{localTime}
 					</Text>
 				)}
 			</View>

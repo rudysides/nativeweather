@@ -22,23 +22,33 @@ const PlusIcon = withUniwind(Plus);
 const MinusIcon = withUniwind(Minus);
 const LocateIcon = withUniwind(Locate);
 
-const weatherLayers = [
+interface WeatherLayerButton {
+	id: WeatherMapLayer;
+	icon: ReactNode;
+}
+
+interface BaseMapButton {
+	id: BaseMapStyle;
+	icon: ReactNode;
+}
+
+const weatherLayers: WeatherLayerButton[] = [
 	{ id: 'tmp2m', icon: <ThermometerIcon /> },
 	{ id: 'precip', icon: <RainIcon /> },
 	{ id: 'wind', icon: <WindIcon /> },
-] as const;
+];
 
-const baseMaps = [
+const baseMaps: BaseMapButton[] = [
 	{ id: 'liberty', icon: <MapIcon /> },
 	{ id: 'positron', icon: <NoColorMapIcon /> },
-] as const;
+];
 
 const attributions = [
 	{ label: 'OpenFreeMap', url: 'https://openfreemap.org' },
 	{ label: '© OpenMapTiles', url: 'https://openmaptiles.org' },
 	{ label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
 	{ label: 'WeatherAPI', url: 'https://www.weatherapi.com' },
-] as const;
+];
 
 interface MapButtonProps {
 	onPress: () => void;
@@ -46,11 +56,50 @@ interface MapButtonProps {
 	label: string;
 }
 
-const MapButton = ({ onPress, children, label }: MapButtonProps) => (
-	<Pressable onPress={onPress} accessibilityLabel={label} className="items-center rounded-full p-2">
-		{children}
-	</Pressable>
-);
+const MapButton = ({ onPress, children, label }: MapButtonProps) => {
+	return (
+		<Pressable onPress={onPress} accessibilityLabel={label} className="items-center rounded-full p-2">
+			{children}
+		</Pressable>
+	);
+};
+
+const Credits = () => {
+	return (
+		<RoundView className="absolute bottom-4 left-20 max-w-[60%] flex-row flex-wrap gap-x-2 px-3 py-2">
+			{attributions.map(({ label, url }) => (
+				<Text key={label} type="caption" onPress={() => Linking.openURL(url)}>
+					{label}
+				</Text>
+			))}
+		</RoundView>
+	);
+};
+
+interface LegendPanelProps {
+	layer: WeatherMapLayer;
+	onClose: () => void;
+}
+
+const LegendPanel = ({ layer, onClose }: LegendPanelProps) => {
+	const { t } = useTranslate('weather');
+
+	return (
+		<View className="absolute right-4 bottom-4 max-md:left-4">
+			<RoundView className="w-full p-4 md:w-96">
+				<View className="w-full flex-row items-center justify-between">
+					<Text type="body" className="font-semibold">
+						{t('maps.legend.title')}
+					</Text>
+					<MapButton label="Close" onPress={onClose}>
+						<CloseIcon colorClassName="accent-label" size={22} />
+					</MapButton>
+				</View>
+				<MapsLegend layer={layer} />
+			</RoundView>
+		</View>
+	);
+};
 
 interface MapControlsProps {
 	layer: WeatherMapLayer;
@@ -73,6 +122,7 @@ export const MapControls = ({
 }: MapControlsProps) => {
 	const { t } = useTranslate('weather');
 	const [showCredits, setShowCredits] = useState(false);
+	const showLegendButton = onClearLayer && !showLegend && weatherLayerVisible;
 
 	return (
 		<>
@@ -86,17 +136,9 @@ export const MapControls = ({
 					<CopyrightIcon colorClassName="accent-label" size={20} />
 				</MapButton>
 			</View>
-			{showCredits && (
-				<RoundView className="absolute bottom-4 left-20 max-w-[60%] flex-row flex-wrap gap-x-2 px-3 py-2">
-					{attributions.map(({ label, url }) => (
-						<Text key={label} type="caption" onPress={() => Linking.openURL(url)}>
-							{label}
-						</Text>
-					))}
-				</RoundView>
-			)}
+			{showCredits && <Credits />}
 			<View className="absolute right-4 bottom-4 flex-row items-end gap-2">
-				{onClearLayer && !showLegend && weatherLayerVisible && (
+				{showLegendButton && (
 					<MapButton label={t('maps.legend.title')} onPress={() => onLegendChange(true)}>
 						<InfoIcon colorClassName="accent-label" />
 					</MapButton>
@@ -114,43 +156,12 @@ export const MapControls = ({
 					)}
 				</View>
 			</View>
-			{showLegend && (
-				<View className="absolute right-4 bottom-4 max-md:left-4">
-					<RoundView className="w-full p-4 md:w-96">
-						<View className="w-full flex-row items-center justify-between">
-							<Text type="body" className="font-semibold">
-								{t('maps.legend.title')}
-							</Text>
-							<MapButton label="Close" onPress={() => onLegendChange(false)}>
-								<CloseIcon colorClassName="accent-label" size={22} />
-							</MapButton>
-						</View>
-						<MapsLegend layer={layer} />
-					</RoundView>
-				</View>
-			)}
+			{showLegend && <LegendPanel layer={layer} onClose={() => onLegendChange(false)} />}
 		</>
 	);
 };
 
-const directions = [
-	'N',
-	'NNE',
-	'NE',
-	'ENE',
-	'E',
-	'ESE',
-	'SE',
-	'SSE',
-	'S',
-	'SSW',
-	'SW',
-	'WSW',
-	'W',
-	'WNW',
-	'NW',
-	'NNW',
-] as const;
+const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 
 interface MapNavigationProps {
 	bearing: number;
@@ -162,7 +173,9 @@ interface MapNavigationProps {
 
 export const MapNavigation = ({ bearing, onZoomIn, onZoomOut, onLocate, onResetNorth }: MapNavigationProps) => {
 	const { t } = useTranslate('weather');
-	const direction = directions[Math.round((((bearing % 360) + 360) % 360) / 22.5) % directions.length];
+	const normalizedBearing = ((bearing % 360) + 360) % 360;
+	const direction = directions[Math.round(normalizedBearing / 22.5) % directions.length];
+	const needleStyle = { transform: [{ rotate: `${-bearing}deg` }] };
 
 	return (
 		<>
@@ -183,7 +196,7 @@ export const MapNavigation = ({ bearing, onZoomIn, onZoomOut, onLocate, onResetN
 					accessibilityLabel="Reset north"
 					className="h-11 w-11 items-center justify-center rounded-full"
 				>
-					<View className="h-7 w-1" style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+					<View className="h-7 w-1" style={needleStyle}>
 						<View className="h-3.5 w-1 rounded-t-full bg-system-red" />
 						<View className="h-3.5 w-1 rounded-b-full bg-system-gray" />
 					</View>

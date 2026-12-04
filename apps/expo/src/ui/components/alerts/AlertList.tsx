@@ -14,24 +14,39 @@ interface AlertListProps {
 	onOpen: (alert: WeatherAlert) => void;
 }
 
-export const AlertList = ({ alerts, onOpen }: AlertListProps) => (
-	<RoundView>
-		{alerts.map((alert, index) => (
-			<Fragment key={getAlertKey(alert)}>
-				{index > 0 && <Separator className="mx-4" />}
-				<Pressable onPress={() => onOpen(alert)} className="w-full flex-row items-center gap-2 p-4">
-					<SeverityDot severity={alert.severity} />
-					<View className="flex-1">
-						<Text type="sectiontitle">{alert.event}</Text>
-						{alert.areas.length > 0 && (
-							<Text type="body" numberOfLines={1} className="opacity-70">
-								{alert.areas}
-							</Text>
-						)}
-					</View>
-					<ChevronIcon colorClassName="accent-label" size={26} />
-				</Pressable>
-			</Fragment>
-		))}
-	</RoundView>
-);
+interface AlertRowProps {
+	alert: WeatherAlert;
+	onOpen: (alert: WeatherAlert) => void;
+}
+
+const AlertRow = ({ alert, onOpen }: AlertRowProps) => {
+	const hasAreas = alert.areas.length > 0;
+
+	return (
+		<Pressable onPress={() => onOpen(alert)} className="w-full flex-row items-center gap-2 p-4">
+			<SeverityDot severity={alert.severity} />
+			<View className="flex-1">
+				<Text type="sectiontitle">{alert.event}</Text>
+				{hasAreas && (
+					<Text type="body" numberOfLines={1} className="opacity-70">
+						{alert.areas}
+					</Text>
+				)}
+			</View>
+			<ChevronIcon colorClassName="accent-label" size={26} />
+		</Pressable>
+	);
+};
+
+export const AlertList = ({ alerts, onOpen }: AlertListProps) => {
+	return (
+		<RoundView>
+			{alerts.map((alert, index) => (
+				<Fragment key={getAlertKey(alert)}>
+					{index > 0 && <Separator className="mx-4" />}
+					<AlertRow alert={alert} onOpen={onOpen} />
+				</Fragment>
+			))}
+		</RoundView>
+	);
+};

@@ -11,35 +11,36 @@ const coverLevels = [
 	{ range: '75 - 100%', className: 'opacity-40' },
 ];
 
+const CloudsModal = () => {
+	const context = useMetricContext();
+
+	if (!context) return null;
+
+	const { t } = context;
+	const values = coverLevels.map(({ range, className }, level) => ({
+		name: t(`description.cloudcover.${level}`),
+		value: range,
+		className,
+	}));
+	const sections = [
+		{ title: t('cloudcover.percentage.title'), text: t('cloudcover.percentage.text') },
+		{ title: t('cloudcover.percentage.values'), values },
+	];
+
+	return <MetricModal sections={sections} />;
+};
+
 export const clouds: MetricDefinition = {
 	Icon: CloudsIcon,
 	titleKey: 'cloudcover.title',
 	hiddenOnPhones: true,
-	card: ({ weather: { current }, t }) => ({
-		value: `${current.cloudCover}%`,
-		description: t(`description.cloudcover.${getRangeIndex(current.cloudCover, metricBounds.cloudCover)}`),
-	}),
-	Modal: () => {
-		const context = useMetricContext();
+	card: ({ weather: { current }, t }) => {
+		const level = getRangeIndex(current.cloudCover, metricBounds.cloudCover);
 
-		if (!context) return null;
-
-		const { t } = context;
-
-		return (
-			<MetricModal
-				sections={[
-					{ title: t('cloudcover.percentage.title'), text: t('cloudcover.percentage.text') },
-					{
-						title: t('cloudcover.percentage.values'),
-						values: coverLevels.map(({ range, className }, level) => ({
-							name: t(`description.cloudcover.${level}`),
-							value: range,
-							className,
-						})),
-					},
-				]}
-			/>
-		);
+		return {
+			value: `${current.cloudCover}%`,
+			description: t(`description.cloudcover.${level}`),
+		};
 	},
+	Modal: CloudsModal,
 };

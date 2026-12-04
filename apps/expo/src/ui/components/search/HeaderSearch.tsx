@@ -11,6 +11,8 @@ export const HeaderSearch = () => {
 
 	useEffect(() => () => clearTimeout(blurTimeout.current), []);
 
+	const showResults = focused && cities.length > 0;
+
 	const onFocusChange = (isFocused: boolean) => {
 		clearTimeout(blurTimeout.current);
 		if (isFocused) setFocused(true);
@@ -20,7 +22,7 @@ export const HeaderSearch = () => {
 	return (
 		<>
 			<SearchField value={query} onChangeText={setQuery} onSubmit={() => void submit()} onFocusChange={onFocusChange} />
-			{focused && cities.length > 0 && (
+			{showResults && (
 				<View className="absolute top-full z-50 mt-3 w-full">
 					<CityList cities={cities} onSelect={selectCity} />
 				</View>

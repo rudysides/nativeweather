@@ -6,7 +6,7 @@ import { AirQualityCard } from '../airquality/AirQualityCard';
 import { AlertsCard } from '../alerts/AlertsCard';
 import { FavoriteStar } from '../home/FavoriteStar';
 import { MetricCards, MetricCardsSkeleton } from '../metrics/MetricCards';
-import type { MetricId } from '../metrics/registry';
+import { openMetric } from '@/navigation';
 import { Skeleton } from '../common/Skeleton';
 import { useThreeColumns } from '../layout/useThreeColumns';
 import { desktopWidth } from '../../utils/desktopWidth';
@@ -16,11 +16,9 @@ import { MapsView } from '../maps/MapsView';
 import { MainWeather } from './MainWeather';
 import { SmartSummary } from './SmartSummary';
 
-const openMetric = (metric: MetricId, day?: number) =>
-	router.push({
-		pathname: '/metric/[metric]',
-		params: day === undefined ? { metric } : { metric, day: String(day) },
-	});
+const openDay = (day: number) => router.push({ pathname: '/forecast', params: { day: String(day) } });
+
+const heroClassName = clsx('gap-4', desktopWidth);
 
 interface WeatherHeroProps {
 	weather: NormalizedData;
@@ -29,9 +27,10 @@ interface WeatherHeroProps {
 export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 	const threeColumns = useThreeColumns();
 	const airQuality = <AirQualityCard onPress={() => router.push('/airquality')} />;
+	const isWeb = Platform.OS === 'web';
 
 	return (
-		<View className={clsx('gap-4', desktopWidth)}>
+		<View className={heroClassName}>
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
 					<View>
@@ -39,7 +38,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 							weather={weather}
 							className="-mx-4 -mt-2 rounded-none md:mx-0 md:rounded-3xl web:mx-0 web:mt-0 web:rounded-3xl"
 						/>
-						{Platform.OS === 'web' && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-2" />}
+						{isWeb && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-2" />}
 					</View>
 					<AlertsCard onPress={() => router.push('/alerts')} />
 					<SmartSummary />
@@ -47,7 +46,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 					{!threeColumns && airQuality}
 				</View>
 				<View className="gap-4 md:flex-1">
-					<DailyForecast onSelectDay={(day) => router.push({ pathname: '/forecast', params: { day: String(day) } })} />
+					<DailyForecast onSelectDay={openDay} />
 					<MapsView />
 				</View>
 				{threeColumns && (
@@ -66,7 +65,7 @@ export const HeroSkeleton = () => {
 	const threeColumns = useThreeColumns();
 
 	return (
-		<View className={clsx('gap-4', desktopWidth)} role="status">
+		<View className={heroClassName} role="status">
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
 					<Skeleton className="h-72" />

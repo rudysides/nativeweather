@@ -2,8 +2,9 @@ import { formatDayTitle, useWeather } from '@/core';
 import { DayForecast, DaysToggle, ModalScreen } from '@/ui';
 import { useTolgee } from '@tolgee/react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { goBackOrHome, openMetric } from '@/navigation';
 
-const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
+const selectDay = (index: number) => router.setParams({ day: String(index) });
 
 export default function ForecastModal() {
 	const { day } = useLocalSearchParams<{ day?: string }>();
@@ -14,23 +15,12 @@ export default function ForecastModal() {
 
 	const dayIndex = Math.min(Math.max(0, Number(day) || 0), days.length - 1);
 	const { date } = days[dayIndex];
+	const header = formatDayTitle(date, language);
+	const toolbar = <DaysToggle selectedIndex={dayIndex} onSelect={selectDay} />;
 
 	return (
-		<ModalScreen
-			header={formatDayTitle(date, language)}
-			onClose={close}
-			tall
-			toolbar={<DaysToggle selectedIndex={dayIndex} onSelect={(index) => router.setParams({ day: String(index) })} />}
-		>
-			<DayForecast
-				dayIndex={dayIndex}
-				onOpenMetric={(metric, metricDay) =>
-					router.push({
-						pathname: '/metric/[metric]',
-						params: metricDay === undefined ? { metric } : { metric, day: String(metricDay) },
-					})
-				}
-			/>
+		<ModalScreen header={header} onClose={goBackOrHome} tall toolbar={toolbar}>
+			<DayForecast dayIndex={dayIndex} onOpenMetric={openMetric} />
 		</ModalScreen>
 	);
 }

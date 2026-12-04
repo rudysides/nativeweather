@@ -7,8 +7,10 @@ interface ShareButtonProps {
 	color: string;
 }
 
-export const ShareButton = ({ label, onPress, color }: ShareButtonProps) => (
-	<Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
-		<Share size={28} color={color} />
-	</Pressable>
-);
+export const ShareButton = ({ label, onPress, color }: ShareButtonProps) => {
+	return (
+		<Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
+			<Share size={28} color={color} />
+		</Pressable>
+	);
+};

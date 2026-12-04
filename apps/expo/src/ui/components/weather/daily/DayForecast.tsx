@@ -20,19 +20,18 @@ export const DayForecast = ({ dayIndex, onOpenMetric }: DayForecastProps) => {
 
 	if (!weatherData || !day) return null;
 
+	const { tzId } = weatherData.location;
+	const hasHours = day.hour.length > 0;
+
 	return (
 		<View className="w-full gap-4">
 			<MainWeather weather={weatherData} dayIndex={dayIndex} />
 			<SmartSummary dayIndex={dayIndex} />
-			{day.hour.length > 0 && (
+			{hasHours && (
 				<HourlyCarousel
 					data={day.hour}
 					renderItem={(hour) => (
-						<HourlyItem
-							key={hour.timeEpoch}
-							hour={hour}
-							label={formatHourLabel(hour.timeEpoch, weatherData.location.tzId, language)}
-						/>
+						<HourlyItem key={hour.timeEpoch} hour={hour} label={formatHourLabel(hour.timeEpoch, tzId, language)} />
 					)}
 				/>
 			)}

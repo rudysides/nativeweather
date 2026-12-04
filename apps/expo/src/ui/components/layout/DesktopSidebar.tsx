@@ -9,10 +9,15 @@ import { openCity, replaceWithCity } from '@/navigation';
 
 const sidebarGrid = 'gap-4';
 
-export const useStartupCitySettled = create<{ settled: boolean }>(() => ({ settled: false }));
+interface StartupCityState {
+	settled: boolean;
+}
+
+export const useStartupCitySettled = create<StartupCityState>(() => ({ settled: false }));
 
 export const DesktopSidebar = () => {
 	const { showLocalWeather, favorites, error, onRemove } = useHomeLists();
+
 	useOpenFirstCity(showLocalWeather && !error);
 
 	return (
@@ -30,8 +35,15 @@ const useOpenFirstCity = (waitForLocalWeather: boolean) => {
 
 	useEffect(() => {
 		if (settled) return;
+
 		const settle = () => useStartupCitySettled.setState({ settled: true });
-		if (pathname !== '/') return settle();
+
+		if (pathname !== '/') {
+			settle();
+
+			return;
+		}
+
 		if (waitForLocalWeather && !localWeather) return;
 
 		const city = waitForLocalWeather && localWeather ? extractCity(localWeather) : getFavoriteCities()[0];

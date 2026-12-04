@@ -15,17 +15,15 @@ export const HourlyForecast = () => {
 	const hours = getNext24Hours(weatherData, now);
 	if (hours.length === 0) return null;
 
+	const { tzId } = weatherData.location;
+	const getLabel = (epoch: number, index: number) =>
+		index === 0 ? t('hourlyforecast.now') : formatHourLabel(epoch, tzId, language);
+
 	return (
 		<HourlyCarousel
 			data={hours}
 			renderItem={(hour, index) => (
-				<HourlyItem
-					key={hour.timeEpoch}
-					hour={hour}
-					label={
-						index === 0 ? t('hourlyforecast.now') : formatHourLabel(hour.timeEpoch, weatherData.location.tzId, language)
-					}
-				/>
+				<HourlyItem key={hour.timeEpoch} hour={hour} label={getLabel(hour.timeEpoch, index)} />
 			)}
 		/>
 	);

@@ -8,12 +8,15 @@ export { toast };
 
 const offset = Platform.OS === 'web' ? 16 : 64;
 
+const toastIcons = { success: Check, error: X };
+
 interface FavoriteIconProps {
 	size?: number;
 }
 
 const FavoriteIcon = ({ size }: FavoriteIconProps) => {
 	const favorite = useCssColor('--color-favorite');
+
 	return <Star size={size} color={favorite} fill={favorite} />;
 };
 
@@ -23,11 +26,15 @@ interface UnfavoriteIconProps {
 
 const UnfavoriteIcon = ({ size }: UnfavoriteIconProps) => {
 	const favorite = useCssColor('--color-favorite');
+
 	return <StarOff size={size} color={favorite} />;
 };
 
-export const favoriteToast = (type: 'add' | 'remove', message: string) =>
-	toast(message, { icon: type === 'add' ? FavoriteIcon : UnfavoriteIcon });
+export const favoriteToast = (type: 'add' | 'remove', message: string) => {
+	const icon = type === 'add' ? FavoriteIcon : UnfavoriteIcon;
+
+	toast(message, { icon });
+};
 
 export const Toaster = () => {
 	const { theme } = useUniwind();
@@ -39,14 +46,10 @@ export const Toaster = () => {
 		'--color-primary-blue',
 		'--color-system-red',
 	]);
+	const toasterTheme = theme === 'dark' ? 'dark' : 'light';
+	const colors = { background, text, muted, border, success, error };
 
 	return (
-		<CrispyToaster
-			position="bottom-right"
-			offset={offset}
-			theme={theme === 'dark' ? 'dark' : 'light'}
-			colors={{ background, text, muted, border, success, error }}
-			icons={{ success: Check, error: X }}
-		/>
+		<CrispyToaster position="bottom-right" offset={offset} theme={toasterTheme} colors={colors} icons={toastIcons} />
 	);
 };

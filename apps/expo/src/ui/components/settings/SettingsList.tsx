@@ -20,13 +20,14 @@ const OptionRow = ({ option, onPress, border }: OptionRowProps) => {
 	const { storageKey, titleKey, tile, values } = getSettingOption(option);
 	const [current] = useStorageString(storageKey);
 	const selected = values.find((item) => item.value === current);
+	const value = selected && optionLabel(t, selected);
 
 	return (
 		<SettingsRow
 			icon={tile.icon}
 			tileClassName={tile.className}
 			title={t(titleKey)}
-			value={selected && optionLabel(t, selected)}
+			value={value}
 			onPress={onPress}
 			border={border}
 		/>
@@ -51,6 +52,11 @@ export const SettingsList = ({
 	const { t } = useTranslate('settings');
 	const [showLocalWeather, setShowLocalWeather] = useStorageBoolean('showLocalWeather');
 	const [showWorldTime, setShowWorldTime] = useStorageBoolean('showWorldTime');
+	const localWeatherToggle = { value: showLocalWeather, onChange: setShowLocalWeather };
+	const worldTimeToggle = { value: showWorldTime, onChange: setShowWorldTime };
+	const localWeatherIcon = <TileIcon icon={MapPinHouse} />;
+	const aboutIcon = <TileIcon icon={Info} />;
+	const feedbackIcon = <TileIcon icon={MessageCircle} />;
 
 	const appearance = (
 		<RoundView>
@@ -68,30 +74,26 @@ export const SettingsList = ({
 	const toggles = (
 		<RoundView>
 			<SettingsRow
-				icon={<TileIcon icon={MapPinHouse} />}
+				icon={localWeatherIcon}
 				tileClassName="bg-system-green"
 				title={t('localweather')}
-				toggle={{ value: showLocalWeather, onChange: setShowLocalWeather }}
+				toggle={localWeatherToggle}
 				border
 			/>
-			<SettingsRow
-				icon={<ClockFadingIcon />}
-				title={t('localtime')}
-				toggle={{ value: showWorldTime, onChange: setShowWorldTime }}
-			/>
+			<SettingsRow icon={<ClockFadingIcon />} title={t('localtime')} toggle={worldTimeToggle} />
 		</RoundView>
 	);
 	const about = (
 		<RoundView>
 			<SettingsRow
-				icon={<TileIcon icon={Info} />}
+				icon={aboutIcon}
 				tileClassName="bg-system-gray"
 				title={t('about.title')}
 				onPress={onOpenAbout}
 				border
 			/>
 			<SettingsRow
-				icon={<TileIcon icon={MessageCircle} />}
+				icon={feedbackIcon}
 				tileClassName="bg-system-red"
 				title={t('feedback.title')}
 				onPress={onOpenFeedback}
@@ -109,21 +111,25 @@ export const SettingsList = ({
 		</View>
 	);
 
-	return twoColumns ? (
-		<View className="gap-4">
-			<View className="flex-row items-start gap-4">
-				<View className="flex-1 gap-4">
-					{appearance}
-					{units}
+	if (twoColumns) {
+		return (
+			<View className="gap-4">
+				<View className="flex-row items-start gap-4">
+					<View className="flex-1 gap-4">
+						{appearance}
+						{units}
+					</View>
+					<View className="flex-1 gap-4">
+						{toggles}
+						{about}
+					</View>
 				</View>
-				<View className="flex-1 gap-4">
-					{toggles}
-					{about}
-				</View>
+				{footer}
 			</View>
-			{footer}
-		</View>
-	) : (
+		);
+	}
+
+	return (
 		<View className="gap-4">
 			{appearance}
 			{units}

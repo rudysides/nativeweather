@@ -21,7 +21,7 @@ export const OptionList = ({ option }: OptionListProps) => {
 					key={item.value}
 					icon={item.icon}
 					tileClassName={valueTileClassName}
-					title={`${optionLabel(t, item)}${item.hint ?? ''}`}
+					title={optionLabel(t, item) + (item.hint ?? '')}
 					selected={current === item.value}
 					border={index < values.length - 1}
 					onPress={() => setCurrent(item.value)}

@@ -29,10 +29,11 @@ interface AndroidHeaderActionsProps {
 
 const AndroidHeaderActions = ({ weather }: AndroidHeaderActionsProps) => {
 	const { t } = useTranslate('common');
+	const share = () => void shareWeather(weather.location);
 
 	return (
 		<View className="flex-row items-center gap-4">
-			<ShareButton label={t('favorites.share')} color="white" onPress={() => void shareWeather(weather.location)} />
+			<ShareButton label={t('favorites.share')} color="white" onPress={share} />
 			<FavoriteStar weather={weather} color="white" />
 		</View>
 	);
@@ -46,8 +47,41 @@ type CityParams = {
 
 const isShownAt = (weather: NormalizedData | null, { city, r, cr }: CityParams) => {
 	if (!weather) return false;
+
 	const route = getCityRoute(weather.location);
+
 	return route.city === city && route.r === r && route.cr === cr;
+};
+
+interface CityContentProps {
+	weather: NormalizedData | null;
+	error: string | null;
+	loaded: boolean;
+	onRetry: () => void;
+}
+
+const CityContent = ({ weather, error, loaded, onRetry }: CityContentProps) => {
+	const { t } = useTranslate('common');
+
+	if (error === 'notfound') {
+		return (
+			<StatusView icon="notfound" title={t('status.notfound.title')} message={t('status.notfound.message')}>
+				<SuggestedCities onOpen={openCity} />
+			</StatusView>
+		);
+	}
+
+	if (error) {
+		return (
+			<StatusView icon="error" title={t(`status.${error}.title`)} message={t(`status.${error}.message`)}>
+				<Button onPress={onRetry}>{t('status.retry')}</Button>
+			</StatusView>
+		);
+	}
+
+	if (weather && loaded) return <WeatherHero weather={weather} />;
+
+	return <HeroSkeleton />;
 };
 
 const CityWeather = (params: CityParams) => {
@@ -73,57 +107,47 @@ const CityWeather = (params: CityParams) => {
 			if (weather && !shownAtUrl) router.setParams(getCityRoute(weather.location));
 		}, [weather, shownAtUrl])
 	);
+
 	const [refreshing, setRefreshing] = useState(false);
 	const sky = weather && getLandscapeColor(getLandscapeKey(weather.current.condition.code), weather.current.isDay);
+	const skyOptions = sky && {
+		headerTransparent: Platform.OS === 'ios',
+		headerShadowVisible: false,
+		headerTitleStyle: { color: 'white' },
+		headerStyle: { backgroundColor: sky },
+		headerRight: Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
+	};
+	const screenOptions = { title: weather?.location.name ?? '', ...skyOptions };
+	const showHead = Platform.OS === 'web' && focused && weather;
+	const showHeaderButtons = weather && Platform.OS === 'ios';
+	const centered = isTauri() && Boolean(error);
 
 	const onRefresh = async () => {
 		setRefreshing(true);
+
 		const refreshed = await refresh();
+
 		setRefreshing(false);
+
 		if (refreshed) toast.success(t('toast.refreshed'));
 		else toast.error(t('toast.notrefreshed'));
 	};
 
+	const refreshControl = weather ? (
+		<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="white" />
+	) : undefined;
+
 	return (
 		<View className="flex-1 bg-screen-background">
-			<Stack.Screen
-				options={{
-					title: weather?.location.name ?? '',
-					...(sky && {
-						headerTransparent: Platform.OS === 'ios',
-						headerShadowVisible: false,
-						headerTitleStyle: { color: 'white' },
-						headerStyle: { backgroundColor: sky },
-						headerRight: Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
-					}),
-				}}
-			/>
-			{Platform.OS === 'web' && focused && weather && (
+			<Stack.Screen options={screenOptions} />
+			{showHead && (
 				<Head>
 					<title>{getCityTitle(weather.location)}</title>
 				</Head>
 			)}
-			{weather && Platform.OS === 'ios' && <CityHeaderButtons weather={weather} />}
-			<ScreenWrapper
-				centered={isTauri() && Boolean(error)}
-				overscrollColor={sky ?? undefined}
-				refreshControl={
-					weather ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="white" /> : undefined
-				}
-			>
-				{error === 'notfound' ? (
-					<StatusView icon="notfound" title={t('status.notfound.title')} message={t('status.notfound.message')}>
-						<SuggestedCities onOpen={openCity} />
-					</StatusView>
-				) : error ? (
-					<StatusView icon="error" title={t(`status.${error}.title`)} message={t(`status.${error}.message`)}>
-						<Button onPress={retry}>{t('status.retry')}</Button>
-					</StatusView>
-				) : weather && storeWeather === weather ? (
-					<WeatherHero weather={weather} />
-				) : (
-					<HeroSkeleton />
-				)}
+			{showHeaderButtons && <CityHeaderButtons weather={weather} />}
+			<ScreenWrapper centered={centered} overscrollColor={sky ?? undefined} refreshControl={refreshControl}>
+				<CityContent weather={weather} error={error} loaded={storeWeather === weather} onRetry={retry} />
 			</ScreenWrapper>
 		</View>
 	);

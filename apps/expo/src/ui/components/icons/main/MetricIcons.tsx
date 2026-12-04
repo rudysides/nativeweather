@@ -4,7 +4,10 @@ import { useCssColors } from '../../../utils/useCssColors';
 
 const metricIcon = (Icon: LucideIcon, stroke: string | null, fill: string | null) => () => {
 	const [strokeColor, fillColor] = useCssColors([`--color-${stroke}`, `--color-${fill}`]);
-	return <Icon color={stroke ? strokeColor : 'transparent'} fill={fill ? fillColor : 'none'} />;
+	const color = stroke ? strokeColor : 'transparent';
+	const iconFill = fill ? fillColor : 'none';
+
+	return <Icon color={color} fill={iconFill} />;
 };
 
 export const RainIcon = metricIcon(Droplet, null, 'chart-blue');

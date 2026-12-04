@@ -58,6 +58,8 @@ interface WeatherIconProps {
 }
 
 export const WeatherIcon = ({ code, isDay, size, strokeWidth = 1 }: WeatherIconProps) => {
-	const Icon = icons[getWeatherCondition(code)?.icon ?? 'overcast'][isDay === 1 ? 0 : 1];
+	const variants = icons[getWeatherCondition(code)?.icon ?? 'overcast'];
+	const Icon = isDay === 1 ? variants[0] : variants[1];
+
 	return <Icon width={size} height={size} strokeWidth={strokeWidth} />;
 };

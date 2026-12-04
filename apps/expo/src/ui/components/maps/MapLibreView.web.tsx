@@ -19,9 +19,13 @@ import { Text } from '../common/Text';
 import { MapControls, MapNavigation } from './MapControls';
 import { MapWeatherPopup } from './MapWeatherPopup';
 
-type Point = { x: number; y: number };
+interface Point {
+	x: number;
+	y: number;
+}
 
-const layerTitleKeys = { tmp2m: 0, precip: 1, wind: 2 } as const;
+const layerTitleKeys: Record<WeatherMapLayer, number> = { tmp2m: 0, precip: 1, wind: 2 };
+const mapStyle = { width: '100%', height: '100%', borderRadius: 24 };
 const homeZoom = 7;
 const loadingPillDelayMs = 2000;
 
@@ -49,7 +53,9 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 
 	useEffect(() => {
 		if (status !== 'loading') return;
+
 		const timer = setTimeout(() => setShowLoading(true), loadingPillDelayMs);
+
 		return () => {
 			clearTimeout(timer);
 			setShowLoading(false);
@@ -62,6 +68,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 
 	const handleMove = ({ target }: ViewStateChangeEvent) => {
 		if (interactive) setBearing(target.getBearing());
+
 		if (weatherPoint) {
 			const point = target.project(weatherPoint.lngLat);
 			setMarkerAnchor({ x: point.x, y: point.y });
@@ -70,6 +77,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 
 	const handleClick = ({ point, lngLat }: MapLayerMouseEvent) => {
 		if (!interactive || !weatherLayerVisible) return;
+
 		setShowLegend(false);
 		setMarkerAnchor({ x: point.x, y: point.y });
 		requestWeatherPoint([lngLat.lng, lngLat.lat], layer);
@@ -111,18 +119,28 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 		if (hasLocation) mapRef.current?.easeTo({ center: [lon, lat], zoom: homeZoom, duration: 500 });
 	};
 
+	const zoomIn = () => mapRef.current?.zoomIn({ duration: 300 });
+	const zoomOut = () => mapRef.current?.zoomOut({ duration: 300 });
+	const resetNorth = () => mapRef.current?.resetNorth({ duration: 300 });
+
+	const initialViewState = {
+		longitude: hasLocation ? lon : 0,
+		latitude: hasLocation ? lat : 0,
+		zoom: hasLocation ? homeZoom : 2,
+	};
+	const weatherTiles = [getWeatherTileUrl(layer)];
+	const showPopup = interactive && weatherPoint && markerAnchor && size.width > 0;
+	const popupTitle = weatherPoint ? t(`maps.layer.${layerTitleKeys[weatherPoint.layer]}`) : '';
+	const clearLayer = interactive ? handleClearLayer : undefined;
+
 	return (
 		<View className="relative w-full flex-1 overflow-hidden" onLayout={handleLayout}>
 			<View style={StyleSheet.absoluteFill}>
 				<Map
 					ref={mapRef}
-					initialViewState={{
-						longitude: hasLocation ? lon : 0,
-						latitude: hasLocation ? lat : 0,
-						zoom: hasLocation ? homeZoom : 2,
-					}}
+					initialViewState={initialViewState}
 					mapStyle={getBaseMapUrl(baseMap)}
-					style={{ width: '100%', height: '100%', borderRadius: 24 }}
+					style={mapStyle}
 					attributionControl={false}
 					dragRotate={interactive}
 					pitchWithRotate={false}
@@ -136,7 +154,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 							key={layer}
 							id={weatherSourceId}
 							type="raster"
-							tiles={[getWeatherTileUrl(layer)]}
+							tiles={weatherTiles}
 							tileSize={256}
 							minzoom={0}
 							maxzoom={6}
@@ -149,10 +167,10 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 			{interactive && (
 				<MapNavigation
 					bearing={bearing}
-					onZoomIn={() => mapRef.current?.zoomIn({ duration: 300 })}
-					onZoomOut={() => mapRef.current?.zoomOut({ duration: 300 })}
+					onZoomIn={zoomIn}
+					onZoomOut={zoomOut}
 					onLocate={locate}
-					onResetNorth={() => mapRef.current?.resetNorth({ duration: 300 })}
+					onResetNorth={resetNorth}
 				/>
 			)}
 			{showLoading && (
@@ -172,12 +190,12 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 					</Text>
 				</View>
 			)}
-			{interactive && weatherPoint && markerAnchor && size.width > 0 && (
+			{showPopup && (
 				<MapWeatherPopup
 					weatherPoint={weatherPoint}
 					anchor={markerAnchor}
 					mapSize={size}
-					title={t(`maps.layer.${layerTitleKeys[weatherPoint.layer]}`)}
+					title={popupTitle}
 					errorLabel={t('maps.weatherUnavailable')}
 					onClose={closePopup}
 				/>
@@ -186,7 +204,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 				layer={layer}
 				weatherLayerVisible={weatherLayerVisible}
 				onLayerChange={handleLayerChange}
-				onClearLayer={interactive ? handleClearLayer : undefined}
+				onClearLayer={clearLayer}
 				onBaseMapChange={handleBaseMapChange}
 				showLegend={showLegend}
 				onLegendChange={handleLegendChange}

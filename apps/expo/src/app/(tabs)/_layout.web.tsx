@@ -5,6 +5,10 @@ import { useTranslate } from '@tolgee/react';
 import { router, Slot } from 'expo-router';
 import { openAbout, openFeedback, openSettingOption } from '@/settingsNavigation';
 
+const openHome = () => router.navigate('/');
+const openSearch = () => router.navigate('/search');
+const openSettings = () => router.navigate('/settings');
+
 export default function TabsLayout() {
 	const { t } = useTranslate('settings');
 	const version = useAppVersion();
@@ -13,33 +17,31 @@ export default function TabsLayout() {
 		return (
 			<DesktopShell
 				sidebar={<DesktopSidebar />}
-				onOpenHome={() => router.navigate('/')}
-				onOpenSearch={() => router.navigate('/search')}
-				onOpenSettings={() => router.navigate('/settings')}
+				onOpenHome={openHome}
+				onOpenSearch={openSearch}
+				onOpenSettings={openSettings}
 			>
 				<Slot />
 			</DesktopShell>
 		);
 	}
 
+	const drawer = (
+		<>
+			<Text type="screentitle" className="mb-3">
+				{t('settings')}
+			</Text>
+			<SettingsList
+				version={version}
+				onOpenOption={openSettingOption}
+				onOpenAbout={openAbout}
+				onOpenFeedback={openFeedback}
+			/>
+		</>
+	);
+
 	return (
-		<WebShell
-			search={<HeaderSearch />}
-			onOpenHome={() => router.navigate('/')}
-			drawer={
-				<>
-					<Text type="screentitle" className="mb-3">
-						{t('settings')}
-					</Text>
-					<SettingsList
-						version={version}
-						onOpenOption={openSettingOption}
-						onOpenAbout={openAbout}
-						onOpenFeedback={openFeedback}
-					/>
-				</>
-			}
-		>
+		<WebShell search={<HeaderSearch />} onOpenHome={openHome} drawer={drawer}>
 			<Slot />
 		</WebShell>
 	);

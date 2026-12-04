@@ -27,21 +27,26 @@ interface ArrowButtonProps {
 	children: ReactNode;
 }
 
-const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) => (
-	<NativePressable
-		accessibilityLabel={label}
-		accessibilityRole="button"
-		accessibilityState={{ disabled }}
-		disabled={disabled}
-		onPress={onPress}
-		className={clsx(
-			'h-8 w-8 cursor-pointer items-center justify-center rounded-full',
-			disabled && 'cursor-default opacity-20'
-		)}
-	>
-		{children}
-	</NativePressable>
-);
+const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) => {
+	const accessibilityState = { disabled };
+	const buttonClassName = clsx(
+		'h-8 w-8 cursor-pointer items-center justify-center rounded-full',
+		disabled && 'cursor-default opacity-20'
+	);
+
+	return (
+		<NativePressable
+			accessibilityLabel={label}
+			accessibilityRole="button"
+			accessibilityState={accessibilityState}
+			disabled={disabled}
+			onPress={onPress}
+			className={buttonClassName}
+		>
+			{children}
+		</NativePressable>
+	);
+};
 
 export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>) => {
 	const { t } = useTranslate('weather');
@@ -58,6 +63,7 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 		const nextX = Math.min(Math.max(0, x), maxScrollX());
 		scrollX.current = nextX;
 		if (correctScroll && nextX !== x) scrollRef.current?.scrollTo({ x: nextX, animated: false });
+
 		setCanPrev(nextX > 1);
 		setCanNext(nextX < maxScrollX() - 1);
 	};
@@ -68,11 +74,25 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 		scrollRef.current?.scrollTo({ x: nextX, animated: true });
 	};
 
+	const onContentSizeChange = (width: number) => {
+		contentWidth.current = width;
+		updateControls(scrollX.current, true);
+	};
+
+	const onLayout = (event: LayoutChangeEvent) => {
+		viewportWidth.current = event.nativeEvent.layout.width;
+		updateControls(scrollX.current, true);
+	};
+
+	const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
+		updateControls(event.nativeEvent.contentOffset.x);
+	const canScroll = canPrev || canNext;
+
 	return (
 		<RoundView className="py-4">
 			<View className="mb-4 flex-row items-center justify-between px-4">
 				<CardHeader icon={<ClockIcon />} header={t('hourlyforecast.title')} className="min-w-0 flex-1" />
-				{(canPrev || canNext) && (
+				{canScroll && (
 					<View className="hidden flex-row gap-2 web:pointer-fine:flex">
 						<ArrowButton label={t('carousel.previous')} disabled={!canPrev} onPress={() => scrollBy(-1)}>
 							<PreviousIcon colorClassName="accent-label" size={28} />
@@ -87,15 +107,9 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 				ref={scrollRef}
 				horizontal
 				accessibilityLabel={t('hourlyforecast.title')}
-				onContentSizeChange={(width) => {
-					contentWidth.current = width;
-					updateControls(scrollX.current, true);
-				}}
-				onLayout={(event: LayoutChangeEvent) => {
-					viewportWidth.current = event.nativeEvent.layout.width;
-					updateControls(scrollX.current, true);
-				}}
-				onScroll={(event: NativeSyntheticEvent<NativeScrollEvent>) => updateControls(event.nativeEvent.contentOffset.x)}
+				onContentSizeChange={onContentSizeChange}
+				onLayout={onLayout}
+				onScroll={onScroll}
 				scrollEventThrottle={16}
 				showsHorizontalScrollIndicator={false}
 				contentContainerClassName="gap-4 px-3"

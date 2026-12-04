@@ -9,10 +9,11 @@ export default function SettingOptionScreen() {
 	if (!isSettingOptionKey(option)) return <Redirect href="/settings" />;
 
 	const { titleKey, pageTitleKey } = getSettingOption(option);
+	const title = t(pageTitleKey ?? titleKey);
 
 	return (
 		<>
-			<Stack.Screen options={{ title: t(pageTitleKey ?? titleKey) }} />
+			<Stack.Screen options={{ title }} />
 			<ScreenWrapper>
 				<OptionList option={option} />
 			</ScreenWrapper>

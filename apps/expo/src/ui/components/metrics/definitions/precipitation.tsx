@@ -4,9 +4,9 @@ import type { NormalizedData } from '@nativeweather/types';
 import { useState } from 'react';
 import { Text } from '../../common/Text';
 import { RainIcon, SnowIcon } from '../../icons/main/MetricIcons';
-import { WeatherChart } from '../../weather/WeatherChart';
+import { WeatherChart, type ChartToggle } from '../../weather/WeatherChart';
 import { MetricModal } from '../MetricModal';
-import type { MetricDefinition } from '../types';
+import type { MetricDefinition, MetricModalProps } from '../types';
 import { useMetricContext } from '../useMetricContext';
 
 type Day = NormalizedData['forecast']['forecastday'][number]['day'];
@@ -55,21 +55,98 @@ const kinds = {
 const getChance = (kind: PrecipitationKind, weather: NormalizedData, dayIndex: number | null) => {
 	const day = dayIndex === null ? null : weather.forecast.forecastday[dayIndex]?.day;
 	const hour = getNext24Hours(weather)[0];
-	return day ? kinds[kind].dayChance(day) : hour ? kinds[kind].hourChance(hour) : 0;
+
+	if (day) return kinds[kind].dayChance(day);
+	if (hour) return kinds[kind].hourChance(hour);
+
+	return 0;
 };
 
-export const getPrecipitationMetric = (weather: NormalizedData, dayIndex: number | null) =>
-	getChance('snow', weather, dayIndex) > getChance('rain', weather, dayIndex) ? 'snow' : 'rain';
+export const getPrecipitationMetric = (weather: NormalizedData, dayIndex: number | null) => {
+	const snowChance = getChance('snow', weather, dayIndex);
+	const rainChance = getChance('rain', weather, dayIndex);
+
+	return snowChance > rainChance ? 'snow' : 'rain';
+};
 
 const chanceKey = (kind: PrecipitationKind, level: number) =>
 	kind === 'snow' && level === 2 ? 'precipitation.snow.chance.2' : `precipitation.chance.${level}`;
 
 const createPrecipitation = (kind: PrecipitationKind): MetricDefinition => {
 	const config = kinds[kind];
+	const amountSection = `${kind}.${config.amountKey}`;
+
 	const formatAmount = (metricAmount: number, isMetric: boolean) =>
 		isMetric
 			? `${metricAmount.toFixed(1)}${config.metricUnit}`
 			: `${(metricAmount * config.inchesPerUnit).toFixed(2)}in`;
+
+	const PrecipitationModal = ({ dayIndex, onSelectDay }: MetricModalProps) => {
+		const context = useMetricContext();
+		const [showAmount, setShowAmount] = useState(false);
+
+		if (!context) return null;
+
+		const { weather, t, isMetric } = context;
+		const unit = isMetric ? config.metricUnit : 'in';
+		const day = weather.forecast.forecastday[dayIndex]?.day;
+		const toUnit = (metricAmount: number) => (isMetric ? metricAmount : metricAmount * config.inchesPerUnit);
+
+		const getValue = (hour: ForecastHour) =>
+			showAmount ? toUnit(config.hourAmount(hour)) : Math.round(config.hourChance(hour) / 5) * 5;
+
+		const getDailyValue = () => {
+			if (!day) return '--';
+			if (showAmount) return formatAmount(config.dayAmount(day), isMetric);
+
+			return `${Math.round(config.dayChance(day))}%`;
+		};
+
+		const seriesLabel = t(showAmount ? `${amountSection}.title` : `${kind}.title`);
+		const scale = showAmount ? { step: isMetric ? 1 : 0.1 } : { max: 100 };
+		const formatValue = showAmount ? (value: number) => value.toFixed(isMetric ? 1 : 2) : undefined;
+		const valueSuffix = showAmount ? unit : '%';
+		const toggle: ChartToggle = {
+			options: ['%', unit],
+			selected: showAmount ? unit : '%',
+			onChange: (option: string) => setShowAmount(option === unit),
+			dailySummary: {
+				label: t(showAmount ? 'chart.dailyTotal' : 'chart.dailyChance'),
+				value: getDailyValue(),
+			},
+		};
+		const chanceValues = chanceRanges.map((value, level) => ({
+			name: t(chanceKey(kind, level)),
+			value,
+			description: t(`${kind}.chance.text.${level}`),
+		}));
+		const amountRanges = isMetric ? config.amountRanges.metric : config.amountRanges.imperial;
+		const amountValues = amountRanges.map((value, level) => ({
+			name: t(`precipitation.${config.amountKey}.${level}`),
+			value,
+		}));
+		const sections = [
+			{ title: t(`${kind}.chance.title`), text: t(`${kind}.chance.description`) },
+			{ title: t(`${kind}.chance.values`), valueClassName: config.valueClassName, values: chanceValues },
+			{ title: t(`${amountSection}.title`), text: t(`${amountSection}.description`) },
+			{ title: t(`${amountSection}.values`), valueClassName: config.valueClassName, values: amountValues },
+		];
+		const chart = (
+			<WeatherChart
+				dayIndex={dayIndex}
+				onSelectDay={onSelectDay}
+				getValue={getValue}
+				seriesLabel={seriesLabel}
+				color={config.color}
+				scale={scale}
+				formatValue={formatValue}
+				valueSuffix={valueSuffix}
+				toggle={toggle}
+			/>
+		);
+
+		return <MetricModal chart={chart} sections={sections} />;
+	};
 
 	return {
 		Icon: config.Icon,
@@ -78,83 +155,21 @@ const createPrecipitation = (kind: PrecipitationKind): MetricDefinition => {
 		card: ({ weather, t, isMetric }, dayIndex) => {
 			const day = dayIndex === null ? null : weather.forecast.forecastday[dayIndex]?.day;
 			const chance = Math.round(getChance(kind, weather, dayIndex));
-			const amount = formatAmount(day ? config.dayAmount(day) : config.currentAmount(weather), isMetric);
+			const metricAmount = day ? config.dayAmount(day) : config.currentAmount(weather);
+			const amount = formatAmount(metricAmount, isMetric);
+			const level = getRangeIndex(chance, metricBounds.precipitationChance);
 
 			return {
 				value: `${chance}%`,
-				description: t(chanceKey(kind, getRangeIndex(chance, metricBounds.precipitationChance))),
+				description: t(chanceKey(kind, level)),
 				extra: parseFloat(amount) > 0 && (
 					<Text type="body" numberOfLines={1}>
-						{t(`${kind}.${config.amountKey}`)} {amount}
+						{t(amountSection)} {amount}
 					</Text>
 				),
 			};
 		},
-		Modal: ({ dayIndex, onSelectDay }) => {
-			const context = useMetricContext();
-			const [showAmount, setShowAmount] = useState(false);
-
-			if (!context) return null;
-
-			const { weather, t, isMetric } = context;
-			const unit = isMetric ? config.metricUnit : 'in';
-			const toUnit = (metricAmount: number) => (isMetric ? metricAmount : metricAmount * config.inchesPerUnit);
-			const day = weather.forecast.forecastday[dayIndex]?.day;
-			const amountSection = `${kind}.${config.amountKey}`;
-
-			return (
-				<MetricModal
-					chart={
-						<WeatherChart
-							dayIndex={dayIndex}
-							onSelectDay={onSelectDay}
-							getValue={(hour) =>
-								showAmount ? toUnit(config.hourAmount(hour)) : Math.round(config.hourChance(hour) / 5) * 5
-							}
-							seriesLabel={t(showAmount ? `${amountSection}.title` : `${kind}.title`)}
-							color={config.color}
-							scale={showAmount ? { step: isMetric ? 1 : 0.1 } : { max: 100 }}
-							formatValue={showAmount ? (value) => value.toFixed(isMetric ? 1 : 2) : undefined}
-							valueSuffix={showAmount ? unit : '%'}
-							toggle={{
-								options: ['%', unit],
-								selected: showAmount ? unit : '%',
-								onChange: (option) => setShowAmount(option === unit),
-								dailySummary: {
-									label: t(showAmount ? 'chart.dailyTotal' : 'chart.dailyChance'),
-									value: !day
-										? '--'
-										: showAmount
-											? formatAmount(config.dayAmount(day), isMetric)
-											: `${Math.round(config.dayChance(day))}%`,
-								},
-							}}
-						/>
-					}
-					sections={[
-						{ title: t(`${kind}.chance.title`), text: t(`${kind}.chance.description`) },
-						{
-							title: t(`${kind}.chance.values`),
-							valueClassName: config.valueClassName,
-							values: chanceRanges.map((value, level) => ({
-								name: t(chanceKey(kind, level)),
-								value,
-								description: t(`${kind}.chance.text.${level}`),
-							})),
-						},
-						{ title: t(`${amountSection}.title`), text: t(`${amountSection}.description`) },
-						{
-							title: t(`${amountSection}.values`),
-							valueClassName: config.valueClassName,
-							values: config.amountRanges[isMetric ? 'metric' : 'imperial'].map((value, level) => ({
-								name: t(`precipitation.${config.amountKey}.${level}`),
-								value,
-							})),
-						},
-					]}
-				/>
-			);
-		},
+		Modal: PrecipitationModal,
 	};
 };
 

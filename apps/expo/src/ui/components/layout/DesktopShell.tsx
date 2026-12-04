@@ -26,20 +26,26 @@ interface IconButtonProps {
 	className?: string;
 }
 
-const IconButton = ({ children, label, onPress, className }: IconButtonProps) => (
-	<Pressable
-		onPress={onPress}
-		accessibilityRole="button"
-		accessibilityLabel={label}
-		className={clsx('size-10 items-center justify-center rounded-full border border-hairline', className)}
-	>
-		{children}
-	</Pressable>
-);
+const IconButton = ({ children, label, onPress, className }: IconButtonProps) => {
+	const buttonClassName = clsx('size-10 items-center justify-center rounded-full border border-hairline', className);
+
+	return (
+		<Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} className={buttonClassName}>
+			{children}
+		</Pressable>
+	);
+};
 
 const overlayTitleBar = typeof navigator !== 'undefined' && (navigator.userAgent?.includes('Mac') ?? false);
 
 const dragRegion = { dataSet: { tauriDragRegion: 'deep' } };
+
+const titleBarClassName = clsx(
+	'flex-row items-center justify-between px-4 py-4 lg:px-5 xl:px-6',
+	overlayTitleBar && 'pt-10'
+);
+
+const contentHeader = <View className="h-2" />;
 
 export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings, children }: DesktopShellProps) => {
 	const { t } = useTranslate('common');
@@ -57,13 +63,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 	return (
 		<View className="flex-1 flex-row bg-screen-background">
 			<View className="w-85 border-r border-hairline bg-sidebar-background lg:w-96 xl:w-112">
-				<View
-					{...dragRegion}
-					className={clsx(
-						'flex-row items-center justify-between px-4 py-4 lg:px-5 xl:px-6',
-						overlayTitleBar && 'pt-10'
-					)}
-				>
+				<View {...dragRegion} className={titleBarClassName}>
 					{logo}
 					{settingsButton}
 				</View>
@@ -82,7 +82,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 				</View>
 			</View>
 			<View className="flex-1">
-				<ScreenHeaderContext value={<View className="h-2" />}>{children}</ScreenHeaderContext>
+				<ScreenHeaderContext value={contentHeader}>{children}</ScreenHeaderContext>
 			</View>
 			{overlayTitleBar && <View {...dragRegion} className="absolute inset-x-0 top-0 h-7" />}
 		</View>

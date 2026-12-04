@@ -6,3 +6,14 @@ export const openCity = (location: City) => router.push({ pathname: '/[city]', p
 
 export const replaceWithCity = (location: City) =>
 	router.replace({ pathname: '/[city]', params: getCityRoute(location) });
+
+export const openMetric = (metric: string, day?: number) => {
+	const params = day === undefined ? { metric } : { metric, day: String(day) };
+
+	router.push({ pathname: '/metric/[metric]', params });
+};
+
+export const goBackOrHome = () => {
+	if (router.canGoBack()) router.back();
+	else router.replace('/');
+};

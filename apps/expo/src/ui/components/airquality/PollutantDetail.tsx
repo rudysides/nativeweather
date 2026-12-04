@@ -18,6 +18,20 @@ export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.ope
 	const { levelKey, listKey, link } = pollutants[pollutant];
 	const { levels, bounds } = getAirQualityScale(pollutant);
 
+	const getRangeLabel = (index: number) => {
+		if (pollutant === 'usaqi') return `${bounds[index - 1] ?? 0} - ${(bounds[index] ?? 501) - 1}`;
+		if (index === bounds.length) return `${bounds[index - 1]}+`;
+
+		return `${bounds[index - 1] ?? 0} - ${bounds[index]}`;
+	};
+
+	const values = levels.map((level, index) => ({
+		name: t(`${levelKey}.${index}`),
+		value: getRangeLabel(index),
+		description: t(`airquality.${pollutant}.text.${index}`),
+		className: levelTextClass[level],
+	}));
+
 	return (
 		<View className="gap-4">
 			<ContentRow title={t('modal.description')}>
@@ -29,19 +43,7 @@ export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.ope
 				)}
 			</ContentRow>
 			<ContentRow title={t(listKey)}>
-				<ValuesList
-					values={levels.map((level, index) => ({
-						name: t(`${levelKey}.${index}`),
-						value:
-							pollutant === 'usaqi'
-								? `${bounds[index - 1] ?? 0} - ${(bounds[index] ?? 501) - 1}`
-								: index === bounds.length
-									? `${bounds[index - 1]}+`
-									: `${bounds[index - 1] ?? 0} - ${bounds[index]}`,
-						description: t(`airquality.${pollutant}.text.${index}`),
-						className: levelTextClass[level],
-					}))}
-				/>
+				<ValuesList values={values} />
 			</ContentRow>
 		</View>
 	);

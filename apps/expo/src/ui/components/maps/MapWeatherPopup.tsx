@@ -3,27 +3,64 @@ import { X } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { ActivityIndicator, Pressable as NativePressable, View } from 'react-native';
+import { clsx } from 'clsx';
 import { withUniwind } from 'uniwind';
 import { Pressable } from '../common/Pressable';
 import { Text } from '../common/Text';
 
 const CloseIcon = withUniwind(X);
 
-type Size = { width: number; height: number };
-type Point = { x: number; y: number };
+interface Size {
+	width: number;
+	height: number;
+}
+
+interface Point {
+	x: number;
+	y: number;
+}
 
 const popupOffset = 12;
 
-const clampPopup = (anchor: Point, mapSize: Size, popupSize: Size) => ({
-	x: Math.min(
-		Math.max(anchor.x + popupOffset, popupOffset),
-		Math.max(popupOffset, mapSize.width - popupSize.width - popupOffset)
-	),
-	y:
-		anchor.y >= popupSize.height + popupOffset * 2
-			? anchor.y - popupSize.height - popupOffset
-			: Math.min(anchor.y + popupOffset, Math.max(popupOffset, mapSize.height - popupSize.height - popupOffset)),
-});
+const clampPopup = (anchor: Point, mapSize: Size, popupSize: Size) => {
+	const maxX = Math.max(popupOffset, mapSize.width - popupSize.width - popupOffset);
+	const maxY = Math.max(popupOffset, mapSize.height - popupSize.height - popupOffset);
+	const fitsAbove = anchor.y >= popupSize.height + popupOffset * 2;
+	const x = Math.min(Math.max(anchor.x + popupOffset, popupOffset), maxX);
+	const y = fitsAbove ? anchor.y - popupSize.height - popupOffset : Math.min(anchor.y + popupOffset, maxY);
+
+	return { x, y };
+};
+
+interface ReadyContentProps {
+	title: string;
+	weatherPoint: MapWeatherPoint;
+}
+
+const ReadyContent = ({ title, weatherPoint }: ReadyContentProps) => {
+	const { value, detail, location } = weatherPoint;
+
+	return (
+		<>
+			<Text type="caption" className="opacity-70">
+				{title}
+			</Text>
+			<Text type="title" className="font-bold">
+				{value}
+			</Text>
+			{!!detail && (
+				<Text type="caption" className="opacity-70">
+					{detail}
+				</Text>
+			)}
+			{!!location && (
+				<Text type="caption" className="opacity-70">
+					{location}
+				</Text>
+			)}
+		</>
+	);
+};
 
 interface MapWeatherPopupProps {
 	weatherPoint: MapWeatherPoint;
@@ -44,44 +81,28 @@ export const MapWeatherPopup = ({
 }: MapWeatherPopupProps) => {
 	const [popupSize, setPopupSize] = useState<Size>({ width: 220, height: 96 });
 	const point = clampPopup(anchor, mapSize, popupSize);
-	const { status, value, detail, location } = weatherPoint;
+	const { status } = weatherPoint;
+	const isLoading = status === 'loading';
+	const popupClassName = clsx('absolute z-10 rounded-3xl bg-system-background p-3', isLoading && 'w-12');
+	const popupStyle = { left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - popupOffset * 2) };
 
 	return (
 		<NativePressable
 			onLayout={(event: LayoutChangeEvent) => setPopupSize(event.nativeEvent.layout)}
-			className={`absolute z-10 rounded-3xl bg-system-background p-3 ${status === 'loading' ? 'w-12' : ''}`}
-			style={{ left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - popupOffset * 2) }}
+			className={popupClassName}
+			style={popupStyle}
 		>
 			<View className="flex-row items-start justify-between gap-3">
 				<View className="min-w-0 shrink">
-					{status === 'loading' && <ActivityIndicator className="self-center" size="small" />}
+					{isLoading && <ActivityIndicator className="self-center" size="small" />}
 					{status === 'error' && (
 						<Text type="caption" className="mt-1 font-semibold">
 							{errorLabel}
 						</Text>
 					)}
-					{status === 'ready' && (
-						<>
-							<Text type="caption" className="opacity-70">
-								{title}
-							</Text>
-							<Text type="title" className="font-bold">
-								{value}
-							</Text>
-							{!!detail && (
-								<Text type="caption" className="opacity-70">
-									{detail}
-								</Text>
-							)}
-							{!!location && (
-								<Text type="caption" className="opacity-70">
-									{location}
-								</Text>
-							)}
-						</>
-					)}
+					{status === 'ready' && <ReadyContent title={title} weatherPoint={weatherPoint} />}
 				</View>
-				{status !== 'loading' && (
+				{!isLoading && (
 					<Pressable onPress={onClose} accessibilityLabel="Close" className="h-fit rounded-full p-1">
 						<CloseIcon colorClassName="accent-label" size={20} />
 					</Pressable>

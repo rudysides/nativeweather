@@ -9,11 +9,13 @@ interface ContentRowProps {
 	className?: string;
 }
 
-export const ContentRow = ({ title, children, className }: ContentRowProps) => (
-	<View className={className}>
-		<Text type="sectiontitle" className="pb-2">
-			{title}
-		</Text>
-		<RoundView className="p-4">{children}</RoundView>
-	</View>
-);
+export const ContentRow = ({ title, children, className }: ContentRowProps) => {
+	return (
+		<View className={className}>
+			<Text type="sectiontitle" className="pb-2">
+				{title}
+			</Text>
+			<RoundView className="p-4">{children}</RoundView>
+		</View>
+	);
+};

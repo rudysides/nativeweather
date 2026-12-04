@@ -11,14 +11,10 @@ export default function PollutantModal() {
 
 	if (!isPollutant(pollutant)) return <Redirect href="/" />;
 
+	const header = t(`airquality.item.${pollutants[pollutant].itemKey}`);
+
 	return (
-		<ModalScreen
-			size="default"
-			header={t(`airquality.item.${pollutants[pollutant].itemKey}`)}
-			stacked={stacked}
-			onBack={onBack}
-			onClose={onClose}
-		>
+		<ModalScreen size="default" header={header} stacked={stacked} onBack={onBack} onClose={onClose}>
 			<PollutantDetail pollutant={pollutant} openUrl={openExternal} />
 		</ModalScreen>
 	);

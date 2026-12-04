@@ -20,30 +20,29 @@ interface SearchFieldProps {
 export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, autoFocus }: SearchFieldProps) => {
 	const { t } = useTranslate('common');
 	const [focused, setFocused] = useState(false);
+	const fieldClassName = clsx(
+		'w-full flex-row items-center rounded-full bg-tertiary-system-background px-4 dark:bg-secondary-system-background',
+		focused && 'border-primary-blue'
+	);
+	const iconColorClassName = focused ? 'accent-primary-blue' : 'accent-secondary-label';
+
+	const changeFocus = (isFocused: boolean) => {
+		setFocused(isFocused);
+		onFocusChange?.(isFocused);
+	};
 
 	return (
-		<RoundView
-			className={clsx(
-				'w-full flex-row items-center rounded-full bg-tertiary-system-background px-4 dark:bg-secondary-system-background',
-				focused && 'border-primary-blue'
-			)}
-		>
+		<RoundView className={fieldClassName}>
 			<Pressable onPress={onSubmit} accessibilityLabel={t('search.title')}>
-				<SearchIcon size={22} colorClassName={focused ? 'accent-primary-blue' : 'accent-secondary-label'} />
+				<SearchIcon size={22} colorClassName={iconColorClassName} />
 			</Pressable>
 			<TextInput
 				value={value}
 				autoFocus={autoFocus}
 				onChangeText={onChangeText}
 				onSubmitEditing={onSubmit}
-				onFocus={() => {
-					setFocused(true);
-					onFocusChange?.(true);
-				}}
-				onBlur={() => {
-					setFocused(false);
-					onFocusChange?.(false);
-				}}
+				onFocus={() => changeFocus(true)}
+				onBlur={() => changeFocus(false)}
 				returnKeyType="search"
 				autoComplete="off"
 				placeholder={t('search.searchbar')}

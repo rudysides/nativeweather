@@ -8,14 +8,13 @@ export const useStackedModal = () => {
 		() => navigation.getState()?.index ?? 0
 	);
 	const stacked = index > 0;
+	const onBack = stacked ? () => router.back() : undefined;
 
-	return {
-		stacked,
-		onBack: stacked ? () => router.back() : undefined,
-		onClose: () => {
-			if (stacked) navigation.getParent()?.goBack();
-			else if (router.canGoBack()) router.back();
-			else router.replace('/');
-		},
+	const onClose = () => {
+		if (stacked) navigation.getParent()?.goBack();
+		else if (router.canGoBack()) router.back();
+		else router.replace('/');
 	};
+
+	return { stacked, onBack, onClose };
 };

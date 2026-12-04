@@ -1,1 +1,3 @@
-export const MapsView = () => null;
+export const MapsView = () => {
+	return null;
+};

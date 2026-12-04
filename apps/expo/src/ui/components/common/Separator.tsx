@@ -5,6 +5,8 @@ interface SeparatorProps {
 	className?: string;
 }
 
-export const Separator = ({ className }: SeparatorProps) => (
-	<View className={clsx('border-b border-separator', className)} />
-);
+export const Separator = ({ className }: SeparatorProps) => {
+	const separatorClassName = clsx('border-b border-separator', className);
+
+	return <View className={separatorClassName} />;
+};

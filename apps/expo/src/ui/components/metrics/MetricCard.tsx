@@ -22,6 +22,7 @@ const sixTiles = browser ? window.matchMedia('(width >= 70rem)') : undefined;
 
 const subscribe = (onChange: () => void) => {
 	sixTiles?.addEventListener('change', onChange);
+
 	return () => sixTiles?.removeEventListener('change', onChange);
 };
 
@@ -30,19 +31,51 @@ export const useSixTiles = () => useSyncExternalStore(subscribe, () => sixTiles?
 const wideGap = 'gap-6 sm:gap-0';
 
 const rowCell = (wide: boolean, squareOnPhones: boolean) => {
-	if (!wide) return [cells.row, 'aspect-square'];
+	if (!wide) return clsx(cells.row, 'aspect-square');
+
 	return squareOnPhones ? cells.widensAtSm : cells.wide;
 };
 
+export interface MetricCellOptions {
+	wide?: boolean;
+	squareOnPhones?: boolean;
+	hiddenOnPhones?: boolean;
+}
+
 export const metricCellClassName = (
 	layout: MetricLayout,
-	{ wide = false, squareOnPhones = false, hiddenOnPhones = false } = {}
-) =>
-	clsx(
-		'grow p-2',
-		layout === 'row' ? rowCell(wide, squareOnPhones) : [cells[layout], 'aspect-square'],
-		hiddenOnPhones && 'hidden sm:flex'
+	{ wide = false, squareOnPhones = false, hiddenOnPhones = false }: MetricCellOptions = {}
+) => {
+	const cell = layout === 'row' ? rowCell(wide, squareOnPhones) : clsx(cells[layout], 'aspect-square');
+
+	return clsx('grow p-2', cell, hiddenOnPhones && 'hidden sm:flex');
+};
+
+interface MetricCardBodyProps {
+	content: MetricCardContent;
+	square: boolean;
+}
+
+const MetricCardBody = ({ content, square }: MetricCardBodyProps) => {
+	if (square && content.squareDescription) {
+		return (
+			<Text type="body" numberOfLines={1}>
+				{content.squareDescription}
+			</Text>
+		);
+	}
+
+	return (
+		<View className="min-w-0">
+			{content.description && (
+				<Text type="body" numberOfLines={1}>
+					{content.description}
+				</Text>
+			)}
+			{content.extra}
+		</View>
 	);
+};
 
 interface MetricCardProps {
 	definition: MetricDefinition;
@@ -52,39 +85,23 @@ interface MetricCardProps {
 	layout: MetricLayout;
 }
 
-export const MetricCard = ({
-	definition: { Icon, wide, squareOnPhones, hiddenOnPhones },
-	title,
-	content,
-	onPress,
-	layout,
-}: MetricCardProps) => (
-	<View className={metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones })}>
-		<Pressable
-			onPress={onPress}
-			className={clsx(
-				'grow justify-between rounded-3xl border border-hairline p-4',
-				layout === 'row' && wide && !squareOnPhones && wideGap
-			)}
-		>
-			<CardHeader icon={<Icon />} header={title} />
-			{layout === 'column' && content.squareDescription ? (
-				<Text type="body" numberOfLines={1}>
-					{content.squareDescription}
+export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
+	const { Icon, wide, squareOnPhones, hiddenOnPhones } = definition;
+	const cellClassName = metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones });
+	const cardClassName = clsx(
+		'grow justify-between rounded-3xl border border-hairline p-4',
+		layout === 'row' && wide && !squareOnPhones && wideGap
+	);
+
+	return (
+		<View className={cellClassName}>
+			<Pressable onPress={onPress} className={cardClassName}>
+				<CardHeader icon={<Icon />} header={title} />
+				<MetricCardBody content={content} square={layout === 'column'} />
+				<Text type="data" className="w-full text-right" numberOfLines={1}>
+					{content.value}
 				</Text>
-			) : (
-				<View className="min-w-0">
-					{content.description && (
-						<Text type="body" numberOfLines={1}>
-							{content.description}
-						</Text>
-					)}
-					{content.extra}
-				</View>
-			)}
-			<Text type="data" className="w-full text-right" numberOfLines={1}>
-				{content.value}
-			</Text>
-		</Pressable>
-	</View>
-);
+			</Pressable>
+		</View>
+	);
+};

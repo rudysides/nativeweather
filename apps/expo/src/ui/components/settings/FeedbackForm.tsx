@@ -23,10 +23,38 @@ const feedbackTypes = {
 
 const feedbackTypeList: FeedbackType[] = ['bug', 'feature', 'message', 'question'];
 
-const typeIcon = (type: FeedbackType) => {
+interface TypeIconProps {
+	type: FeedbackType;
+}
+
+const TypeIcon = ({ type }: TypeIconProps) => {
 	const Icon = feedbackTypes[type];
 
 	return <Icon colorClassName="accent-primary-blue" />;
+};
+
+interface TypeOptionProps {
+	variant: FeedbackType;
+	selected: boolean;
+	onSelect: (type: FeedbackType) => void;
+}
+
+const TypeOption = ({ variant, selected, onSelect }: TypeOptionProps) => {
+	const { t } = useTranslate('settings');
+
+	return (
+		<Pressable accessibilityRole="button" onPress={() => onSelect(variant)} className="flex-row items-center gap-4 p-4">
+			<View className="h-6 w-6 items-center justify-center">
+				<TypeIcon type={variant} />
+			</View>
+			<View className="flex-1">
+				<Text type="body">{t(`feedback.${variant}`)}</Text>
+			</View>
+			<View className="h-6 w-6 items-center justify-center">
+				{selected && <CheckIcon colorClassName="accent-label" size={20} />}
+			</View>
+		</Pressable>
+	);
 };
 
 export const FeedbackForm = () => {
@@ -35,23 +63,38 @@ export const FeedbackForm = () => {
 	const [type, setType] = useState<FeedbackType | null>(null);
 	const [message, setMessage] = useState('');
 	const [sending, setSending] = useState(false);
+	const typeLabel = type ? t(`feedback.${type}`) : t('feedback.select');
 
 	const submit = async () => {
 		if (sending) return;
 		Keyboard.dismiss();
+
 		if (!type || message.trim().length === 0) {
 			toast.error(t('feedback.toast.error'));
+
 			return;
 		}
+
 		setSending(true);
+
 		const sent = await sendFeedback(type, message);
+
 		setSending(false);
-		if (sent) {
-			setType(null);
-			setMessage('');
+
+		if (!sent) {
+			toast.error(t('feedback.toast.error'));
+
+			return;
 		}
-		if (sent) toast.success(t('feedback.toast.sent'));
-		else toast.error(t('feedback.toast.error'));
+
+		setType(null);
+		setMessage('');
+		toast.success(t('feedback.toast.sent'));
+	};
+
+	const selectType = (variant: FeedbackType) => {
+		setType(variant);
+		setOpen(false);
 	};
 
 	return (
@@ -63,32 +106,16 @@ export const FeedbackForm = () => {
 					className="flex-row items-center justify-between gap-2 p-4"
 				>
 					<View className="flex-row items-center gap-3">
-						{type && typeIcon(type)}
+						{type && <TypeIcon type={type} />}
 						<Text type="body" className="font-semibold">
-							{type ? t(`feedback.${type}`) : t('feedback.select')}
+							{typeLabel}
 						</Text>
 					</View>
 					<ChevronDownIcon colorClassName="accent-label" />
 				</Pressable>
 				{open &&
 					feedbackTypeList.map((variant) => (
-						<Pressable
-							key={variant}
-							accessibilityRole="button"
-							onPress={() => {
-								setType(variant);
-								setOpen(false);
-							}}
-							className="flex-row items-center gap-4 p-4"
-						>
-							<View className="h-6 w-6 items-center justify-center">{typeIcon(variant)}</View>
-							<View className="flex-1">
-								<Text type="body">{t(`feedback.${variant}`)}</Text>
-							</View>
-							<View className="h-6 w-6 items-center justify-center">
-								{type === variant && <CheckIcon colorClassName="accent-label" size={20} />}
-							</View>
-						</Pressable>
+						<TypeOption key={variant} variant={variant} selected={type === variant} onSelect={selectType} />
 					))}
 			</RoundView>
 			<View className="gap-3">

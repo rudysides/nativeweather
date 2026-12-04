@@ -16,7 +16,11 @@ import { SnowLandscape } from '../../components/landscapes/snow/Snow';
 import { ThunderDayLandscape } from '../../components/landscapes/thunder/ThunderDay';
 import { ThunderNightLandscape } from '../../components/landscapes/thunder/ThunderNight';
 
-type Landscape = ComponentType<{ isDay: 0 | 1 }>;
+interface LandscapeProps {
+	isDay: 0 | 1;
+}
+
+type Landscape = ComponentType<LandscapeProps>;
 
 const landscapes: Record<LandscapeKey, [Landscape, Landscape]> = {
 	clear: [ClearDayLandscape, ClearNightLandscape],
@@ -37,7 +41,8 @@ interface WeatherLandscapeProps {
 }
 
 export const WeatherLandscape = ({ code, isDay, width, height }: WeatherLandscapeProps) => {
-	const Landscape = landscapes[getLandscapeKey(code) ?? 'overcast'][isDay === 1 ? 0 : 1];
+	const variants = landscapes[getLandscapeKey(code) ?? 'overcast'];
+	const Landscape = isDay === 1 ? variants[0] : variants[1];
 
 	return (
 		<LandscapeWrapper width={width} height={height}>

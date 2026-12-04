@@ -42,22 +42,28 @@ const HomeScreen = () => {
 	const { top } = useSafeAreaInsets();
 	const { showLocalWeather, favorites, error, onRemove } = useHomeLists();
 	const [refreshing, setRefreshing] = useState(false);
+	const contentStyle = Platform.OS === 'ios' ? undefined : { paddingTop: top };
+	const showLogo = Platform.OS !== 'web';
 
 	const onRefresh = async () => {
 		setRefreshing(true);
+
 		const result = await favorites.refreshFavoriteCities({ showLoading: false });
+
 		setRefreshing(false);
-		if (result) {
-			if (result.hasError) toast.error(t('toast.notrefreshed'));
-			else toast.success(t('toast.refreshed'));
-		}
+
+		if (!result) return;
+		if (result.hasError) toast.error(t('toast.notrefreshed'));
+		else toast.success(t('toast.refreshed'));
 	};
+
+	const refreshControl = <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />;
 
 	return (
 		<View className="flex-1 bg-screen-background">
-			<ScreenWrapper refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-				<View className="gap-4" style={Platform.OS === 'ios' ? undefined : { paddingTop: top }}>
-					{Platform.OS !== 'web' && (
+			<ScreenWrapper refreshControl={refreshControl}>
+				<View className="gap-4" style={contentStyle}>
+					{showLogo && (
 						<View className="pt-2">
 							<NativeWeatherLogo colorClassName="accent-label" />
 						</View>

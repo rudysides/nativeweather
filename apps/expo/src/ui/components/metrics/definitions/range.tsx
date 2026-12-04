@@ -9,39 +9,35 @@ const rangeScale = {
 	imperial: ['0 - 1mi', '1 - 2mi', '2 - 3mi', '3 - 6mi', '6 - 12mi', '12 - 30mi', '> 30mi'],
 };
 
+const RangeModal = () => {
+	const context = useMetricContext();
+
+	if (!context) return null;
+
+	const { t, isMetric } = context;
+	const ranges = isMetric ? rangeScale.metric : rangeScale.imperial;
+	const values = ranges.map((value, level) => ({ name: t(`description.range.${level}`), value }));
+	const sections = [
+		{ title: t('modal.description'), text: t('range.text') },
+		{ title: t('range.values'), valueClassName: 'text-metric-range', values },
+	];
+
+	return <MetricModal sections={sections} />;
+};
+
 export const range: MetricDefinition = {
 	Icon: RangeIcon,
 	titleKey: 'range.title',
 	card: ({ weather, t, isMetric }, dayIndex) => {
 		const day = dayIndex === null ? null : weather.forecast.forecastday[dayIndex]?.day;
-		const distance = Math.round(
-			isMetric ? (day?.avgVisKm ?? weather.current.rangeKm) : (day?.avgVisMiles ?? weather.current.rangeMiles)
-		);
-		const level = getRangeIndex(distance, isMetric ? metricBounds.rangeKm : metricBounds.rangeMiles);
+		const kilometres = day?.avgVisKm ?? weather.current.rangeKm;
+		const miles = day?.avgVisMiles ?? weather.current.rangeMiles;
+		const distance = Math.round(isMetric ? kilometres : miles);
+		const bounds = isMetric ? metricBounds.rangeKm : metricBounds.rangeMiles;
+		const level = getRangeIndex(distance, bounds);
+		const unit = isMetric ? 'km' : 'mi';
 
-		return { value: `${distance}${isMetric ? 'km' : 'mi'}`, description: t(`description.range.${level}`) };
+		return { value: `${distance}${unit}`, description: t(`description.range.${level}`) };
 	},
-	Modal: () => {
-		const context = useMetricContext();
-
-		if (!context) return null;
-
-		const { t, isMetric } = context;
-
-		return (
-			<MetricModal
-				sections={[
-					{ title: t('modal.description'), text: t('range.text') },
-					{
-						title: t('range.values'),
-						valueClassName: 'text-metric-range',
-						values: rangeScale[isMetric ? 'metric' : 'imperial'].map((value, level) => ({
-							name: t(`description.range.${level}`),
-							value,
-						})),
-					},
-				]}
-			/>
-		);
-	},
+	Modal: RangeModal,
 };
