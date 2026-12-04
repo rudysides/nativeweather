@@ -8,11 +8,15 @@ import { WeatherIcon } from '../../../utils/mappings/weatherIcons';
 
 const roundTo5 = (value: number) => Math.round(value / 5) * 5;
 
-export const HourlyItem = ({ hour, label }: { hour: ForecastHour; label: string }) => {
+interface HourlyItemProps {
+	hour: ForecastHour;
+	label: string;
+}
+
+export const HourlyItem = ({ hour, label }: HourlyItemProps) => {
 	const { t } = useTranslate('weather');
 	const [currentTemp] = useStorageString('currentTemp');
 	const kind = getWeatherCondition(hour.condition.code)?.precipitation;
-	// Liquid kinds show the rain chance, frozen ones the snow chance; an unknown condition may show both.
 	const showRain = !kind || ['rain', 'thunder_rain', 'thunder', 'freezing'].includes(kind);
 	const showSnow = !kind || ['snow', 'thunder_snow', 'sleet', 'ice'].includes(kind);
 	const isSleet = kind === 'sleet' || kind === 'ice';

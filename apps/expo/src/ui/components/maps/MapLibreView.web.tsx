@@ -22,11 +22,14 @@ import { MapWeatherPopup } from './MapWeatherPopup';
 type Point = { x: number; y: number };
 
 const layerTitleKeys = { tmp2m: 0, precip: 1, wind: 2 } as const;
-const HOME_ZOOM = 7;
-const LOADING_PILL_DELAY_MS = 2000;
+const homeZoom = 7;
+const loadingPillDelayMs = 2000;
 
-/** `interactive` is the fullscreen map: rotation, zoom buttons, click-for-weather popup and legend. */
-export const MapLibreView = ({ interactive = false }: { interactive?: boolean }) => {
+interface MapLibreViewProps {
+	interactive?: boolean;
+}
+
+export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 	const { t } = useTranslate('weather');
 	const location = useWeather((state) => state.weatherData?.location);
 	const { weatherPoint, requestWeatherPoint, clearWeatherPoint } = useMapWeatherPoint(t('wind.current.gust'));
@@ -44,19 +47,17 @@ export const MapLibreView = ({ interactive = false }: { interactive?: boolean })
 	const lon = location?.lon;
 	const hasLocation = lat != null && lon != null;
 
-	// Only show the pill when loading is slow, so quick loads don't flash it.
 	useEffect(() => {
 		if (status !== 'loading') return;
-		const timer = setTimeout(() => setShowLoading(true), LOADING_PILL_DELAY_MS);
+		const timer = setTimeout(() => setShowLoading(true), loadingPillDelayMs);
 		return () => {
 			clearTimeout(timer);
 			setShowLoading(false);
 		};
 	}, [status]);
 
-	// The location can arrive after the map is created.
 	useEffect(() => {
-		if (hasLocation) mapRef.current?.jumpTo({ center: [lon, lat], zoom: HOME_ZOOM });
+		if (hasLocation) mapRef.current?.jumpTo({ center: [lon, lat], zoom: homeZoom });
 	}, [hasLocation, lat, lon]);
 
 	const handleMove = ({ target }: ViewStateChangeEvent) => {
@@ -107,7 +108,7 @@ export const MapLibreView = ({ interactive = false }: { interactive?: boolean })
 		setSize({ width: nativeEvent.layout.width, height: nativeEvent.layout.height });
 
 	const locate = () => {
-		if (hasLocation) mapRef.current?.easeTo({ center: [lon, lat], zoom: HOME_ZOOM, duration: 500 });
+		if (hasLocation) mapRef.current?.easeTo({ center: [lon, lat], zoom: homeZoom, duration: 500 });
 	};
 
 	return (
@@ -118,7 +119,7 @@ export const MapLibreView = ({ interactive = false }: { interactive?: boolean })
 					initialViewState={{
 						longitude: hasLocation ? lon : 0,
 						latitude: hasLocation ? lat : 0,
-						zoom: hasLocation ? HOME_ZOOM : 2,
+						zoom: hasLocation ? homeZoom : 2,
 					}}
 					mapStyle={getBaseMapUrl(baseMap)}
 					style={{ width: '100%', height: '100%', borderRadius: 24 }}

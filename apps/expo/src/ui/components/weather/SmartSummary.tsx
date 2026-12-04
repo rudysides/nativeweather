@@ -5,7 +5,11 @@ import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
 import { SmartSummaryIcon } from '../icons/main/SmartSummaryIcon';
 
-export const SmartSummary = ({ dayIndex = 0 }: { dayIndex?: number }) => {
+interface SmartSummaryProps {
+	dayIndex?: number;
+}
+
+export const SmartSummary = ({ dayIndex = 0 }: SmartSummaryProps) => {
 	const { t } = useTranslate('summary');
 	const weatherData = useWeather((state) => state.weatherData);
 	const airQuality = useWeather((state) => state.airQualityData?.current);
@@ -18,7 +22,6 @@ export const SmartSummary = ({ dayIndex = 0 }: { dayIndex?: number }) => {
 
 	const summary = getSmartSummary({
 		day,
-		// Air quality is only known for right now, so it only informs today's summary.
 		airQuality: dayIndex === 0 ? airQuality : null,
 		currentTemp,
 		currentUnits,

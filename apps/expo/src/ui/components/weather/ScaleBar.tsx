@@ -5,7 +5,6 @@ import type { GradientScaleType } from './GradientScale';
 interface ScaleBarProps {
 	type: GradientScaleType;
 	label: string;
-	/** Marker position along the scale, 0–1; no marker when null. */
 	position: number | null;
 }
 

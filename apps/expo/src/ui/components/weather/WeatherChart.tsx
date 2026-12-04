@@ -6,13 +6,12 @@ import { Pressable as NativePressable, useWindowDimensions, View } from 'react-n
 import { LineChart } from 'react-native-chart-kit/v2';
 import { G, Rect, Text as SvgText } from 'react-native-svg';
 import { clsx } from 'clsx';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '../../utils/useCssColors';
 import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
 import { DaysToggle } from './daily/DaysToggle';
 
 interface ChartToggle {
-	/** The two units to switch between, e.g. ['%', 'mm']. */
 	options: [string, string];
 	selected: string;
 	onChange: (option: string) => void;
@@ -24,7 +23,6 @@ interface WeatherChartProps {
 	onSelectDay: (dayIndex: number) => void;
 	getValue: (hour: ForecastHour) => number;
 	seriesLabel: string;
-	/** Theme colour name, e.g. "metric-uv". */
 	color?: string;
 	scale?: ChartScaleOptions;
 	formatValue?: (value: number) => string;
@@ -50,12 +48,13 @@ export const WeatherChart = ({
 	const weatherData = useWeather((state) => state.weatherData);
 	const { width: windowWidth } = useWindowDimensions();
 	const [containerWidth, setContainerWidth] = useState(0);
-	const [series, surface, text, grid] = useCSSVariable([
+	const [series, surface, text, grid] = useCssColors([
 		`--color-${color}`,
 		'--color-card-background',
 		'--color-label',
 		'--color-separator',
-	]) as string[];
+	]);
+	const seriesColors = series ? [series] : [];
 
 	if (!weatherData) return null;
 
@@ -94,11 +93,10 @@ export const WeatherChart = ({
 							mutedText: text,
 							axis: text,
 							grid,
-							series: [series],
+							series: seriesColors,
 							tooltip: { background: 'transparent', border: 'transparent', text, mutedText: text },
 						}}
 						curve="monotone"
-						// The whole day fits on every platform; chart-kit's scroll mode draws an indicator it can't hide.
 						scrollable={false}
 						visiblePoints={chartData.length}
 						showDots={false}

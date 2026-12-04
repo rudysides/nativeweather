@@ -40,11 +40,27 @@ const attributions = [
 	{ label: 'WeatherAPI', url: 'https://www.weatherapi.com' },
 ] as const;
 
-const MapButton = ({ onPress, children, label }: { onPress: () => void; children: ReactNode; label: string }) => (
+interface MapButtonProps {
+	onPress: () => void;
+	children: ReactNode;
+	label: string;
+}
+
+const MapButton = ({ onPress, children, label }: MapButtonProps) => (
 	<Pressable onPress={onPress} accessibilityLabel={label} className="items-center rounded-full p-2">
 		{children}
 	</Pressable>
 );
+
+interface MapControlsProps {
+	layer: WeatherMapLayer;
+	weatherLayerVisible: boolean;
+	onLayerChange: (layer: WeatherMapLayer) => void;
+	onClearLayer?: () => void;
+	onBaseMapChange: (style: BaseMapStyle) => void;
+	showLegend: boolean;
+	onLegendChange: (show: boolean) => void;
+}
 
 export const MapControls = ({
 	layer,
@@ -54,16 +70,7 @@ export const MapControls = ({
 	onBaseMapChange,
 	showLegend,
 	onLegendChange,
-}: {
-	layer: WeatherMapLayer;
-	weatherLayerVisible: boolean;
-	onLayerChange: (layer: WeatherMapLayer) => void;
-	/** Only the interactive map can hide the weather layer, and only it has a legend. */
-	onClearLayer?: () => void;
-	onBaseMapChange: (style: BaseMapStyle) => void;
-	showLegend: boolean;
-	onLegendChange: (show: boolean) => void;
-}) => {
+}: MapControlsProps) => {
 	const { t } = useTranslate('weather');
 	const [showCredits, setShowCredits] = useState(false);
 
@@ -145,20 +152,15 @@ const directions = [
 	'NNW',
 ] as const;
 
-/** Zoom and locate buttons (top left) plus a bearing compass that resets north (top right). */
-export const MapNavigation = ({
-	bearing,
-	onZoomIn,
-	onZoomOut,
-	onLocate,
-	onResetNorth,
-}: {
+interface MapNavigationProps {
 	bearing: number;
 	onZoomIn: () => void;
 	onZoomOut: () => void;
 	onLocate: () => void;
 	onResetNorth: () => void;
-}) => {
+}
+
+export const MapNavigation = ({ bearing, onZoomIn, onZoomOut, onLocate, onResetNorth }: MapNavigationProps) => {
 	const { t } = useTranslate('weather');
 	const direction = directions[Math.round((((bearing % 360) + 360) % 360) / 22.5) % directions.length];
 

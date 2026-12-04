@@ -17,7 +17,6 @@ interface SearchFieldProps {
 	autoFocus?: boolean;
 }
 
-// A capsule like the iOS search bar, on every platform.
 export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, autoFocus }: SearchFieldProps) => {
 	const { t } = useTranslate('common');
 	const [focused, setFocused] = useState(false);

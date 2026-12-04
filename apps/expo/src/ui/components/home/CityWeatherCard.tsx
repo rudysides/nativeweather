@@ -7,7 +7,6 @@ import { getLandscapeColor } from '../../utils/mappings/landscapeColors';
 import { WeatherIcon } from '../../utils/mappings/weatherIcons';
 import { Text } from '../common/Text';
 
-/** Layout of a list of these cards: one column on phones, more on wide web screens. */
 export const cityCardGrid = 'gap-4 web:grid web:grid-cols-1 web:md:grid-cols-2 web:lg:grid-cols-3 web:xl:grid-cols-4';
 
 interface CityWeatherCardProps {

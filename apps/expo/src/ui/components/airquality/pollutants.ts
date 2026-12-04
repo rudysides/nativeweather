@@ -3,12 +3,9 @@ import type { OpenMeteoAQI } from '@nativeweather/types';
 
 interface PollutantInfo {
 	label: string;
-	/** Key under `airquality.item`. */
 	itemKey: string;
 	units: string;
-	/** Key prefix of the level names, which differ per index. */
 	levelKey: string;
-	/** Title of the levels list. */
 	listKey: string;
 	link?: string;
 	value: (current: OpenMeteoAQI['current']) => number;
@@ -41,6 +38,6 @@ export const pollutants: Record<Pollutant, PollutantInfo> = {
 	no2: { label: 'NO2', itemKey: 'no2', ...pollutantLevel, value: (current) => current.nitrogen_dioxide },
 };
 
-export const pollutantIds = Object.keys(pollutants) as Pollutant[];
-
 export const isPollutant = (value: string): value is Pollutant => Object.hasOwn(pollutants, value);
+
+export const pollutantIds = Object.keys(pollutants).filter(isPollutant);

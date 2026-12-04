@@ -2,7 +2,6 @@ import { getWeatherCondition } from '@nativeweather/api';
 import type { ConditionIconFamily } from '@nativeweather/api';
 import { Asset } from 'expo-asset';
 
-// [day, night] artwork. Families without a night variant list the same file twice.
 const icons: Record<ConditionIconFamily, [number, number]> = {
 	clear: [
 		require('../../../../assets/weathericons/clear-day.png'),
@@ -59,10 +58,11 @@ const icons: Record<ConditionIconFamily, [number, number]> = {
 	],
 };
 
-export const getWeatherIconUri = async (code: number, isDay: 0 | 1): Promise<string> => {
+export const getWeatherIconUri = async (code: number, isDay: 0 | 1) => {
 	const family = getWeatherCondition(code)?.icon ?? 'overcast';
 	const asset = Asset.fromModule(icons[family][isDay === 1 ? 0 : 1]);
 	await asset.downloadAsync();
 	if (!asset.localUri) throw new Error(`Weather icon localUri missing for code ${code}`);
+
 	return asset.localUri;
 };

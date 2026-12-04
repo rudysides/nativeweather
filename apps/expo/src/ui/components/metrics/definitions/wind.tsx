@@ -16,7 +16,6 @@ import { useMetricContext } from '../useMetricContext';
 const GaugeIcon = withUniwind(Gauge);
 const GustIcon = withUniwind(Wind);
 
-// Beaufort 0–12: metric and imperial ranges plus a scale colour (data, not theme tokens).
 const beaufortScale = [
 	['< 1km/h', '< 1mph', undefined],
 	['1 - 5km/h', '1 - 3mph', '#0891B2'],
@@ -47,7 +46,6 @@ export const wind: MetricDefinition = {
 		return {
 			value: `${speed}${isMetric ? 'km/h' : 'mph'}`,
 			description: t(`description.windspeed.${level}`),
-			// A forecast day has no single direction.
 			extra: !day && (
 				<View className="flex-row items-center gap-1">
 					<Text type="body" className="min-w-0 shrink" numberOfLines={1}>

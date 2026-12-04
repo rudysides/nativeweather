@@ -1,5 +1,5 @@
 import { Switch as NativeSwitch } from 'react-native';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '../../utils/useCssColors';
 
 interface SwitchProps {
 	value: boolean;
@@ -7,11 +7,7 @@ interface SwitchProps {
 }
 
 export const Switch = ({ value, onValueChange }: SwitchProps) => {
-	const [on, off, thumb] = useCSSVariable(['--color-primary-blue', '--color-switch-off', '--color-ui-foreground']) as [
-		string,
-		string,
-		string,
-	];
+	const [on, off, thumb] = useCssColors(['--color-primary-blue', '--color-switch-off', '--color-ui-foreground']);
 
 	return (
 		<NativeSwitch
@@ -19,7 +15,6 @@ export const Switch = ({ value, onValueChange }: SwitchProps) => {
 			onValueChange={onValueChange}
 			thumbColor={thumb}
 			trackColor={{ false: off, true: on }}
-			// RN Web colours the active thumb separately and defaults to teal.
 			{...{ activeThumbColor: thumb }}
 		/>
 	);

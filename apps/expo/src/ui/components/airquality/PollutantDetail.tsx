@@ -10,7 +10,6 @@ import { pollutants } from './pollutants';
 
 interface PollutantDetailProps {
 	pollutant: Pollutant;
-	/** Defaults to the system handler; the desktop shell passes its own because a webview cannot open links. */
 	openUrl?: (url: string) => void;
 }
 
@@ -33,7 +32,6 @@ export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.ope
 				<ValuesList
 					values={levels.map((level, index) => ({
 						name: t(`${levelKey}.${index}`),
-						// The US index is whole numbers to 500 with inclusive tops; every other scale is open-ended.
 						value:
 							pollutant === 'usaqi'
 								? `${bounds[index - 1] ?? 0} - ${(bounds[index] ?? 501) - 1}`

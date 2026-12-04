@@ -27,9 +27,12 @@ import { Snow } from '../../components/icons/weather/snow/Snow';
 import { StormDay } from '../../components/icons/weather/storm/StormDay';
 import { StormNight } from '../../components/icons/weather/storm/StormNight';
 
-type IconComponent = ComponentType<SvgProps & { strokeWidth: number }>;
+interface IconComponentProps extends SvgProps {
+	strokeWidth: number;
+}
 
-// [day, night]
+type IconComponent = ComponentType<IconComponentProps>;
+
 const icons: Record<ConditionIconFamily, [IconComponent, IconComponent]> = {
 	clear: [ClearDay, ClearNight],
 	partclouds: [PartCloudsDay, PartCloudsNight],

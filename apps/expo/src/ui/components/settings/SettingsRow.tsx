@@ -3,7 +3,8 @@ import type { LucideIcon } from '@/ui/components/icons/lucide';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { clsx } from 'clsx';
-import { useCSSVariable, withUniwind } from 'uniwind';
+import { withUniwind } from 'uniwind';
+import { useCssColor } from '../../utils/useCssColors';
 import { Pressable } from '../common/Pressable';
 import { Switch } from '../common/Switch';
 import { Text } from '../common/Text';
@@ -11,9 +12,12 @@ import { ChevronIcon } from '../icons/ui/ChevronIcon';
 
 const CheckIcon = withUniwind(Check);
 
-/** A white glyph for the coloured tile of a row. */
-export const TileIcon = ({ icon: Icon }: { icon: LucideIcon }) => {
-	const color = useCSSVariable('--color-ui-foreground') as string;
+interface TileIconProps {
+	icon: LucideIcon;
+}
+
+export const TileIcon = ({ icon: Icon }: TileIconProps) => {
+	const color = useCssColor('--color-ui-foreground');
 
 	return <Icon size={20} color={color} />;
 };
@@ -21,15 +25,11 @@ export const TileIcon = ({ icon: Icon }: { icon: LucideIcon }) => {
 interface SettingsRowProps {
 	icon: ReactNode;
 	title: string;
-	/** Background class of the icon tile; blue by default. */
 	tileClassName?: string;
-	/** The current value, shown before the chevron. */
 	value?: string;
 	onPress?: () => void;
 	toggle?: { value: boolean; onChange: (value: boolean) => void };
-	/** Makes this a choice row, with a check on the selected one. */
 	selected?: boolean;
-	/** A hairline under the row, set on every row of a card but the last. */
 	border?: boolean;
 }
 

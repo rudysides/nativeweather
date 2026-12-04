@@ -9,10 +9,13 @@ import { AirQualityIcon } from '../icons/main/AirQualityIcon';
 import { ScaleBar } from '../weather/ScaleBar';
 import { pollutants } from './pollutants';
 
-// The US scale's gradient stops at 300 although the index goes to 500.
 const scaleMax = { euaqi: 100, usaqi: 300 };
 
-export const AirQualityCard = ({ onPress }: { onPress: () => void }) => {
+interface AirQualityCardProps {
+	onPress: () => void;
+}
+
+export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 	const { t } = useTranslate('weather');
 	const current = useWeather((state) => state.airQualityData?.current);
 	const [currentAQI] = useStorageString('currentAQI');

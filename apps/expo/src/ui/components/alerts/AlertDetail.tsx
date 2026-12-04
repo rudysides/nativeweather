@@ -11,7 +11,11 @@ import { Text } from '../common/Text';
 
 const severityKeys = ['minor', 'moderate', 'severe', 'extreme'];
 
-export const AlertDetail = ({ alert }: { alert: WeatherAlert }) => {
+interface AlertDetailProps {
+	alert: WeatherAlert;
+}
+
+export const AlertDetail = ({ alert }: AlertDetailProps) => {
 	const { t } = useTranslate('weather');
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const location = useWeather((state) => state.weatherData?.location);

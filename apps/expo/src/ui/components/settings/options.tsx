@@ -21,18 +21,14 @@ import { TileIcon } from './SettingsRow';
 interface SettingValue {
 	value: string;
 	icon: ReactNode;
-	/** Key in the `settings` namespace; without it the name is shown as is. */
 	labelKey?: string;
 	name?: string;
-	/** Appended to the label on the choice page, e.g. the units it covers. */
 	hint?: string;
 }
 
 interface SettingOption {
 	storageKey: StorageStringKey;
-	/** Key in the `settings` namespace. */
 	titleKey: string;
-	/** Title of the choice page, when it differs from the row's. */
 	pageTitleKey?: string;
 	tile: { icon: ReactNode; className: string };
 	valueTileClassName: string;
@@ -42,7 +38,6 @@ interface SettingOption {
 const blue = 'bg-primary-blue';
 const flagTile = 'bg-tertiary-system-background';
 
-// Language names stay in their own language.
 const languages: Record<string, { name: string; flag: ReactNode }> = {
 	'en-US': { name: 'English', flag: <EnglishFlag /> },
 	'cs-CZ': { name: 'Čeština', flag: <CzechFlag /> },
@@ -53,7 +48,9 @@ const languages: Record<string, { name: string; flag: ReactNode }> = {
 	'zh-CN': { name: '简体中文', flag: <ChineseFlag /> },
 };
 
-export const settingOptions = {
+export type SettingOptionKey = 'theme' | 'language' | 'temperature' | 'units' | 'aqi';
+
+export const settingOptions: Record<SettingOptionKey, SettingOption> = {
 	theme: {
 		storageKey: 'currentTheme',
 		titleKey: 'theme.title',
@@ -107,12 +104,9 @@ export const settingOptions = {
 			{ value: 'US', labelKey: 'airquality.american', icon: <USAFlag /> },
 		],
 	},
-} satisfies Record<string, SettingOption>;
+};
 
-export type SettingOptionKey = keyof typeof settingOptions;
-
-/** An option widened to its declared shape, so optional fields can be read from any of them. */
-export const getSettingOption = (option: SettingOptionKey): SettingOption => settingOptions[option];
+export const getSettingOption = (option: SettingOptionKey) => settingOptions[option];
 
 export const isSettingOptionKey = (value: string): value is SettingOptionKey => Object.hasOwn(settingOptions, value);
 

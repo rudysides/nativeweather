@@ -2,7 +2,7 @@ import { HStack, Image, Spacer, Text, VStack } from '@expo/ui/swift-ui';
 import { background, font, foregroundStyle, frame, padding, resizable } from '@expo/ui/swift-ui/modifiers';
 import { createWidget } from 'expo-widgets';
 
-type MediumLocalWidgetProps = {
+interface MediumLocalWidgetProps {
 	city: string;
 	region: string;
 	temperature: string;
@@ -11,7 +11,7 @@ type MediumLocalWidgetProps = {
 	condition: string;
 	imagePath: string;
 	bgColor: string;
-};
+}
 
 const MediumLocalWidget = (props: MediumLocalWidgetProps) => {
 	'widget';

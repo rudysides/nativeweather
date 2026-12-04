@@ -20,17 +20,14 @@ interface HourlyCarouselProps<T> {
 	renderItem: (item: T, index: number) => ReactNode;
 }
 
-const ArrowButton = ({
-	label,
-	disabled,
-	onPress,
-	children,
-}: {
+interface ArrowButtonProps {
 	label: string;
 	disabled: boolean;
 	onPress: () => void;
 	children: ReactNode;
-}) => (
+}
+
+const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) => (
 	<NativePressable
 		accessibilityLabel={label}
 		accessibilityRole="button"
@@ -68,7 +65,6 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 	const scrollBy = (direction: -1 | 1) => {
 		const nextX = Math.min(maxScrollX(), Math.max(0, scrollX.current + direction * itemStep));
 		scrollX.current = nextX;
-		// onScroll updates the buttons once the animation actually reaches the edge.
 		scrollRef.current?.scrollTo({ x: nextX, animated: true });
 	};
 
@@ -76,7 +72,6 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 		<RoundView className="py-4">
 			<View className="mb-4 flex-row items-center justify-between px-4">
 				<CardHeader icon={<ClockIcon />} header={t('hourlyforecast.title')} className="min-w-0 flex-1" />
-				{/* Arrows only for mouse users; touch scrolls the row directly. */}
 				{(canPrev || canNext) && (
 					<View className="hidden flex-row gap-2 web:pointer-fine:flex">
 						<ArrowButton label={t('carousel.previous')} disabled={!canPrev} onPress={() => scrollBy(-1)}>

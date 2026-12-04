@@ -16,7 +16,6 @@ import { SnowLandscape } from '../../components/landscapes/snow/Snow';
 import { ThunderDayLandscape } from '../../components/landscapes/thunder/ThunderDay';
 import { ThunderNightLandscape } from '../../components/landscapes/thunder/ThunderNight';
 
-// [day, night]; cloudy shares the part-clouds art and snow draws both from one component.
 type Landscape = ComponentType<{ isDay: 0 | 1 }>;
 
 const landscapes: Record<LandscapeKey, [Landscape, Landscape]> = {

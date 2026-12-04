@@ -5,7 +5,6 @@ import { MetricModal } from '../MetricModal';
 import type { MetricDefinition } from '../types';
 import { useMetricContext } from '../useMetricContext';
 
-// Barometric levels: metric and imperial ranges plus a scale colour (data, not theme tokens).
 const barometricScale = [
 	['< 980hPa', '< 28.94inHg', '#E53935'],
 	['980 - 995hPa', '28.94 - 29.38inHg', '#FB8C00'],

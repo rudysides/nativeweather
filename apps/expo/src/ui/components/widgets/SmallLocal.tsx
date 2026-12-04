@@ -2,14 +2,14 @@ import { HStack, Image, Text, VStack } from '@expo/ui/swift-ui';
 import { background, font, foregroundStyle, frame, resizable } from '@expo/ui/swift-ui/modifiers';
 import { createWidget } from 'expo-widgets';
 
-type SmallLocalWidgetProps = {
+interface SmallLocalWidgetProps {
 	location: string;
 	temperature: string;
 	minTemperature: string;
 	maxTemperature: string;
 	imagePath: string;
 	bgColor: string;
-};
+}
 
 const SmallLocalWidget = (props: SmallLocalWidgetProps) => {
 	'widget';

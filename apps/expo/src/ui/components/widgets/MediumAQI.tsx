@@ -2,12 +2,12 @@ import { HStack, Image, Text, VStack } from '@expo/ui/swift-ui';
 import { background, font, foregroundStyle, frame, padding } from '@expo/ui/swift-ui/modifiers';
 import { createWidget } from 'expo-widgets';
 
-type MediumAQIWidgetProps = {
+interface MediumAQIWidgetProps {
 	city: string;
 	region: string;
 	pollutants: { label: string; value: number; color: string }[];
 	bgColor: string;
-};
+}
 
 const MediumAQIWidget = (props: MediumAQIWidgetProps) => {
 	'widget';

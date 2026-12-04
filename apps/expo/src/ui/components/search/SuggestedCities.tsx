@@ -3,7 +3,6 @@ import { useTranslate } from '@tolgee/react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../common/Text';
 
-// Labels are the familiar names; the cities are what the weather API calls them.
 const suggestedCities: { label: string; city: City }[] = [
 	{ label: 'Prague', city: { name: 'Praha', region: 'Hlavni mesto Praha', country: 'Czech Republic' } },
 	{ label: 'New York', city: { name: 'New York', region: 'New York', country: 'United States of America' } },
@@ -12,8 +11,11 @@ const suggestedCities: { label: string; city: City }[] = [
 	{ label: 'Istanbul', city: { name: 'Istanbul', region: 'Istanbul', country: 'Turkey' } },
 ];
 
-/** A row of well-known cities to try when the requested one couldn't be found. */
-export const SuggestedCities = ({ onOpen }: { onOpen: (city: City) => void }) => {
+interface SuggestedCitiesProps {
+	onOpen: (city: City) => void;
+}
+
+export const SuggestedCities = ({ onOpen }: SuggestedCitiesProps) => {
 	const { t } = useTranslate('common');
 
 	return (

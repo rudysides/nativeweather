@@ -5,7 +5,11 @@ import { Pressable } from '../common/Pressable';
 import { ChevronIcon } from '../icons/ui/ChevronIcon';
 import { SeverityDot } from './SeverityDot';
 
-export const AlertsCard = ({ onPress }: { onPress: () => void }) => {
+interface AlertsCardProps {
+	onPress: () => void;
+}
+
+export const AlertsCard = ({ onPress }: AlertsCardProps) => {
 	const { t } = useTranslate('weather');
 	const { alerts, mostSevere } = useAlerts();
 

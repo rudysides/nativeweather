@@ -12,15 +12,27 @@ const CloseIcon = withUniwind(X);
 type Size = { width: number; height: number };
 type Point = { x: number; y: number };
 
-const OFFSET = 12;
+const popupOffset = 12;
 
 const clampPopup = (anchor: Point, mapSize: Size, popupSize: Size) => ({
-	x: Math.min(Math.max(anchor.x + OFFSET, OFFSET), Math.max(OFFSET, mapSize.width - popupSize.width - OFFSET)),
+	x: Math.min(
+		Math.max(anchor.x + popupOffset, popupOffset),
+		Math.max(popupOffset, mapSize.width - popupSize.width - popupOffset)
+	),
 	y:
-		anchor.y >= popupSize.height + OFFSET * 2
-			? anchor.y - popupSize.height - OFFSET
-			: Math.min(anchor.y + OFFSET, Math.max(OFFSET, mapSize.height - popupSize.height - OFFSET)),
+		anchor.y >= popupSize.height + popupOffset * 2
+			? anchor.y - popupSize.height - popupOffset
+			: Math.min(anchor.y + popupOffset, Math.max(popupOffset, mapSize.height - popupSize.height - popupOffset)),
 });
+
+interface MapWeatherPopupProps {
+	weatherPoint: MapWeatherPoint;
+	anchor: Point;
+	mapSize: Size;
+	title: string;
+	errorLabel: string;
+	onClose: () => void;
+}
 
 export const MapWeatherPopup = ({
 	weatherPoint,
@@ -29,14 +41,7 @@ export const MapWeatherPopup = ({
 	title,
 	errorLabel,
 	onClose,
-}: {
-	weatherPoint: MapWeatherPoint;
-	anchor: Point;
-	mapSize: Size;
-	title: string;
-	errorLabel: string;
-	onClose: () => void;
-}) => {
+}: MapWeatherPopupProps) => {
 	const [popupSize, setPopupSize] = useState<Size>({ width: 220, height: 96 });
 	const point = clampPopup(anchor, mapSize, popupSize);
 	const { status, value, detail, location } = weatherPoint;
@@ -45,7 +50,7 @@ export const MapWeatherPopup = ({
 		<NativePressable
 			onLayout={(event: LayoutChangeEvent) => setPopupSize(event.nativeEvent.layout)}
 			className={`absolute z-10 rounded-3xl bg-system-background p-3 ${status === 'loading' ? 'w-12' : ''}`}
-			style={{ left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - OFFSET * 2) }}
+			style={{ left: point.x, top: point.y, maxWidth: Math.min(288, mapSize.width - popupOffset * 2) }}
 		>
 			<View className="flex-row items-start justify-between gap-3">
 				<View className="min-w-0 shrink">

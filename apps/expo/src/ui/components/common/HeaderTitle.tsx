@@ -9,7 +9,6 @@ interface HeaderTitleProps {
 	className?: string;
 }
 
-// For the native navigation bar, whose own title can't show an icon or be resized.
 export const HeaderTitle = ({ children, icon, className }: HeaderTitleProps) => (
 	<View className="flex-row items-center gap-2">
 		{icon}

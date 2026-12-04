@@ -1,8 +1,17 @@
 import { useId } from 'react';
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
 
-// Ordered by the API's phase name. `lit` is the illuminated fraction; waxing phases are lit on the right.
-export const moonPhases = {
+export type MoonPhaseName =
+	| 'New Moon'
+	| 'Waxing Crescent'
+	| 'First Quarter'
+	| 'Waxing Gibbous'
+	| 'Full Moon'
+	| 'Waning Gibbous'
+	| 'Last Quarter'
+	| 'Waning Crescent';
+
+export const moonPhases: Record<MoonPhaseName, { lit: number; waxing: boolean }> = {
 	'New Moon': { lit: 0, waxing: true },
 	'Waxing Crescent': { lit: 0.25, waxing: true },
 	'First Quarter': { lit: 0.5, waxing: true },
@@ -11,25 +20,21 @@ export const moonPhases = {
 	'Waning Gibbous': { lit: 0.75, waxing: false },
 	'Last Quarter': { lit: 0.5, waxing: false },
 	'Waning Crescent': { lit: 0.25, waxing: false },
-} as const;
-
-export type MoonPhaseName = keyof typeof moonPhases;
+};
 
 export const isMoonPhase = (phase: string): phase is MoonPhaseName => phase in moonPhases;
 
-// Center and radius of the lit disk in the artwork.
-const CX = 37.503;
-const CY = 37.504;
-const R = 36.76;
+const centerX = 37.503;
+const centerY = 37.504;
+const radius = 36.76;
 
-// Half disk on the lit side, closed by the terminator: an elliptical arc whose horizontal radius shrinks to zero at the quarters.
 const litRegion = (lit: number, waxing: boolean) => {
-	const k = 1 - 2 * lit;
-	const top = `${CX} ${CY - R}`;
-	const outer = `M${top}A${R} ${R} 0 0 ${waxing ? 1 : 0} ${CX} ${CY + R}`;
-	if (k === 0) return `${outer}L${top}Z`;
-	const sweep = k > 0 === waxing ? 0 : 1;
-	return `${outer}A${Math.abs(k) * R} ${R} 0 0 ${sweep} ${top}Z`;
+	const curvature = 1 - 2 * lit;
+	const top = `${centerX} ${centerY - radius}`;
+	const outer = `M${top}A${radius} ${radius} 0 0 ${waxing ? 1 : 0} ${centerX} ${centerY + radius}`;
+	if (curvature === 0) return `${outer}L${top}Z`;
+	const sweep = curvature > 0 === waxing ? 0 : 1;
+	return `${outer}A${Math.abs(curvature) * radius} ${radius} 0 0 ${sweep} ${top}Z`;
 };
 
 const LitSurface = () => (
@@ -42,7 +47,12 @@ const LitSurface = () => (
 	</>
 );
 
-export const MoonPhase = ({ phase, size = 70 }: { phase: MoonPhaseName; size?: number }) => {
+interface MoonPhaseProps {
+	phase: MoonPhaseName;
+	size?: number;
+}
+
+export const MoonPhase = ({ phase, size = 70 }: MoonPhaseProps) => {
 	const id = useId();
 	const { lit, waxing } = moonPhases[phase];
 

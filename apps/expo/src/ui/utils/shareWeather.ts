@@ -2,7 +2,6 @@ import { buildSlug } from '@nativeweather/api';
 import type { NormalizedData } from '@nativeweather/types';
 import { Platform, Share } from 'react-native';
 
-/** Opens the system share sheet with the public link of a city's weather page. */
 export const shareWeather = async (location: NormalizedData['location']) => {
 	const url = new URL(buildSlug(location), 'https://nativeweather.app').href;
 

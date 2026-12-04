@@ -4,12 +4,12 @@ import { clsx } from 'clsx';
 
 export type PressableProps = NativePressableProps;
 
-export const Pressable = ({ className, ...props }: PressableProps) => (
+export const Pressable = ({ className, ...rest }: PressableProps) => (
 	<NativePressable
 		className={clsx(
 			'bg-card-background active:bg-tertiary-system-background web:cursor-pointer web:hover:bg-tertiary-system-background',
 			className
 		)}
-		{...props}
+		{...rest}
 	/>
 );

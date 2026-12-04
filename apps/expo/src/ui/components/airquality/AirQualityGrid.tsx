@@ -7,7 +7,11 @@ import { Text } from '../common/Text';
 import { levelBgClass } from '../../utils/mappings/levelClasses';
 import { pollutantIds, pollutants } from './pollutants';
 
-export const AirQualityGrid = ({ onOpen }: { onOpen: (pollutant: Pollutant) => void }) => {
+interface AirQualityGridProps {
+	onOpen: (pollutant: Pollutant) => void;
+}
+
+export const AirQualityGrid = ({ onOpen }: AirQualityGridProps) => {
 	const { t } = useTranslate('weather');
 	const current = useWeather((state) => state.airQualityData?.current);
 

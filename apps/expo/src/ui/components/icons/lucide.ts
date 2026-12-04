@@ -1,5 +1,3 @@
-// Metro doesn't tree-shake, so importing from the 'lucide-react-native' barrel bundles every icon on web.
-// Each icon is imported from its own module instead; add new ones here.
 export type { LucideIcon } from 'lucide-react-native';
 export { default as Bug } from 'lucide-react-native/icons/bug';
 export { default as Check } from 'lucide-react-native/icons/check';

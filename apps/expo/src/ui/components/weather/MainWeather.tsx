@@ -9,13 +9,11 @@ import { Text } from '../common/Text';
 import { WeatherIcon } from '../../utils/mappings/weatherIcons';
 import { WeatherLandscape } from '../../utils/mappings/landscapes';
 
-// White text over the landscape needs a thin outline to stay readable on light skies.
 const textOutline = { textShadowColor: 'black', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 1 };
 const onLandscape = 'text-white';
 
 interface MainWeatherProps {
 	weather: NormalizedData;
-	/** Shows that forecast day instead of the current conditions. */
 	dayIndex?: number;
 	className?: string;
 }
@@ -37,7 +35,6 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 				</View>
 			</View>
 
-			{/* Native shows the city in the navigation header instead. */}
 			{isCurrent && (
 				<View className="hidden items-center web:flex">
 					<Text type="herotitle" className={clsx('text-center', onLandscape)} style={textOutline}>

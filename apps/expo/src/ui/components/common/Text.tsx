@@ -1,8 +1,19 @@
-import type { TextProps as NativeTextProps } from 'react-native';
-import { Text as NativeText } from 'react-native';
 import { clsx } from 'clsx';
+import { Text as NativeText, type TextProps as NativeTextProps } from 'react-native';
 
-const textStyles = {
+export type TextType =
+	| 'screentitle'
+	| 'herotitle'
+	| 'display'
+	| 'locationmeta'
+	| 'sectiontitle'
+	| 'title'
+	| 'body'
+	| 'caption'
+	| 'data'
+	| 'link';
+
+const textStyles: Record<TextType, string> = {
 	screentitle: 'text-3xl font-bold web:text-xl',
 	herotitle: 'text-3xl font-medium web:text-2xl web:md:text-3xl',
 	display: 'text-[42px]/12 web:text-4xl',
@@ -15,12 +26,12 @@ const textStyles = {
 	link: 'text-base font-semibold text-primary-blue web:hover:underline',
 };
 
-export type TextType = keyof typeof textStyles;
-
 export interface TextProps extends NativeTextProps {
 	type: TextType;
 }
 
-export const Text = ({ type, className, ...props }: TextProps) => (
-	<NativeText className={clsx('text-label', textStyles[type], className)} {...props} />
-);
+export const Text = ({ type, className, ...rest }: TextProps) => {
+	const textClassName = clsx('text-label', textStyles[type], className);
+
+	return <NativeText {...rest} className={textClassName} />;
+};

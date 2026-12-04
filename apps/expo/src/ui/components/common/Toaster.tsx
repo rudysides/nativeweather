@@ -1,20 +1,28 @@
 import { Check, Star, StarOff, X } from '@/ui/components/icons/lucide';
 import { Toaster as CrispyToaster, toast } from 'crispy-toast';
 import { Platform } from 'react-native';
-import { useCSSVariable, useUniwind } from 'uniwind';
+import { useUniwind } from 'uniwind';
+import { useCssColor, useCssColors } from '../../utils/useCssColors';
 
 export { toast };
 
-// Native toasts sit above the tab bar; web has none.
 const offset = Platform.OS === 'web' ? 16 : 64;
 
-const FavoriteIcon = ({ size }: { size?: number }) => {
-	const favorite = useCSSVariable('--color-favorite') as string;
+interface FavoriteIconProps {
+	size?: number;
+}
+
+const FavoriteIcon = ({ size }: FavoriteIconProps) => {
+	const favorite = useCssColor('--color-favorite');
 	return <Star size={size} color={favorite} fill={favorite} />;
 };
 
-const UnfavoriteIcon = ({ size }: { size?: number }) => {
-	const favorite = useCSSVariable('--color-favorite') as string;
+interface UnfavoriteIconProps {
+	size?: number;
+}
+
+const UnfavoriteIcon = ({ size }: UnfavoriteIconProps) => {
+	const favorite = useCssColor('--color-favorite');
 	return <StarOff size={size} color={favorite} />;
 };
 
@@ -23,14 +31,14 @@ export const favoriteToast = (type: 'add' | 'remove', message: string) =>
 
 export const Toaster = () => {
 	const { theme } = useUniwind();
-	const [background, text, muted, border, success, error] = useCSSVariable([
+	const [background, text, muted, border, success, error] = useCssColors([
 		'--color-system-background',
 		'--color-label',
 		'--color-secondary-label',
 		'--color-hairline',
 		'--color-primary-blue',
 		'--color-system-red',
-	]) as string[];
+	]);
 
 	return (
 		<CrispyToaster

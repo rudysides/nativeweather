@@ -9,11 +9,8 @@ export interface ValueItem {
 	name: string;
 	value?: string;
 	description?: string;
-	/** Text colour class for the name, overrides the list's `valueClassName`. */
 	className?: string;
-	/** Scale colour for the name when no theme token fits (wind, pressure). */
 	color?: string;
-	/** Replaces the index badge, e.g. a moon phase icon. */
 	leading?: ReactNode;
 }
 

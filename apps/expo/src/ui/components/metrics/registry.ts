@@ -9,8 +9,20 @@ import { uv } from './definitions/uv';
 import { wind } from './definitions/wind';
 import type { MetricDefinition } from './types';
 
-/** Every metric with a card and a modal; the key is the `/metric/[metric]` route param. */
-export const metricDefinitions = {
+export type MetricId =
+	| 'rain'
+	| 'snow'
+	| 'wind'
+	| 'uv'
+	| 'range'
+	| 'humidity'
+	| 'pressure'
+	| 'sunrise'
+	| 'sunset'
+	| 'clouds'
+	| 'moon';
+
+export const metricDefinitions: Record<MetricId, MetricDefinition> = {
 	rain,
 	snow,
 	wind,
@@ -22,8 +34,6 @@ export const metricDefinitions = {
 	sunset,
 	clouds,
 	moon,
-} satisfies Record<string, MetricDefinition>;
-
-export type MetricId = keyof typeof metricDefinitions;
+};
 
 export const isMetricId = (value: string): value is MetricId => Object.hasOwn(metricDefinitions, value);

@@ -4,26 +4,21 @@ import { Squash as Hamburger } from 'hamburger-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useCSSVariable } from 'uniwind';
+import { useCssColor } from '../../utils/useCssColors';
 
 interface WebShellProps {
-	/** The search field; its suggestions drop down over the page. */
 	search: ReactNode;
-	/** Content of the drawer opened by the hamburger. */
 	drawer: ReactNode;
 	onOpenHome: () => void;
 	children: ReactNode;
 }
 
-// The browser layout: logo, search and hamburger in a header, settings in a drawer sliding in from the right.
 export const WebShell = ({ search, drawer, onOpenHome, children }: WebShellProps) => {
 	const [open, setOpen] = useState(false);
-	const label = useCSSVariable('--color-label') as string;
+	const label = useCssColor('--color-label');
 
-	// Rendered by each screen's ScreenWrapper, so it scrolls away with the page instead of staying on top.
 	const header = (
 		<>
-			{/* Phones: logo and hamburger on one line, search wraps below at full width (a zero flex basis would keep it on the line). From md: one line, 1 : 2 : 1. */}
 			<View className="z-10 w-full flex-row flex-wrap items-center justify-between pb-3 md:flex-nowrap">
 				<View className="order-1 items-start md:flex-1">
 					<Pressable onPress={onOpenHome} accessibilityRole="link" className="web:cursor-pointer">

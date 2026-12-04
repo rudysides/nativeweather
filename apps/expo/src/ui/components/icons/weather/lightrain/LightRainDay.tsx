@@ -1,8 +1,12 @@
 import Svg, { Path, Rect, SvgProps } from 'react-native-svg';
 
-export const LightRainDay = ({ strokeWidth, ...props }: { strokeWidth: number } & SvgProps) => {
+interface LightRainDayProps extends SvgProps {
+	strokeWidth: number;
+}
+
+export const LightRainDay = ({ strokeWidth, ...rest }: LightRainDayProps) => {
 	return (
-		<Svg viewBox="0 0 40 40" fill="none" vectorEffect="none" {...props}>
+		<Svg viewBox="0 0 40 40" fill="none" vectorEffect="none" {...rest}>
 			<Path
 				d="M25 19a4 4 0 100-8 4 4 0 000 8z"
 				fill="#FFC002"

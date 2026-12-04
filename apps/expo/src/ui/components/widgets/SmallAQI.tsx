@@ -2,11 +2,11 @@ import { HStack, Text, VStack } from '@expo/ui/swift-ui';
 import { background, font, foregroundStyle, frame } from '@expo/ui/swift-ui/modifiers';
 import { createWidget } from 'expo-widgets';
 
-type SmallAQIWidgetProps = {
+interface SmallAQIWidgetProps {
 	aqi: number;
 	label: string;
 	bgColor: string;
-};
+}
 
 const SmallAQIWidget = (props: SmallAQIWidgetProps) => {
 	'widget';

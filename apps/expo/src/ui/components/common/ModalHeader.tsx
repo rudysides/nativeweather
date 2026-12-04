@@ -14,9 +14,7 @@ export interface ModalHeaderProps {
 	subHeader?: ReactNode;
 	onBack?: () => void;
 	onClose?: () => void;
-	/** Rendered below the header row, e.g. a days toggle. */
 	toolbar?: ReactNode;
-	/** The system navigation bar already shows the title, back and close, so only the subheader and toolbar remain. */
 	native?: boolean;
 }
 

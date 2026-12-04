@@ -22,10 +22,11 @@ const openMetric = (metric: MetricId, day?: number) =>
 		params: day === undefined ? { metric } : { metric, day: String(day) },
 	});
 
-// One column on phones; from md the forecast moves beside the summary and the metric cards span the full width.
-// From xl a browser window gets a third column with the air quality and metric cards, as the web app always had.
-// The columns stretch to the same height so the map card fills what the forecast leaves in the middle one.
-export const WeatherHero = ({ weather }: { weather: NormalizedData }) => {
+interface WeatherHeroProps {
+	weather: NormalizedData;
+}
+
+export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 	const threeColumns = useThreeColumns();
 	const airQuality = <AirQualityCard onPress={() => router.push('/airquality')} />;
 
@@ -33,13 +34,11 @@ export const WeatherHero = ({ weather }: { weather: NormalizedData }) => {
 		<View className={clsx('gap-4', desktopWidth)}>
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
-					{/* On phones the landscape runs edge to edge up to the native header, cancelling ScreenWrapper's padding. */}
 					<View>
 						<MainWeather
 							weather={weather}
 							className="-mx-4 -mt-2 rounded-none md:mx-0 md:rounded-3xl web:mx-0 web:mt-0 web:rounded-3xl"
 						/>
-						{/* The other platforms have the star in the navigation header. */}
 						{Platform.OS === 'web' && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-2" />}
 					</View>
 					<AlertsCard onPress={() => router.push('/alerts')} />
@@ -63,7 +62,6 @@ export const WeatherHero = ({ weather }: { weather: NormalizedData }) => {
 	);
 };
 
-// Mirrors WeatherHero's layout, so the page does not jump when the data arrives.
 export const HeroSkeleton = () => {
 	const threeColumns = useThreeColumns();
 

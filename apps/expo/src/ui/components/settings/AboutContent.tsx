@@ -17,7 +17,6 @@ const ChevronIcon = withUniwind(ChevronRight);
 
 interface DataSource {
 	name: string;
-	/** Key in the `settings` namespace. */
 	subtitleKey: string;
 	logo: ReactNode;
 	url: string;
@@ -45,7 +44,6 @@ const dataSources: DataSource[] = [
 ];
 
 interface AboutContentProps {
-	/** Defaults to the system handler; the desktop shell passes its own because a webview cannot open links. */
 	openUrl?: (url: string) => void;
 }
 

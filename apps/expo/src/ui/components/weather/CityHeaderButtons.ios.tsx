@@ -8,16 +8,16 @@ import { Pressable } from 'react-native';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 import { shareWeather } from '../../utils/shareWeather';
 
-// A clear glass circle; the icon is 24 and the padding 10 on every side.
 const circle = { borderRadius: 999, padding: 10 } as const;
 const circleSize = 44;
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-// iOS header, all in SF Symbols: back on the left and a native menu with the favourite and share actions on the
-// right. Both triggers are our own glass buttons with white icons, so they can be styled; the left item replaces
-// the system back button.
-export const CityHeaderButtons = ({ weather }: { weather: NormalizedData }) => {
+interface CityHeaderButtonsProps {
+	weather: NormalizedData;
+}
+
+export const CityHeaderButtons = ({ weather }: CityHeaderButtonsProps) => {
 	const { t } = useTranslate('common');
 	const { isFavorite, toggle } = useFavoriteToggle(weather);
 

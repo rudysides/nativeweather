@@ -9,11 +9,10 @@ export interface ButtonProps extends Omit<PressableProps, 'children'> {
 	loading?: boolean;
 }
 
-export const Button = ({ children, loading = false, disabled, className, ...props }: ButtonProps) => {
+export const Button = ({ children, loading = false, disabled, className, ...rest }: ButtonProps) => {
 	const isDisabled = disabled || loading;
 
 	return (
-		// The plain Pressable: ours brings a grey hover background, and the button only fades on hover and press.
 		<Pressable
 			accessibilityRole="button"
 			accessibilityState={{ disabled: isDisabled, busy: loading }}
@@ -23,9 +22,8 @@ export const Button = ({ children, loading = false, disabled, className, ...prop
 				isDisabled ? 'opacity-55' : 'active:opacity-80 web:cursor-pointer web:hover:opacity-90',
 				className
 			)}
-			{...props}
+			{...rest}
 		>
-			{/* The label stays rendered while loading so the button keeps its size. */}
 			<Text type="body" className={clsx('text-center font-semibold text-ui-foreground', loading && 'opacity-0')}>
 				{children}
 			</Text>

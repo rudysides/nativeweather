@@ -5,8 +5,11 @@ import type { SettingOptionKey } from './options';
 import { RoundView } from '../common/RoundView';
 import { SettingsRow } from './SettingsRow';
 
-/** The choices of one setting (theme, language, temperature, units, AQI), the selected one checked. */
-export const OptionList = ({ option }: { option: SettingOptionKey }) => {
+interface OptionListProps {
+	option: SettingOptionKey;
+}
+
+export const OptionList = ({ option }: OptionListProps) => {
 	const { t } = useTranslate('settings');
 	const { storageKey, values, valueTileClassName } = getSettingOption(option);
 	const [current, setCurrent] = useStorageString(storageKey);

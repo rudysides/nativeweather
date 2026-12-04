@@ -6,7 +6,6 @@ import { Text } from '../common/Text';
 
 type Stop = { value: number; color: string };
 
-// Colours match the WeatherAPI raster tiles, so they are data rather than theme tokens.
 const celsiusStops: Stop[] = [
 	{ value: -50, color: '#000082' },
 	{ value: -20, color: '#0078ff' },
@@ -48,19 +47,18 @@ const windStops: Stop[] = [
 
 const labelled = (stops: Stop[], values: number[]) => stops.filter(({ value }) => values.includes(value));
 
-type GradientStyle = ViewStyle & { backgroundImage: string };
+interface GradientStyle extends ViewStyle {
+	backgroundImage: string;
+}
 
-const GradientLegend = ({
-	stops,
-	labelStops = stops,
-	formatLabel,
-	unit,
-}: {
+interface GradientLegendProps {
 	stops: Stop[];
 	labelStops?: Stop[];
 	formatLabel: (value: number) => string;
 	unit?: string;
-}) => {
+}
+
+const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: GradientLegendProps) => {
 	const min = stops[0].value;
 	const max = stops[stops.length - 1].value;
 	const location = (value: number) => ((value - min) / (max - min)) * 100;
@@ -139,5 +137,9 @@ const WindInfo = () => {
 	);
 };
 
-export const MapsLegend = ({ layer }: { layer: WeatherMapLayer }) =>
+interface MapsLegendProps {
+	layer: WeatherMapLayer;
+}
+
+export const MapsLegend = ({ layer }: MapsLegendProps) =>
 	layer === 'precip' ? <PrecipitationInfo /> : layer === 'wind' ? <WindInfo /> : <TemperatureInfo />;

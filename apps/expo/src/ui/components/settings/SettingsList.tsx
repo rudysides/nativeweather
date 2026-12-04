@@ -9,15 +9,13 @@ import type { SettingOptionKey } from './options';
 import { RoundView } from '../common/RoundView';
 import { SettingsRow, TileIcon } from './SettingsRow';
 
-const OptionRow = ({
-	option,
-	onPress,
-	border,
-}: {
+interface OptionRowProps {
 	option: SettingOptionKey;
 	onPress: () => void;
 	border?: boolean;
-}) => {
+}
+
+const OptionRow = ({ option, onPress, border }: OptionRowProps) => {
 	const { t } = useTranslate('settings');
 	const { storageKey, titleKey, tile, values } = getSettingOption(option);
 	const [current] = useStorageString(storageKey);
@@ -40,7 +38,6 @@ interface SettingsListProps {
 	onOpenAbout: () => void;
 	onOpenFeedback: () => void;
 	version?: string;
-	/** Lays the groups out in two columns, for a wide page; the drawer and native stay in one. */
 	twoColumns?: boolean;
 }
 
@@ -112,7 +109,6 @@ export const SettingsList = ({
 		</View>
 	);
 
-	// Two real columns rather than a grid, so a short group doesn't leave a gap beside a tall one.
 	return twoColumns ? (
 		<View className="gap-4">
 			<View className="flex-row items-start gap-4">

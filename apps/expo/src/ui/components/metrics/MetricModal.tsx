@@ -11,8 +11,12 @@ type MetricSection = { title: string } & (
 	| { content: ReactNode }
 );
 
-/** Modal body shared by every metric: an optional chart, then titled sections. */
-export const MetricModal = ({ chart, sections }: { chart?: ReactNode; sections: (MetricSection | false)[] }) => (
+interface MetricModalProps {
+	chart?: ReactNode;
+	sections: (MetricSection | false)[];
+}
+
+export const MetricModal = ({ chart, sections }: MetricModalProps) => (
 	<View className="gap-4">
 		{chart}
 		{sections.map(

@@ -1,6 +1,5 @@
 import type { LandscapeKey } from '@/core';
 
-// [day, night] sky colours behind each landscape illustration.
 const landscapeColors: Record<LandscapeKey, [string, string]> = {
 	clear: ['#49AADF', '#1A3861'],
 	partclouds: ['#54A0C9', '#224067'],

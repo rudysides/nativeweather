@@ -2,13 +2,12 @@ import { formatTime } from '@/core';
 import { View } from 'react-native';
 import { Text } from '../../common/Text';
 import { MoonIcon } from '../../icons/main/MetricIcons';
-import { isMoonPhase, MoonPhase, type MoonPhaseName, moonPhases } from '../../icons/moonphases/MoonPhase';
+import { isMoonPhase, MoonPhase, moonPhases } from '../../icons/moonphases/MoonPhase';
 import { useThreeColumns } from '../../layout/useThreeColumns';
 import { MetricModal } from '../MetricModal';
 import type { MetricDefinition } from '../types';
 import { useMetricContext } from '../useMetricContext';
 
-// The locale key is the API's phase name lowercased without spaces.
 const phaseKey = (phase: string) => phase.toLowerCase().replace(/\s/g, '');
 
 export const moon: MetricDefinition = {
@@ -50,7 +49,6 @@ export const moon: MetricDefinition = {
 		return (
 			<MetricModal
 				sections={[
-					// The square card in the third column has no room for these; the wide card already shows them.
 					threeColumns && {
 						title: t('moon.now'),
 						content: (
@@ -73,11 +71,13 @@ export const moon: MetricDefinition = {
 					{ title: t('moon.cycle'), text: t('moon.description') },
 					{
 						title: t('moon.phase'),
-						values: (Object.keys(moonPhases) as MoonPhaseName[]).map((phase) => ({
-							name: t(`moon.phase.${phaseKey(phase)}`),
-							description: t(`moon.text.${phaseKey(phase)}`),
-							leading: <MoonPhase phase={phase} />,
-						})),
+						values: Object.keys(moonPhases)
+							.filter(isMoonPhase)
+							.map((phase) => ({
+								name: t(`moon.phase.${phaseKey(phase)}`),
+								description: t(`moon.text.${phaseKey(phase)}`),
+								leading: <MoonPhase phase={phase} />,
+							})),
 					},
 				]}
 			/>

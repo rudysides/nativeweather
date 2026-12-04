@@ -7,11 +7,10 @@ import { SearchField } from './SearchField';
 export const HeaderSearch = () => {
 	const { query, setQuery, cities, selectCity, submit } = useCitySelection();
 	const [focused, setFocused] = useState(false);
-	const blurTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
+	const blurTimeout = useRef<number>(undefined);
 
 	useEffect(() => () => clearTimeout(blurTimeout.current), []);
 
-	// The list stays up briefly after blur so a tap on a result still lands on it.
 	const onFocusChange = (isFocused: boolean) => {
 		clearTimeout(blurTimeout.current);
 		if (isFocused) setFocused(true);

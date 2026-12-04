@@ -1,6 +1,5 @@
 import Svg, { Path } from 'react-native-svg';
 
-// A cloud and sun with a red cross: loading failed.
 export const ErrorIcon = () => {
 	return (
 		<Svg width={100} height={122} viewBox="0 0 100 122" fill="none">

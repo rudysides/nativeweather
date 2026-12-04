@@ -9,7 +9,6 @@ import { openCity, replaceWithCity } from '@/navigation';
 
 const sidebarGrid = 'gap-4';
 
-/** Whether the launch-time choice of a city is made; until then the home page shows a skeleton. */
 export const useStartupCitySettled = create<{ settled: boolean }>(() => ({ settled: false }));
 
 export const DesktopSidebar = () => {
@@ -24,7 +23,6 @@ export const DesktopSidebar = () => {
 	);
 };
 
-/** On launch the page beside the sidebar would be empty, so it opens local weather, or else the first favourite. */
 const useOpenFirstCity = (waitForLocalWeather: boolean) => {
 	const pathname = usePathname();
 	const localWeather = useLocalWeather((state) => state.weatherData);
@@ -33,7 +31,6 @@ const useOpenFirstCity = (waitForLocalWeather: boolean) => {
 	useEffect(() => {
 		if (settled) return;
 		const settle = () => useStartupCitySettled.setState({ settled: true });
-		// Started on another page, or left home before local weather arrived.
 		if (pathname !== '/') return settle();
 		if (waitForLocalWeather && !localWeather) return;
 

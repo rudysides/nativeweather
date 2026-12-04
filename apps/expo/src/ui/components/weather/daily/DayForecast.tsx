@@ -13,7 +13,6 @@ interface DayForecastProps {
 	onOpenMetric: (metric: MetricId, day?: number) => void;
 }
 
-/** One forecast day in full: main card, summary, its 24 hours and its metric cards. */
 export const DayForecast = ({ dayIndex, onOpenMetric }: DayForecastProps) => {
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const weatherData = useWeather((state) => state.weatherData);

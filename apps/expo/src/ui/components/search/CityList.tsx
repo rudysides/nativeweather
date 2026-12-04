@@ -5,8 +5,12 @@ import { RoundView } from '../common/RoundView';
 import { Separator } from '../common/Separator';
 import { Text } from '../common/Text';
 
-/** Search suggestions or recent searches. */
-export const CityList = ({ cities, onSelect }: { cities: City[]; onSelect: (city: City) => void }) =>
+interface CityListProps {
+	cities: City[];
+	onSelect: (city: City) => void;
+}
+
+export const CityList = ({ cities, onSelect }: CityListProps) =>
 	cities.length > 0 && (
 		<RoundView>
 			{cities.map((city, index) => (

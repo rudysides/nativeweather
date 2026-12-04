@@ -27,7 +27,6 @@ const createSunEvent = (event: SunEvent, Icon: MetricDefinition['Icon'], detailK
 	titleKey: `${event}.title`,
 	card: ({ weather: { forecast, location }, language }) => {
 		const [today, tomorrow] = forecast.forecastday;
-		// Matches the countdown, which targets tomorrow's event once today's has passed.
 		const next = tomorrow && hasSunEventPassed(today.astro[event], location.tzId) ? tomorrow : today;
 
 		return {

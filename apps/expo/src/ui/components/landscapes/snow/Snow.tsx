@@ -1,7 +1,11 @@
 import { useId } from 'react';
 import { ClipPath, Defs, G, Mask, Path } from 'react-native-svg';
 
-export const SnowLandscape = ({ isDay = 1 }: { isDay?: 0 | 1 }) => {
+interface SnowLandscapeProps {
+	isDay?: 0 | 1;
+}
+
+export const SnowLandscape = ({ isDay = 1 }: SnowLandscapeProps) => {
 	const id = useId();
 	return (
 		<>

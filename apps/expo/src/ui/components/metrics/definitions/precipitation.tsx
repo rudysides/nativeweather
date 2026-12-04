@@ -13,6 +13,8 @@ type Day = NormalizedData['forecast']['forecastday'][number]['day'];
 
 const chanceRanges = ['0 - 10%', '10 - 30%', '30 - 50%', '50 - 70%', '70 - 90%', '90 - 100%'];
 
+type PrecipitationKind = 'rain' | 'snow';
+
 const kinds = {
 	rain: {
 		Icon: RainIcon,
@@ -46,12 +48,9 @@ const kinds = {
 		hourAmount: (hour: ForecastHour) => hour.snowCm,
 		dayChance: (day: Day) => day.dailySnowChance,
 		dayAmount: (day: Day) => day.totalSnowCm,
-		// Current conditions carry no snow amount, so the current hour's is used.
 		currentAmount: (weather: NormalizedData) => getNext24Hours(weather)[0]?.snowCm ?? 0,
 	},
 };
-
-type PrecipitationKind = keyof typeof kinds;
 
 const getChance = (kind: PrecipitationKind, weather: NormalizedData, dayIndex: number | null) => {
 	const day = dayIndex === null ? null : weather.forecast.forecastday[dayIndex]?.day;
@@ -59,8 +58,7 @@ const getChance = (kind: PrecipitationKind, weather: NormalizedData, dayIndex: n
 	return day ? kinds[kind].dayChance(day) : hour ? kinds[kind].hourChance(hour) : 0;
 };
 
-/** Snow replaces the rain card when it is the likelier of the two, as in legacy. */
-export const getPrecipitationMetric = (weather: NormalizedData, dayIndex: number | null): PrecipitationKind =>
+export const getPrecipitationMetric = (weather: NormalizedData, dayIndex: number | null) =>
 	getChance('snow', weather, dayIndex) > getChance('rain', weather, dayIndex) ? 'snow' : 'rain';
 
 const chanceKey = (kind: PrecipitationKind, level: number) =>
@@ -85,7 +83,6 @@ const createPrecipitation = (kind: PrecipitationKind): MetricDefinition => {
 			return {
 				value: `${chance}%`,
 				description: t(chanceKey(kind, getRangeIndex(chance, metricBounds.precipitationChance))),
-				// Hidden while the amount rounds to zero in the shown unit.
 				extra: parseFloat(amount) > 0 && (
 					<Text type="body" numberOfLines={1}>
 						{t(`${kind}.${config.amountKey}`)} {amount}

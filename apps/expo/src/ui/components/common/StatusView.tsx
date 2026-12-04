@@ -10,13 +10,11 @@ interface StatusViewProps {
 	icon: StatusIcon;
 	title: string;
 	message: string;
-	/** Buttons or links below the message. */
 	children?: ReactNode;
 }
 
 const icons = { notfound: NotFoundIcon, error: ErrorIcon };
 
-/** A centred illustration, title and message in place of a page that has nothing to show. */
 export const StatusView = ({ icon, title, message, children }: StatusViewProps) => {
 	const Icon = icons[icon];
 

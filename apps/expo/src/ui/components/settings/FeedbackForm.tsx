@@ -21,6 +21,8 @@ const feedbackTypes = {
 	question: withUniwind(CircleQuestionMark),
 };
 
+const feedbackTypeList: FeedbackType[] = ['bug', 'feature', 'message', 'question'];
+
 const typeIcon = (type: FeedbackType) => {
 	const Icon = feedbackTypes[type];
 
@@ -69,7 +71,7 @@ export const FeedbackForm = () => {
 					<ChevronDownIcon colorClassName="accent-label" />
 				</Pressable>
 				{open &&
-					(Object.keys(feedbackTypes) as FeedbackType[]).map((variant) => (
+					feedbackTypeList.map((variant) => (
 						<Pressable
 							key={variant}
 							accessibilityRole="button"

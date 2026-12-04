@@ -1,5 +1,5 @@
 import { getCityRegion } from '@/core';
-import type { useFavoriteCityWeather } from '@/core';
+import type { FavoriteCity } from '@/core';
 import type { City } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
 import { Check, Trash2 } from '@/ui/components/icons/lucide';
@@ -16,11 +16,16 @@ import { CityWeatherCard, cityCardGrid } from './CityWeatherCard';
 const CheckIcon = withUniwind(Check);
 const TrashIcon = withUniwind(Trash2);
 
+interface FavoritesState {
+	favoritesData: FavoriteCity[];
+	favoriteCount: number;
+	loading: boolean;
+}
+
 interface FavoriteCitiesProps {
-	favorites: ReturnType<typeof useFavoriteCityWeather>;
+	favorites: FavoritesState;
 	onOpen: (city: City) => void;
 	onRemove: (city: City) => void;
-	/** Overrides the viewport-based column count, e.g. for a narrow sidebar. */
 	gridClassName?: string;
 }
 

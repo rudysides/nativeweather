@@ -8,7 +8,6 @@ export const HourlyForecast = () => {
 	const { t } = useTranslate('weather');
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const weatherData = useWeather((state) => state.weatherData);
-	// Fixed at mount so the window doesn't shift while the screen is open.
 	const [now] = useState(Date.now);
 
 	if (!weatherData) return null;

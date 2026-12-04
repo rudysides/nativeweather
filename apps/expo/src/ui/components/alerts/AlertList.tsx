@@ -9,7 +9,12 @@ import { Text } from '../common/Text';
 import { ChevronIcon } from '../icons/ui/ChevronIcon';
 import { SeverityDot } from './SeverityDot';
 
-export const AlertList = ({ alerts, onOpen }: { alerts: WeatherAlert[]; onOpen: (alert: WeatherAlert) => void }) => (
+interface AlertListProps {
+	alerts: WeatherAlert[];
+	onOpen: (alert: WeatherAlert) => void;
+}
+
+export const AlertList = ({ alerts, onOpen }: AlertListProps) => (
 	<RoundView>
 		{alerts.map((alert, index) => (
 			<Fragment key={getAlertKey(alert)}>

@@ -1,10 +1,9 @@
 import type { LucideIcon } from '@/ui/components/icons/lucide';
 import { Cloud, Droplet, Moon, Snowflake, Sun, Wind } from '@/ui/components/icons/lucide';
-import { useCSSVariable } from 'uniwind';
+import { useCssColors } from '../../../utils/useCssColors';
 
-// Lucide badges with a theme-token stroke and fill; withUniwind can't map `fill`, so the tokens are read here.
 const metricIcon = (Icon: LucideIcon, stroke: string | null, fill: string | null) => () => {
-	const [strokeColor, fillColor] = useCSSVariable([`--color-${stroke}`, `--color-${fill}`]) as string[];
+	const [strokeColor, fillColor] = useCssColors([`--color-${stroke}`, `--color-${fill}`]);
 	return <Icon color={stroke ? strokeColor : 'transparent'} fill={fill ? fillColor : 'none'} />;
 };
 

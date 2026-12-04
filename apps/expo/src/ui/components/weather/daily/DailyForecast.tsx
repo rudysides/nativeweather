@@ -8,7 +8,11 @@ import { Text } from '../../common/Text';
 import { CalendarIcon } from '../../icons/main/CalendarIcon';
 import { WeatherIcon } from '../../../utils/mappings/weatherIcons';
 
-export const DailyForecast = ({ onSelectDay }: { onSelectDay: (dayIndex: number) => void }) => {
+interface DailyForecastProps {
+	onSelectDay: (dayIndex: number) => void;
+}
+
+export const DailyForecast = ({ onSelectDay }: DailyForecastProps) => {
 	const { t } = useTranslate('weather');
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const weatherData = useWeather((state) => state.weatherData);

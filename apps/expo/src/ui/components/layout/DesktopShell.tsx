@@ -1,7 +1,7 @@
 import { useTranslate } from '@tolgee/react';
 import { Search, Settings } from '@/ui/components/icons/lucide';
 import type { ReactNode } from 'react';
-import { Pressable as NativePressable, ScrollView, View, type ViewProps } from 'react-native';
+import { Pressable as NativePressable, ScrollView, View } from 'react-native';
 import { clsx } from 'clsx';
 import { withUniwind } from 'uniwind';
 import { Pressable } from '../common/Pressable';
@@ -12,7 +12,6 @@ const SearchIcon = withUniwind(Search);
 const SettingsIcon = withUniwind(Settings);
 
 interface DesktopShellProps {
-	/** Local weather and favourites. */
 	sidebar: ReactNode;
 	onOpenHome: () => void;
 	onOpenSearch: () => void;
@@ -20,17 +19,14 @@ interface DesktopShellProps {
 	children: ReactNode;
 }
 
-const IconButton = ({
-	children,
-	label,
-	onPress,
-	className,
-}: {
+interface IconButtonProps {
 	children: ReactNode;
 	label: string;
 	onPress: () => void;
 	className?: string;
-}) => (
+}
+
+const IconButton = ({ children, label, onPress, className }: IconButtonProps) => (
 	<Pressable
 		onPress={onPress}
 		accessibilityRole="button"
@@ -41,15 +37,10 @@ const IconButton = ({
 	</Pressable>
 );
 
-// On macOS the title bar is an overlay (see tauri.conf.json): the traffic lights float over the top of the window,
-// and a transparent strip there lets it be dragged. Windows and Linux keep their native title bar.
 const overlayTitleBar = typeof navigator !== 'undefined' && (navigator.userAgent?.includes('Mac') ?? false);
 
-// Tauri drags the window from these; buttons and links inside them still take clicks. `dataSet` is
-// react-native-web's way to set data-* attributes, which React Native's types don't know.
-const dragRegion = { dataSet: { tauriDragRegion: 'deep' } } as ViewProps;
+const dragRegion = { dataSet: { tauriDragRegion: 'deep' } };
 
-// The Tauri window has no tab bar: the cities live in a sidebar beside the content.
 export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings, children }: DesktopShellProps) => {
 	const { t } = useTranslate('common');
 	const logo = (
@@ -66,7 +57,6 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 	return (
 		<View className="flex-1 flex-row bg-screen-background">
 			<View className="w-85 border-r border-hairline bg-sidebar-background lg:w-96 xl:w-112">
-				{/* Under the overlay title bar the traffic lights sit at the start of this row, centred on it. */}
 				<View
 					{...dragRegion}
 					className={clsx(
@@ -81,7 +71,6 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 					{sidebar}
 				</ScrollView>
 				<View className="absolute right-4 bottom-4">
-					{/* Like Button, it only fades on hover and press instead of turning grey. */}
 					<NativePressable
 						onPress={onOpenSearch}
 						accessibilityRole="button"
@@ -92,7 +81,6 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 					</NativePressable>
 				</View>
 			</View>
-			{/* The pages' own top padding is 8; this tops it up to the 16 they have at the sides, as the browser header does. */}
 			<View className="flex-1">
 				<ScreenHeaderContext value={<View className="h-2" />}>{children}</ScreenHeaderContext>
 			</View>

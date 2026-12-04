@@ -1,7 +1,9 @@
 import { useId } from 'react';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-const scaleStops = {
+export type GradientScaleType = 'eu-aqi' | 'us-aqi' | 'uv';
+
+const scaleStops: Record<GradientScaleType, string[]> = {
 	'eu-aqi': [
 		'#4FF0E6',
 		'#50F0E6',
@@ -43,9 +45,12 @@ const scaleStops = {
 	],
 } as const;
 
-export type GradientScaleType = keyof typeof scaleStops;
+interface GradientScaleProps {
+	type: GradientScaleType;
+	label: string;
+}
 
-export const GradientScale = ({ type, label }: { type: GradientScaleType; label: string }) => {
+export const GradientScale = ({ type, label }: GradientScaleProps) => {
 	const gradientId = useId().replace(/:/g, '');
 
 	return (

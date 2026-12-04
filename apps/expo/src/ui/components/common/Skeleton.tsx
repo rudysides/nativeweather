@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { Animated, View } from 'react-native';
 import { clsx } from 'clsx';
 
-export const Skeleton = ({ className, fill = false }: { className?: string; fill?: boolean }) => {
+interface SkeletonProps {
+	className?: string;
+	fill?: boolean;
+}
+
+export const Skeleton = ({ className, fill = false }: SkeletonProps) => {
 	const [opacity] = useState(() => new Animated.Value(1));
 
 	useEffect(() => {
