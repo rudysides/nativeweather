@@ -15,7 +15,7 @@ interface PollutantDetailProps {
 
 export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.openURL(url) }: PollutantDetailProps) => {
 	const { t } = useTranslate('weather');
-	const { levelKey, listKey, link } = pollutants[pollutant];
+	const { levelKey, listKey, link, units } = pollutants[pollutant];
 	const { levels, bounds } = getAirQualityScale(pollutant);
 
 	const getRangeLabel = (index: number) => {
@@ -42,7 +42,7 @@ export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.ope
 					</Text>
 				)}
 			</ContentRow>
-			<ContentRow title={t(listKey)}>
+			<ContentRow title={units ? `${t(listKey)} (${units})` : t(listKey)}>
 				<ValuesList values={values} />
 			</ContentRow>
 		</View>

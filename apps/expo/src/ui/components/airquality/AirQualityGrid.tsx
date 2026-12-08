@@ -17,14 +17,13 @@ interface PollutantTileProps {
 
 const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 	const { t } = useTranslate('weather');
-	const { label, itemKey, units, value: getValue } = pollutants[id];
+	const { label, itemKey, value: getValue } = pollutants[id];
 	const value = getValue(current);
-	const valueLabel = `${value}${units}`;
 
 	return (
 		<Pressable
 			onPress={() => onOpen(id)}
-			className="aspect-square grow basis-[40%] justify-between rounded-3xl border border-hairline p-4 md:basis-[28%]"
+			className="aspect-square grow basis-[40%] justify-between rounded-3xl border border-hairline px-4 py-3 md:basis-[28%]"
 		>
 			<View>
 				<Text type="title">{label}</Text>
@@ -33,7 +32,7 @@ const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 				</Text>
 			</View>
 			<View className="flex-row items-center justify-end gap-2">
-				<Text type="data">{valueLabel}</Text>
+				<Text type="data">{value}</Text>
 				<View className={clsx('h-2.5 w-2.5 rounded-full', levelBgClass[getAirQualityLevel(id, value)])} />
 			</View>
 		</Pressable>

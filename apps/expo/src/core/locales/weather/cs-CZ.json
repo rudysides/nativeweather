@@ -31,8 +31,8 @@
 			"euaqi": "Evropský index",
 			"no2": "Oxid dusičitý",
 			"ozone": "Ozon",
-			"pm10": "Jemné částice < 10 μg",
-			"pm25": "Jemné částice < 2.5 μg",
+			"pm10": "Jemné částice < 10 µm",
+			"pm25": "Jemné částice < 2,5 µm",
 			"usaqi": "Americký index"
 		},
 		"no2": {
