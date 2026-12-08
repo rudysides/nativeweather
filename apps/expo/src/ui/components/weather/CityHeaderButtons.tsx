@@ -1,7 +1,7 @@
 import type { NormalizedData } from '@nativeweather/types';
 
 interface CityHeaderButtonsProps {
-	weather: NormalizedData;
+	weather: NormalizedData | null;
 }
 
 export const CityHeaderButtons = (_props: CityHeaderButtonsProps) => null;

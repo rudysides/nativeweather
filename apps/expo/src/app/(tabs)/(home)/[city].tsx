@@ -117,9 +117,13 @@ const CityWeather = (params: CityParams) => {
 		headerStyle: { backgroundColor: sky },
 		headerRight: Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
 	};
-	const screenOptions = { title: weather?.location.name ?? '', ...skyOptions };
+	const screenOptions = {
+		title: weather?.location.name ?? '',
+		headerBackVisible: Platform.OS !== 'ios',
+		...skyOptions,
+	};
 	const showHead = Platform.OS === 'web' && focused && weather;
-	const showHeaderButtons = weather && Platform.OS === 'ios';
+	const showHeaderButtons = Platform.OS === 'ios' && Boolean(weather ?? error);
 	const centered = isTauri() && Boolean(error);
 
 	const onRefresh = async () => {
