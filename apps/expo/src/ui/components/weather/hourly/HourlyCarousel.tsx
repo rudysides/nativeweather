@@ -38,8 +38,8 @@ const ArrowButton = ({ label, disabled, onPress, children }: ArrowButtonProps) =
 			disabled={disabled}
 			onPress={onPress}
 			className={clsx(
-				'h-8 w-8 cursor-pointer items-center justify-center rounded-full',
-				disabled && 'cursor-default opacity-20'
+				'cursor-pointer items-center justify-center',
+				disabled ? 'cursor-default opacity-20' : 'web:hover:opacity-60'
 			)}
 		>
 			{children}
@@ -94,10 +94,10 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 				{canScroll && (
 					<View className="hidden flex-row gap-2 web:pointer-fine:flex">
 						<ArrowButton label={t('carousel.previous')} disabled={!canPrev} onPress={() => scrollBy(-1)}>
-							<PreviousIcon colorClassName="accent-label" size={28} />
+							<PreviousIcon colorClassName="accent-label" size={24} />
 						</ArrowButton>
 						<ArrowButton label={t('carousel.next')} disabled={!canNext} onPress={() => scrollBy(1)}>
-							<NextIcon colorClassName="accent-label" size={28} />
+							<NextIcon colorClassName="accent-label" size={24} />
 						</ArrowButton>
 					</View>
 				)}
