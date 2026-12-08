@@ -22,7 +22,7 @@ const textStyles: Record<TextType, string> = {
 	title: 'text-[17px]/6 font-semibold web:text-lg/6',
 	body: 'text-base',
 	caption: 'text-sm',
-	data: 'text-[26px]/8 font-normal web:text-2xl',
+	data: 'text-[26px]/8 font-medium web:text-2xl',
 	link: 'text-base font-semibold text-primary-blue web:hover:underline',
 };
 

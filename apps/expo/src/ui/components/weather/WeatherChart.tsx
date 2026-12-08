@@ -48,7 +48,7 @@ const ToggleOption = ({ option, selected, selectedColor, onChange }: ToggleOptio
 			accessibilityRole="button"
 			accessibilityState={accessibilityState}
 			style={selected ? { backgroundColor: selectedColor } : undefined}
-			className="flex-1 items-center rounded-full py-1.5 web:hover:bg-tertiary-system-background"
+			className={clsx('flex-1 items-center rounded-full py-1.5', !selected && 'web:hover:opacity-60')}
 		>
 			<Text type="caption" className={clsx('font-semibold', selected && 'text-ui-foreground')}>
 				{option}
@@ -71,7 +71,7 @@ const ChartToggleRow = ({ toggle, selectedColor }: ChartToggleRowProps) => {
 				</Text>
 				<Text type="body">{toggle.dailySummary.value}</Text>
 			</View>
-			<View className="w-24 flex-row gap-1 rounded-full border border-hairline bg-secondary-system-background p-1">
+			<View className="w-24 flex-row gap-1 rounded-full border border-hairline bg-tertiary-system-background p-1">
 				{toggle.options.map((option) => (
 					<ToggleOption
 						key={option}
