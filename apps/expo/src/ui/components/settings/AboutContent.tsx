@@ -78,7 +78,7 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 
 	return (
 		<View className="gap-4">
-			<RoundView className="p-4">
+			<RoundView className="px-4 py-3">
 				<Text type="body">{t('about.aboutapp')}</Text>
 			</RoundView>
 			<View className="gap-2">

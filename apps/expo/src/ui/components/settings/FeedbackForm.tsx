@@ -43,7 +43,11 @@ const TypeOption = ({ variant, selected, onSelect }: TypeOptionProps) => {
 	const { t } = useTranslate('settings');
 
 	return (
-		<Pressable accessibilityRole="button" onPress={() => onSelect(variant)} className="flex-row items-center gap-4 p-4">
+		<Pressable
+			accessibilityRole="button"
+			onPress={() => onSelect(variant)}
+			className="flex-row items-center gap-4 px-4 py-3"
+		>
 			<View className="h-6 w-6 items-center justify-center">
 				<TypeIcon type={variant} />
 			</View>
@@ -103,7 +107,7 @@ export const FeedbackForm = () => {
 				<Pressable
 					onPress={() => setOpen((isOpen) => !isOpen)}
 					accessibilityRole="button"
-					className="flex-row items-center justify-between gap-2 p-4"
+					className="flex-row items-center justify-between gap-2 px-4 py-3"
 				>
 					<View className="flex-row items-center gap-3">
 						{type && <TypeIcon type={type} />}
@@ -127,7 +131,7 @@ export const FeedbackForm = () => {
 					placeholderTextColorClassName="accent-secondary-label"
 					multiline
 					textAlignVertical="top"
-					className="h-[200px] resize-none rounded-3xl border border-hairline bg-card-background p-4 text-base text-label outline-none"
+					className="h-[200px] resize-none rounded-3xl border border-hairline bg-card-background px-4 py-3 text-base text-label outline-none"
 				/>
 			</View>
 			<Button onPress={() => void submit()} loading={sending}>

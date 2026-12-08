@@ -84,7 +84,7 @@ export const FavoriteCities = ({ favorites, onOpen, onRemove, gridClassName = ci
 				)}
 			</View>
 			{isEmpty && !loading && (
-				<RoundView className="w-full items-center p-4">
+				<RoundView className="w-full items-center px-4 py-3">
 					<Text type="body" className="text-center">
 						{emptyMessage}
 					</Text>

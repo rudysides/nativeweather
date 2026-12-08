@@ -26,7 +26,7 @@ export const AlertDetail = ({ alert }: AlertDetailProps) => {
 
 	return (
 		<View className="gap-4">
-			<RoundView className="gap-2 p-4">
+			<RoundView className="gap-2 px-4 py-3">
 				<View className="items-center gap-1">
 					<Text type="sectiontitle">{t('alerts.severity')}</Text>
 					<Text type="body" className={clsx('font-semibold', levelTextClass[getAlertSeverityLevel(alert.severity)])}>

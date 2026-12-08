@@ -15,7 +15,7 @@ export const ContentRow = ({ title, children, className }: ContentRowProps) => {
 			<Text type="sectiontitle" className="pb-2">
 				{title}
 			</Text>
-			<RoundView className="p-4">{children}</RoundView>
+			<RoundView className="px-4 py-3">{children}</RoundView>
 		</View>
 	);
 };
