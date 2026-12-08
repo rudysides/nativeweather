@@ -36,7 +36,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 							weather={weather}
 							className="-mx-4 -mt-2 rounded-none md:mx-0 md:rounded-3xl web:mx-0 web:mt-0 web:rounded-3xl"
 						/>
-						{isWeb && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-2" />}
+						{isWeb && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-1.5" />}
 					</View>
 					<AlertsCard onPress={() => router.push('/alerts')} />
 					<SmartSummary />

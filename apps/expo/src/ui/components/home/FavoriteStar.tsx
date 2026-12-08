@@ -1,6 +1,7 @@
 import type { NormalizedData } from '@nativeweather/types';
-import { Star } from '@/ui/components/icons/lucide';
+import { Star, StarOff } from '@/ui/components/icons/lucide';
 import { Pressable } from 'react-native';
+import { useState } from 'react';
 import { useCssColor } from '../../utils/useCssColors';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 
@@ -14,17 +15,21 @@ export const FavoriteStar = ({ weather, color, className }: FavoriteStarProps) =
 	const favorite = useCssColor('--color-favorite');
 	const { isFavorite, label, toggle } = useFavoriteToggle(weather);
 	const tint = color ?? favorite;
-	const fill = isFavorite ? tint : 'transparent';
+	const [hovered, setHovered] = useState(false);
+	const fill = isFavorite !== hovered ? tint : 'transparent';
+	const Icon = isFavorite && hovered ? StarOff : Star;
 	const accessibilityLabel = label(isFavorite);
 
 	return (
 		<Pressable
 			onPress={toggle}
+			onHoverIn={() => setHovered(true)}
+			onHoverOut={() => setHovered(false)}
 			accessibilityRole="button"
 			accessibilityLabel={accessibilityLabel}
 			className={className}
 		>
-			<Star size={30} color={tint} fill={fill} />
+			<Icon size={28} color={tint} fill={fill} />
 		</Pressable>
 	);
 };
