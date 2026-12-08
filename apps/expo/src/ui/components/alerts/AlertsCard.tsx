@@ -3,7 +3,7 @@ import { useTranslate } from '@tolgee/react';
 import { CardHeader } from '../common/CardHeader';
 import { Pressable } from '../common/Pressable';
 import { ChevronIcon } from '../icons/ui/ChevronIcon';
-import { SeverityDot } from './SeverityDot';
+import { AlertCircleIcon } from '../icons/ui/AlertCircleIcon';
 
 interface AlertsCardProps {
 	onPress: () => void;
@@ -15,7 +15,7 @@ export const AlertsCard = ({ onPress }: AlertsCardProps) => {
 
 	if (!mostSevere) return null;
 
-	const icon = <SeverityDot severity={mostSevere.severity} />;
+	const icon = <AlertCircleIcon />;
 	const header = t('alerts.count', { count: alerts.length });
 
 	return (
@@ -24,7 +24,7 @@ export const AlertsCard = ({ onPress }: AlertsCardProps) => {
 			className="w-full flex-row items-center justify-between gap-2 rounded-3xl border border-hairline p-4"
 		>
 			<CardHeader icon={icon} header={header} className="flex-1" />
-			<ChevronIcon colorClassName="accent-label" size={26} />
+			<ChevronIcon colorClassName="accent-label" size={24} />
 		</Pressable>
 	);
 };

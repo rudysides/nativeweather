@@ -36,7 +36,7 @@ export { NativeWeatherLogo } from './components/icons/logos/NativeWeatherLogo';
 
 export { AlertDetail } from './components/alerts/AlertDetail';
 export { AlertList } from './components/alerts/AlertList';
-export { SeverityDot } from './components/alerts/SeverityDot';
+export { AlertCircleIcon } from './components/icons/ui/AlertCircleIcon';
 
 export { AirQualityGrid } from './components/airquality/AirQualityGrid';
 export { PollutantDetail } from './components/airquality/PollutantDetail';

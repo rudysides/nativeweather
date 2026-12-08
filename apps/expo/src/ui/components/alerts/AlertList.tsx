@@ -33,7 +33,7 @@ const AlertRow = ({ alert, onOpen }: AlertRowProps) => {
 					</Text>
 				)}
 			</View>
-			<ChevronIcon colorClassName="accent-label" size={26} />
+			<ChevronIcon colorClassName="accent-label" size={24} />
 		</Pressable>
 	);
 };
