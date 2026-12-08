@@ -1,4 +1,4 @@
-export type { LucideIcon } from 'lucide-react-native';
+export type { LucideIcon, LucideProps } from 'lucide-react-native';
 export { default as Bug } from 'lucide-react-native/icons/bug';
 export { default as Check } from 'lucide-react-native/icons/check';
 export { default as ChevronDown } from 'lucide-react-native/icons/chevron-down';
