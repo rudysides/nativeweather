@@ -1,7 +1,6 @@
 import { getWeatherCondition } from '@nativeweather/api';
 import type { ForecastHour } from '@/core';
 import { formatTemperature, useStorageString } from '@/core';
-import { useTranslate } from '@tolgee/react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../common/Text';
 import { WeatherIcon } from '../../../utils/mappings/weatherIcons';
@@ -14,15 +13,12 @@ interface HourlyItemProps {
 }
 
 export const HourlyItem = ({ hour, label }: HourlyItemProps) => {
-	const { t } = useTranslate('weather');
 	const [currentTemp] = useStorageString('currentTemp');
 	const kind = getWeatherCondition(hour.condition.code)?.precipitation;
 	const showRain = !kind || ['rain', 'thunder_rain', 'thunder', 'freezing'].includes(kind);
 	const showSnow = !kind || ['snow', 'thunder_snow', 'sleet', 'ice'].includes(kind);
-	const isSleet = kind === 'sleet' || kind === 'ice';
 	const rainChance = showRain && hour.chanceOfRain > 10 ? `${roundTo5(hour.chanceOfRain)}%` : null;
-	const snowPrefix = isSleet ? `${t('snow.title')} ` : '';
-	const snowChance = showSnow && hour.chanceOfSnow > 10 ? `${snowPrefix}${roundTo5(hour.chanceOfSnow)}%` : null;
+	const snowChance = showSnow && hour.chanceOfSnow > 10 ? `${roundTo5(hour.chanceOfSnow)}%` : null;
 	const temperature = formatTemperature({ celsius: hour.tempC, fahrenheit: hour.tempF, currentTemp });
 
 	return (
