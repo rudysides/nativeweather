@@ -131,7 +131,7 @@ export const FeedbackForm = () => {
 					placeholderTextColorClassName="accent-secondary-label"
 					multiline
 					textAlignVertical="top"
-					className="h-[200px] resize-none rounded-3xl border border-hairline bg-card-background px-4 py-3 text-base text-label outline-none"
+					className="h-50 resize-none rounded-3xl border border-hairline bg-card-background px-4 py-3 text-base text-label outline-none"
 				/>
 			</View>
 			<Button onPress={() => void submit()} loading={sending}>

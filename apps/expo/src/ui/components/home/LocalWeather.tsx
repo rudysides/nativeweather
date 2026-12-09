@@ -16,7 +16,7 @@ const LocalWeatherError = ({ error }: LocalWeatherErrorProps) => {
 	const { t } = useTranslate('weather');
 
 	return (
-		<RoundView className="min-h-[134px] justify-center gap-2 p-4">
+		<RoundView className="min-h-33.5 justify-center gap-2 p-4">
 			<Text type="body" className="text-center font-semibold text-system-red">
 				{t(`localweather.error.${error}.title`)}
 			</Text>
