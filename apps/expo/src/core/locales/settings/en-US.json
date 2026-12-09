@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather is a cross-platform application for displaying current weather, short-term forecasts, and long-term forecasts. The application also shows current air pollution values and allows users to monitor important air quality indicators. It also includes global map data and meteorological map layers for the entire world.",
+		"description": "Description",
 		"title": "About"
 	},
 	"airquality": {
@@ -63,7 +64,7 @@
 		"metric": "Metric",
 		"title": "Units"
 	},
-	"version": "version",
+	"version": "Version",
 	"termsOfService": "Terms of Service",
 	"localtime": "Local time"
 }

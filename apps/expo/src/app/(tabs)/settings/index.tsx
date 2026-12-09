@@ -1,4 +1,3 @@
-import { useAppVersion } from '@/core';
 import { desktopWidth, ScreenWrapper, SettingsList, Text } from '@/ui';
 import { isTauri } from '@tauri-apps/api/core';
 import { useTranslate } from '@tolgee/react';
@@ -7,7 +6,6 @@ import { openAbout, openFeedback, openSettingOption } from '@/settingsNavigation
 
 export default function SettingsScreen() {
 	const { t } = useTranslate('settings');
-	const version = useAppVersion();
 	const isWeb = Platform.OS === 'web';
 
 	return (
@@ -19,7 +17,6 @@ export default function SettingsScreen() {
 					</Text>
 				)}
 				<SettingsList
-					version={version}
 					twoColumns={isTauri()}
 					onOpenOption={openSettingOption}
 					onOpenAbout={openAbout}

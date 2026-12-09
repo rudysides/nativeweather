@@ -31,10 +31,11 @@ interface TrailingProps {
 	toggle?: RowToggle;
 	selected?: boolean;
 	value?: string;
+	pressable: boolean;
 }
 
-const Trailing = ({ toggle, selected, value }: TrailingProps) => {
-	const chevron = <ChevronIcon colorClassName="accent-label" size={26} />;
+const Trailing = ({ toggle, selected, value, pressable }: TrailingProps) => {
+	const chevron = pressable && <ChevronIcon colorClassName="accent-label" size={26} />;
 
 	if (toggle) return <Switch value={toggle.value} onValueChange={toggle.onChange} />;
 	if (selected !== undefined) return selected && <CheckIcon colorClassName="accent-label" />;
@@ -82,11 +83,11 @@ export const SettingsRow = ({
 					{title}
 				</Text>
 			</View>
-			<Trailing toggle={toggle} selected={selected} value={value} />
+			<Trailing toggle={toggle} selected={selected} value={value} pressable={Boolean(onPress)} />
 		</View>
 	);
 
-	if (toggle) return <View className="px-4 pt-4 select-none">{row}</View>;
+	if (toggle || !onPress) return <View className="px-4 pt-4 select-none">{row}</View>;
 
 	return (
 		<Pressable onPress={onPress} accessibilityRole="button" className="px-4 pt-4 select-none">

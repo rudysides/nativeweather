@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather è un’app multipiattaforma che mostra il meteo attuale e le previsioni a breve e lungo termine. Permette anche di consultare i livelli di inquinamento atmosferico e i principali indicatori della qualità dell’aria. Include mappe globali e livelli meteorologici per tutto il mondo.",
+		"description": "Descrizione",
 		"title": "Informazioni"
 	},
 	"airquality": {

@@ -1,19 +1,18 @@
+import { useAppVersion } from '@/core';
 import { useTranslate } from '@tolgee/react';
-import { ChevronRight, FileText, ShieldCheck } from '@/ui/components/icons/lucide';
+import { FileText, ShieldCheck, Tag } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Linking, Pressable as NativePressable, View } from 'react-native';
-import { withUniwind } from 'uniwind';
 import { Pressable } from '../common/Pressable';
 import { RoundView } from '../common/RoundView';
 import { Separator } from '../common/Separator';
 import { Text } from '../common/Text';
+import { ChevronIcon } from '../icons/ui/ChevronIcon';
 import { OpenFreeMapLogo } from '../icons/logos/OpenFreeMapLogo';
 import { OpenMeteoLogo } from '../icons/logos/OpenMeteoLogo';
 import { WeatherAPILogo } from '../icons/logos/WeatherAPILogo';
 import { SettingsRow, TileIcon } from './SettingsRow';
-
-const ChevronIcon = withUniwind(ChevronRight);
 
 interface DataSource {
 	name: string;
@@ -61,7 +60,7 @@ const DataSourceRow = ({ source, onOpen }: DataSourceRowProps) => {
 					{t(subtitleKey)}
 				</Text>
 			</View>
-			<ChevronIcon colorClassName="accent-secondary-label" size={22} />
+			<ChevronIcon colorClassName="accent-label" size={26} />
 		</Pressable>
 	);
 };
@@ -75,12 +74,20 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 	const [year] = useState(() => new Date().getFullYear());
 	const privacyIcon = <TileIcon icon={ShieldCheck} />;
 	const termsIcon = <TileIcon icon={FileText} />;
+	const versionIcon = <TileIcon icon={Tag} />;
+	const version = useAppVersion();
 
 	return (
 		<View className="gap-4">
-			<RoundView className="px-4 py-3">
-				<Text type="body">{t('about.aboutapp')}</Text>
+			<RoundView>
+				<SettingsRow icon={versionIcon} tileClassName="bg-system-gray" title={t('version')} value={version} />
 			</RoundView>
+			<View className="gap-2">
+				<Text type="sectiontitle">{t('about.description')}</Text>
+				<RoundView className="px-4 py-3">
+					<Text type="body">{t('about.aboutapp')}</Text>
+				</RoundView>
+			</View>
 			<View className="gap-2">
 				<Text type="sectiontitle">{t('datasource.title')}</Text>
 				<RoundView>

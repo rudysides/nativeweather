@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather zeigt das aktuelle Wetter sowie Vorhersagen für die nächsten Stunden und Tage auf verschiedenen Plattformen. Die App zeigt auch aktuelle Luftschadstoffwerte und wichtige Kennzahlen zur Luftqualität. Weltweite Karten mit meteorologischen Kartenebenen ergänzen das Angebot.",
+		"description": "Beschreibung",
 		"title": "Über die App"
 	},
 	"airquality": {

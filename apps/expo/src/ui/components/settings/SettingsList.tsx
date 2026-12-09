@@ -2,7 +2,6 @@ import { useStorageBoolean, useStorageString } from '@/core';
 import { useTranslate } from '@tolgee/react';
 import { Info, MapPinHouse, MessageCircle } from '@/ui/components/icons/lucide';
 import { View } from 'react-native';
-import { Text } from '../common/Text';
 import { ClockFadingIcon } from '../icons/settings/ClockFadingIcon';
 import { getSettingOption, optionLabel } from './options';
 import type { SettingOptionKey } from './options';
@@ -38,7 +37,6 @@ interface SettingsListProps {
 	onOpenOption: (option: SettingOptionKey) => void;
 	onOpenAbout: () => void;
 	onOpenFeedback: () => void;
-	version?: string;
 	twoColumns?: boolean;
 }
 
@@ -46,7 +44,6 @@ export const SettingsList = ({
 	onOpenOption,
 	onOpenAbout,
 	onOpenFeedback,
-	version,
 	twoColumns = false,
 }: SettingsListProps) => {
 	const { t } = useTranslate('settings');
@@ -100,17 +97,6 @@ export const SettingsList = ({
 			/>
 		</RoundView>
 	);
-	const footer = (
-		<View className="items-center">
-			<Text type="caption">NativeWeather</Text>
-			{version && (
-				<Text type="caption">
-					{t('version')}: {version}
-				</Text>
-			)}
-		</View>
-	);
-
 	if (twoColumns) {
 		return (
 			<View className="gap-4">
@@ -124,7 +110,6 @@ export const SettingsList = ({
 						{about}
 					</View>
 				</View>
-				{footer}
 			</View>
 		);
 	}
@@ -135,7 +120,6 @@ export const SettingsList = ({
 			{units}
 			{toggles}
 			{about}
-			{footer}
 		</View>
 	);
 };

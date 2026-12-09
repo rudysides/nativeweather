@@ -1,4 +1,3 @@
-import { useAppVersion } from '@/core';
 import { DesktopShell, DesktopSidebar, HeaderSearch, SettingsList, Text, WebShell } from '@/ui';
 import { isTauri } from '@tauri-apps/api/core';
 import { useTranslate } from '@tolgee/react';
@@ -11,7 +10,6 @@ const openSettings = () => router.navigate('/settings');
 
 export default function TabsLayout() {
 	const { t } = useTranslate('settings');
-	const version = useAppVersion();
 
 	if (isTauri()) {
 		return (
@@ -32,7 +30,6 @@ export default function TabsLayout() {
 				{t('settings')}
 			</Text>
 			<SettingsList
-				version={version}
 				onOpenOption={openSettingOption}
 				onOpenAbout={openAbout}
 				onOpenFeedback={openFeedback}

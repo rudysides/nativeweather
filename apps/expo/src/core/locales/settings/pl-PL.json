@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather to aplikacja na różne platformy, która pokazuje aktualną pogodę oraz prognozy krótko- i długoterminowe. Umożliwia też sprawdzanie bieżących poziomów zanieczyszczenia powietrza i najważniejszych wskaźników jego jakości. Oferuje również mapy i warstwy meteorologiczne obejmujące cały świat.",
+		"description": "Opis",
 		"title": "O aplikacji"
 	},
 	"airquality": {

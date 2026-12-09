@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather je cross-platform aplikace pro zobrazení aktuálního počasí, krátkodobé a dlouhodobé předpovědi. Aplikace zobrazuje aktuální hodnoty znečištění ovzduší a umožňuje sledovat důležité ukazatele kvality vzduchu. Součástí jsou také mapové podklady a meteorologické mapové vrstvy pro celý svět.",
+		"description": "Popis",
 		"title": "O aplikaci"
 	},
 	"airquality": {
@@ -63,7 +64,7 @@
 		"metric": "Metrické",
 		"title": "Jednotky"
 	},
-	"version": "verze",
+	"version": "Verze",
 	"termsOfService": "Podmínky služby",
 	"localtime": "Místní čas"
 }

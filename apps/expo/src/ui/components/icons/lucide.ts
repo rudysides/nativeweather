@@ -33,6 +33,7 @@ export { default as Snowflake } from 'lucide-react-native/icons/snowflake';
 export { default as Star } from 'lucide-react-native/icons/star';
 export { default as StarOff } from 'lucide-react-native/icons/star-off';
 export { default as Sun } from 'lucide-react-native/icons/sun';
+export { default as Tag } from 'lucide-react-native/icons/tag';
 export { default as Thermometer } from 'lucide-react-native/icons/thermometer';
 export { default as Trash2 } from 'lucide-react-native/icons/trash';
 export { default as Wind } from 'lucide-react-native/icons/wind';

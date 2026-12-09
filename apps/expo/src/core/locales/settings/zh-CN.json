@@ -1,6 +1,7 @@
 {
 	"about": {
 		"aboutapp": "NativeWeather 是一款跨平台天气应用，提供实时天气、短期和长期预报。你还可以查看当前空气污染数据，了解重要的空气质量指标。应用同时提供全球地图和多种气象图层。",
+		"description": "说明",
 		"title": "关于"
 	},
 	"airquality": {
