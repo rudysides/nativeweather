@@ -1,13 +1,16 @@
-import { View } from 'react-native';
+import type { ReactNode } from 'react';
+import { useWindowDimensions, View } from 'react-native';
 import { clsx } from 'clsx';
 import { Skeleton } from '../common/Skeleton';
 import { getPrecipitationMetric } from './definitions/precipitation';
-import { MetricCard, metricCellClassName, useSixTiles } from './MetricCard';
+import { leadCellClassName, MetricCard, metricCellClassName, useSixTiles } from './MetricCard';
 import type { MetricCellOptions, MetricLayout } from './MetricCard';
 import { metricDefinitions } from './registry';
 import type { MetricId } from './registry';
 import type { MetricContext } from './types';
 import { useMetricContext } from './useMetricContext';
+
+const usePhone = () => useWindowDimensions().width < 736;
 
 interface MetricTileProps {
 	metric: MetricId;
@@ -38,11 +41,13 @@ interface MetricCardsProps {
 	dayIndex?: number;
 	onOpen: (metric: MetricId, day?: number) => void;
 	column?: boolean;
+	lead?: ReactNode;
 }
 
-export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsProps) => {
+export const MetricCards = ({ dayIndex, onOpen, column = false, lead }: MetricCardsProps) => {
 	const context = useMetricContext();
 	const sixTiles = useSixTiles();
+	const phone = usePhone();
 
 	if (!context) return null;
 
@@ -50,6 +55,7 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 	const layout: MetricLayout = column ? 'column' : source === null ? 'row' : 'day';
 	const precipitation = getPrecipitationMetric(context.weather, source);
 	const columnMetrics: MetricId[] = [
+		'clouds',
 		precipitation,
 		'wind',
 		'uv',
@@ -72,6 +78,7 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 		'sunset',
 		'moon',
 	];
+	const sunMetrics: MetricId[] = phone ? ['sunrise', 'sunset', 'clouds'] : ['clouds', 'sunrise', 'sunset'];
 	const fourTileMetrics: MetricId[] = [
 		precipitation,
 		'wind',
@@ -79,9 +86,7 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 		'range',
 		'humidity',
 		'pressure',
-		'clouds',
-		'sunrise',
-		'sunset',
+		...sunMetrics,
 		'moon',
 	];
 	const dayMetrics: MetricId[] = [precipitation, 'wind', 'uv', 'range'];
@@ -91,6 +96,7 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 
 	return (
 		<View className="-m-2 flex-row flex-wrap">
+			{column && lead && <View className={leadCellClassName}>{lead}</View>}
 			{metrics.map((metric) => (
 				<MetricTile
 					key={metric}
@@ -106,13 +112,13 @@ export const MetricCards = ({ dayIndex, onOpen, column = false }: MetricCardsPro
 };
 
 const square: MetricCellOptions = {};
-const columnTiles = Array.from({ length: 9 }, () => square);
 const wide: MetricCellOptions = { wide: true };
 const uv: MetricCellOptions = { wide: true, squareOnPhones: true };
-const clouds: MetricCellOptions = { hiddenOnPhones: true };
+const clouds: MetricCellOptions = { wideOnPhones: true };
 const squares = (length: number) => Array.from({ length }, () => square);
 const sixTileRow = [...squares(4), uv, square, clouds, ...squares(2), wide];
 const fourTileRow = [...squares(2), uv, ...squares(3), clouds, ...squares(2), wide];
+const phoneRow = [...squares(2), uv, ...squares(5), clouds, wide];
 
 interface SkeletonTileProps {
 	tile: MetricCellOptions;
@@ -135,12 +141,18 @@ interface MetricCardsSkeletonProps {
 
 export const MetricCardsSkeleton = ({ column = false }: MetricCardsSkeletonProps) => {
 	const sixTiles = useSixTiles();
-	const rowTiles = sixTiles ? sixTileRow : fourTileRow;
-	const tiles = column ? columnTiles : rowTiles;
+	const phone = usePhone();
+	const rowTiles = sixTiles ? sixTileRow : phone ? phoneRow : fourTileRow;
+	const tiles = column ? squares(10) : rowTiles;
 	const layout = column ? 'column' : 'row';
 
 	return (
 		<View className="-m-2 flex-row flex-wrap">
+			{column && (
+				<View className={leadCellClassName}>
+					<Skeleton fill />
+				</View>
+			)}
 			{tiles.map((tile, index) => (
 				<SkeletonTile key={index} tile={tile} layout={layout} />
 			))}

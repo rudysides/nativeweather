@@ -49,8 +49,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 				</View>
 				{threeColumns && (
 					<View className="flex-1 gap-4">
-						{airQuality}
-						<MetricCards column onOpen={openMetric} />
+						<MetricCards column lead={airQuality} onOpen={openMetric} />
 					</View>
 				)}
 			</View>
@@ -78,7 +77,6 @@ export const HeroSkeleton = () => {
 				</View>
 				{threeColumns && (
 					<View className="flex-1 gap-4">
-						<Skeleton className="h-32" />
 						<MetricCardsSkeleton column />
 					</View>
 				)}

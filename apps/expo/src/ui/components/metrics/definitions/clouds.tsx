@@ -24,7 +24,7 @@ const CloudsModal = () => {
 	}));
 	const sections = [
 		{ title: t('cloudcover.percentage.title'), text: t('cloudcover.percentage.text') },
-		{ title: t('cloudcover.percentage.values'), values },
+		{ title: t('cloudcover.percentage.values'), valueClassName: 'text-metric-clouds', values },
 	];
 
 	return <MetricModal sections={sections} />;
@@ -33,13 +33,14 @@ const CloudsModal = () => {
 export const clouds: MetricDefinition = {
 	Icon: CloudsIcon,
 	titleKey: 'cloudcover.title',
-	hiddenOnPhones: true,
+	wideOnPhones: true,
 	card: ({ weather: { current }, t }) => {
 		const level = getRangeIndex(current.cloudCover, metricBounds.cloudCover);
 
 		return {
 			value: `${current.cloudCover}%`,
 			description: t(`description.cloudcover.${level}`),
+			descriptionClassName: 'text-metric-clouds',
 		};
 	},
 	Modal: CloudsModal,

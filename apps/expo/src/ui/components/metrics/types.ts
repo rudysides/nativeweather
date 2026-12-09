@@ -30,7 +30,7 @@ export interface MetricDefinition {
 	usesDate?: boolean;
 	wide?: boolean;
 	squareOnPhones?: boolean;
-	hiddenOnPhones?: boolean;
+	wideOnPhones?: boolean;
 	card: (context: MetricContext, dayIndex: number | null) => MetricCardContent;
 	Modal: ComponentType<MetricModalProps>;
 }

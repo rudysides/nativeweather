@@ -16,7 +16,10 @@ const cells = {
 	row: browser ? 'basis-[50%] sm:basis-[25%] lg:basis-[16.666%]' : 'basis-[50%] sm:basis-[25%]',
 	wide: browser ? 'basis-full sm:basis-[50%] lg:basis-[33.333%]' : 'basis-full sm:basis-[50%]',
 	widensAtSm: clsx('aspect-square basis-[50%] sm:aspect-auto sm:basis-[50%]', browser && 'lg:basis-[33.333%]'),
+	narrowsAtSm: clsx('basis-full sm:aspect-square sm:basis-[25%]', browser && 'lg:basis-[16.666%]'),
 };
+
+export const leadCellClassName = 'grow basis-[66.666%] p-2';
 
 const sixTiles = browser ? window.matchMedia('(width >= 70rem)') : undefined;
 
@@ -28,7 +31,8 @@ const subscribe = (onChange: () => void) => {
 
 export const useSixTiles = () => useSyncExternalStore(subscribe, () => sixTiles?.matches ?? false);
 
-const rowCell = (wide: boolean, squareOnPhones: boolean) => {
+const rowCell = (wide: boolean, squareOnPhones: boolean, wideOnPhones: boolean) => {
+	if (wideOnPhones) return cells.narrowsAtSm;
 	if (!wide) return clsx(cells.row, 'aspect-square');
 
 	return squareOnPhones ? cells.widensAtSm : cells.wide;
@@ -37,16 +41,16 @@ const rowCell = (wide: boolean, squareOnPhones: boolean) => {
 export interface MetricCellOptions {
 	wide?: boolean;
 	squareOnPhones?: boolean;
-	hiddenOnPhones?: boolean;
+	wideOnPhones?: boolean;
 }
 
 export const metricCellClassName = (
 	layout: MetricLayout,
-	{ wide = false, squareOnPhones = false, hiddenOnPhones = false }: MetricCellOptions = {}
+	{ wide = false, squareOnPhones = false, wideOnPhones = false }: MetricCellOptions = {}
 ) => {
-	const cell = layout === 'row' ? rowCell(wide, squareOnPhones) : clsx(cells[layout], 'aspect-square');
+	const cell = layout === 'row' ? rowCell(wide, squareOnPhones, wideOnPhones) : clsx(cells[layout], 'aspect-square');
 
-	return clsx('grow p-2', cell, hiddenOnPhones && 'hidden sm:flex');
+	return clsx('grow p-2', cell);
 };
 
 interface MetricCardProps {
@@ -58,12 +62,12 @@ interface MetricCardProps {
 }
 
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
-	const { Icon, wide, squareOnPhones, hiddenOnPhones } = definition;
+	const { Icon, wide, squareOnPhones, wideOnPhones } = definition;
 	const squareContent = layout === 'column' && content.squareContent;
 	const [, number = content.value, unit] = /^([\d.,:]+)(.*)$/.exec(content.value) ?? [];
 
 	return (
-		<View className={metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones })}>
+		<View className={metricCellClassName(layout, { wide, squareOnPhones, wideOnPhones })}>
 			<Pressable
 				onPress={onPress}
 				className={clsx(
@@ -71,7 +75,7 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 					layout === 'row' && wide && !squareOnPhones && 'gap-6 sm:gap-0'
 				)}
 			>
-				<View className={clsx('min-w-0 gap-3', content.aside && 'grow pb-3')}>
+				<View className={clsx('min-w-0 gap-3', content.aside && 'grow')}>
 					<CardHeader icon={<Icon />} header={title} />
 					{!squareContent && (
 						<View className={clsx('flex-row items-center justify-between gap-3', content.aside && 'grow')}>

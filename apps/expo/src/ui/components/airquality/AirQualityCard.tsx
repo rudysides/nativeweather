@@ -1,11 +1,13 @@
-import { getAirQualityScale, getRangeIndex, useStorageString, useWeather } from '@/core';
+import { getAirQualityLevel, getAirQualityScale, getRangeIndex, useStorageString, useWeather } from '@/core';
 import { useTranslate } from '@tolgee/react';
 import { View } from 'react-native';
+import { clsx } from 'clsx';
 import { CardHeader } from '../common/CardHeader';
 import { Pressable } from '../common/Pressable';
 import { Skeleton } from '../common/Skeleton';
 import { Text } from '../common/Text';
 import { AirQualityIcon } from '../icons/main/AirQualityIcon';
+import { levelTextClass } from '../../utils/mappings/levelClasses';
 import { ScaleBar } from '../weather/ScaleBar';
 import { pollutants } from './pollutants';
 
@@ -28,17 +30,29 @@ export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 	const band = getRangeIndex(value, getAirQualityScale(index).bounds);
 	const scaleType = index === 'euaqi' ? 'eu-aqi' : 'us-aqi';
 	const position = value / scaleMax[index];
-	const summary = `${value} - ${t(`${levelKey}.${band}`)}`;
 
 	return (
-		<Pressable onPress={onPress} className="w-full gap-4 rounded-3xl border border-hairline p-4">
-			<CardHeader icon={<AirQualityIcon />} header={t('airquality.title')} />
-			<View className="my-2">
-				<ScaleBar type={scaleType} label={t('airquality.title')} position={position} />
+		<Pressable onPress={onPress} className="w-full grow justify-between rounded-3xl border border-hairline p-4">
+			<View className="gap-3">
+				<CardHeader icon={<AirQualityIcon />} header={t('airquality.title')} />
+				<View>
+					<Text type="data" numberOfLines={1}>
+						{value}
+					</Text>
+					<Text
+						type="body"
+						className={clsx('font-medium', levelTextClass[getAirQualityLevel(index, value)])}
+						numberOfLines={1}
+					>
+						{t(`${levelKey}.${band}`)}
+					</Text>
+				</View>
 			</View>
-			<View className="flex-row items-center justify-between">
-				<Text type="sectiontitle">{summary}</Text>
-				<Text type="body">{label}</Text>
+			<View className="grow pt-3">
+				<ScaleBar type={scaleType} label={t('airquality.title')} position={position} />
+				<Text type="body" className="mt-3">
+					{label}
+				</Text>
 			</View>
 		</Pressable>
 	);
