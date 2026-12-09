@@ -47,7 +47,7 @@ export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, auto
 				autoComplete="off"
 				placeholder={t('search.searchbar')}
 				placeholderTextColorClassName="accent-secondary-label"
-				className="mx-2 h-11 flex-1 text-base text-label outline-none"
+				className="mx-2 h-11 flex-1 text-[16px] text-label outline-none ios:leading-[20px]"
 			/>
 			{value.length > 0 && (
 				<Pressable onPress={() => onChangeText('')} accessibilityLabel="Clear" className="web:cursor-pointer">
