@@ -95,7 +95,11 @@ export const moon: MetricDefinition = {
 
 		return {
 			value: t(`moon.phase.${phaseKey(astro.moonPhase)}`),
-			squareDescription: `${t('moon.illumination')} ${astro.moonIllumination}%`,
+			squareContent: isMoonPhase(astro.moonPhase) && (
+				<View className="items-center">
+					<MoonPhase phase={astro.moonPhase} size={64} />
+				</View>
+			),
 			extra: <MoonCardExtra astro={astro} context={context} />,
 		};
 	},

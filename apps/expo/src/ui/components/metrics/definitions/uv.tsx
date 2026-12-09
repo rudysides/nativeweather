@@ -58,10 +58,12 @@ export const uv: MetricDefinition = {
 	card: ({ weather, t }, dayIndex) => {
 		const dayUv = dayIndex === null ? weather.current.uv : (weather.forecast.forecastday[dayIndex]?.day.uv ?? 0);
 		const index = Math.round(dayUv);
+		const level = getRangeIndex(index, metricBounds.uv);
 
 		return {
 			value: String(index),
-			description: t(`description.uv.${getRangeIndex(index, metricBounds.uv)}`),
+			description: t(`description.uv.${level}`),
+			descriptionClassName: uvLevels[level]?.className,
 			extra: index > 0 && (
 				<View className="mt-3">
 					<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />

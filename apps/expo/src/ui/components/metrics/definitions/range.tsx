@@ -37,7 +37,11 @@ export const range: MetricDefinition = {
 		const level = getRangeIndex(distance, bounds);
 		const unit = isMetric ? 'km' : 'mi';
 
-		return { value: `${distance}${unit}`, description: t(`description.range.${level}`) };
+		return {
+			value: `${distance}${unit}`,
+			description: t(`description.range.${level}`),
+			descriptionClassName: 'text-metric-range',
+		};
 	},
 	Modal: RangeModal,
 };

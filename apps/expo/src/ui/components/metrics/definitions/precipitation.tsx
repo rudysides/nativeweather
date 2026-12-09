@@ -162,6 +162,7 @@ const createPrecipitation = (kind: PrecipitationKind): MetricDefinition => {
 			return {
 				value: `${chance}%`,
 				description: t(chanceKey(kind, level)),
+				descriptionClassName: config.valueClassName,
 				extra: parseFloat(amount) > 0 && (
 					<Text type="body" numberOfLines={1}>
 						{t(amountSection)} {amount}

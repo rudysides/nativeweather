@@ -149,6 +149,8 @@ export const wind: MetricDefinition = {
 		return {
 			value: `${speed}${unit}`,
 			description: t(`description.windspeed.${level}`),
+			descriptionClassName: 'text-metric-wind',
+			descriptionColor: beaufortScale[level]?.color,
 			extra: !day && <WindDirection degree={weather.current.windDegree} label={direction} />,
 		};
 	},

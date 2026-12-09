@@ -47,6 +47,7 @@ export const humidity: MetricDefinition = {
 		return {
 			value: `${current.humidity}%`,
 			description: t(`description.humidity.${level}`),
+			descriptionClassName: 'text-metric-humidity',
 			extra: (
 				<Text type="body" numberOfLines={1}>
 					{t('humidity.dewpoint.label')} {dewPoint}

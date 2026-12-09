@@ -62,7 +62,11 @@ export const pressure: MetricDefinition = {
 		const level = getRangeIndex(Math.round(current.pressureMb), metricBounds.pressureMb);
 		const value = isMetric ? `${Math.round(current.pressureMb)}hPa` : `${current.pressureInHg.toFixed(2)}inHg`;
 
-		return { value, description: t(`description.pressure.${level}`) };
+		return {
+			value,
+			description: t(`description.pressure.${level}`),
+			descriptionColor: barometricScale[level]?.color,
+		};
 	},
 	Modal: PressureModal,
 };

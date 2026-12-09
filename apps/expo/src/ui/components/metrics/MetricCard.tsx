@@ -51,22 +51,18 @@ export const metricCellClassName = (
 
 interface MetricCardBodyProps {
 	content: MetricCardContent;
-	square: boolean;
 }
 
-const MetricCardBody = ({ content, square }: MetricCardBodyProps) => {
-	if (square && content.squareDescription) {
-		return (
-			<Text type="body" numberOfLines={1}>
-				{content.squareDescription}
-			</Text>
-		);
-	}
-
+const MetricCardBody = ({ content }: MetricCardBodyProps) => {
 	return (
 		<View className="min-w-0">
 			{content.description && (
-				<Text type="body" numberOfLines={1}>
+				<Text
+					type="body"
+					className={clsx('font-medium', content.descriptionClassName)}
+					style={content.descriptionColor ? { color: content.descriptionColor } : undefined}
+					numberOfLines={1}
+				>
 					{content.description}
 				</Text>
 			)}
@@ -85,6 +81,7 @@ interface MetricCardProps {
 
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
 	const { Icon, wide, squareOnPhones, hiddenOnPhones } = definition;
+	const squareContent = layout === 'column' && content.squareContent;
 
 	return (
 		<View className={metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones })}>
@@ -96,7 +93,7 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 				)}
 			>
 				<CardHeader icon={<Icon />} header={title} />
-				<MetricCardBody content={content} square={layout === 'column'} />
+				{squareContent || <MetricCardBody content={content} />}
 				<Text type="data" className="w-full text-right" numberOfLines={1}>
 					{content.value}
 				</Text>
