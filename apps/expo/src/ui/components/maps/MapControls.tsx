@@ -67,7 +67,7 @@ const MapButton = ({ onPress, children, label }: MapButtonProps) => {
 
 const Credits = () => {
 	return (
-		<RoundView className="absolute bottom-4 left-20 max-w-[60%] flex-row flex-wrap gap-x-2 px-3 py-2">
+		<RoundView className="absolute bottom-4 left-16 max-w-[50%] flex-row flex-wrap gap-x-2 px-3 py-2">
 			{attributions.map(({ label, url }) => (
 				<Text key={label} type="caption" onPress={() => Linking.openURL(url)}>
 					{label}
@@ -76,6 +76,43 @@ const Credits = () => {
 		</RoundView>
 	);
 };
+
+interface CreditsButtonProps {
+	onPress: () => void;
+}
+
+const CreditsButton = ({ onPress }: CreditsButtonProps) => (
+	<MapButton label="Map credits" onPress={onPress}>
+		<CopyrightIcon colorClassName="accent-label" size={20} />
+	</MapButton>
+);
+
+export const CompactCredits = () => {
+	const [showCredits, setShowCredits] = useState(false);
+
+	return (
+		<>
+			<View className="absolute bottom-4 left-4">
+				<CreditsButton onPress={() => setShowCredits((show) => !show)} />
+			</View>
+			{showCredits && <Credits />}
+		</>
+	);
+};
+
+interface WeatherLayerButtonsProps {
+	onLayerChange: (layer: WeatherMapLayer) => void;
+	compact?: boolean;
+}
+
+const compactWeatherLayers = weatherLayers.filter(({ id }) => id !== 'wind');
+
+export const WeatherLayerButtons = ({ onLayerChange, compact }: WeatherLayerButtonsProps) =>
+	(compact ? compactWeatherLayers : weatherLayers).map(({ id, icon }) => (
+		<MapButton key={id} label={id} onPress={() => onLayerChange(id)}>
+			{icon}
+		</MapButton>
+	));
 
 interface LegendPanelProps {
 	layer: WeatherMapLayer;
@@ -108,7 +145,7 @@ interface MapControlsProps {
 	layer: WeatherMapLayer;
 	weatherLayerVisible: boolean;
 	onLayerChange: (layer: WeatherMapLayer) => void;
-	onClearLayer?: () => void;
+	onClearLayer: () => void;
 	onBaseMapChange: (style: BaseMapStyle) => void;
 	showLegend: boolean;
 	onLegendChange: (show: boolean) => void;
@@ -125,7 +162,7 @@ export const MapControls = ({
 }: MapControlsProps) => {
 	const { t } = useTranslate('weather');
 	const [showCredits, setShowCredits] = useState(false);
-	const showLegendButton = onClearLayer && !showLegend && weatherLayerVisible;
+	const showLegendButton = !showLegend && weatherLayerVisible;
 
 	return (
 		<>
@@ -135,9 +172,7 @@ export const MapControls = ({
 						{icon}
 					</MapButton>
 				))}
-				<MapButton label="Map credits" onPress={() => setShowCredits((show) => !show)}>
-					<CopyrightIcon colorClassName="accent-label" size={20} />
-				</MapButton>
+				<CreditsButton onPress={() => setShowCredits((show) => !show)} />
 			</View>
 			{showCredits && <Credits />}
 			<View className="absolute right-4 bottom-4 flex-row items-end gap-2">
@@ -147,16 +182,10 @@ export const MapControls = ({
 					</MapButton>
 				)}
 				<View className="gap-2">
-					{weatherLayers.map(({ id, icon }) => (
-						<MapButton key={id} label={id} onPress={() => onLayerChange(id)}>
-							{icon}
-						</MapButton>
-					))}
-					{onClearLayer && (
-						<MapButton label="Hide layer" onPress={onClearLayer}>
-							<NoLayerIcon colorClassName="accent-label" />
-						</MapButton>
-					)}
+					<WeatherLayerButtons onLayerChange={onLayerChange} />
+					<MapButton label="Hide layer" onPress={onClearLayer}>
+						<NoLayerIcon colorClassName="accent-label" />
+					</MapButton>
 				</View>
 			</View>
 			{showLegend && <LegendPanel layer={layer} onClose={() => onLegendChange(false)} />}

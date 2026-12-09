@@ -16,7 +16,7 @@ import type { LayoutChangeEvent } from 'react-native';
 import Map, { Layer, Source } from 'react-map-gl/maplibre';
 import type { MapLayerMouseEvent, MapRef, ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import { Text } from '../common/Text';
-import { MapControls, MapNavigation } from './MapControls';
+import { CompactCredits, MapControls, MapNavigation, WeatherLayerButtons } from './MapControls';
 import { MapWeatherPopup } from './MapWeatherPopup';
 
 interface Point {
@@ -37,7 +37,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 	const location = useWeather((state) => state.weatherData?.location);
 	const { weatherPoint, requestWeatherPoint, clearWeatherPoint } = useMapWeatherPoint(t('wind.current.gust'));
 	const [layer, setLayer] = useState<WeatherMapLayer>('tmp2m');
-	const [baseMap, setBaseMap] = useState<BaseMapStyle>('liberty');
+	const [baseMap, setBaseMap] = useState<BaseMapStyle>('positron');
 	const [status, setStatus] = useState<MapLoadStatus>('loading');
 	const [showLoading, setShowLoading] = useState(false);
 	const [size, setSize] = useState({ width: 0, height: 0 });
@@ -130,7 +130,6 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 	const weatherTiles = [getWeatherTileUrl(layer)];
 	const showPopup = interactive && weatherPoint && markerAnchor && size.width > 0;
 	const popupTitle = weatherPoint ? t(`maps.layer.${layerTitleKeys[weatherPoint.layer]}`) : '';
-	const clearLayer = interactive ? handleClearLayer : undefined;
 
 	return (
 		<View className="relative w-full flex-1 overflow-hidden" onLayout={handleLayout}>
@@ -199,15 +198,24 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 					onClose={closePopup}
 				/>
 			)}
-			<MapControls
-				layer={layer}
-				weatherLayerVisible={weatherLayerVisible}
-				onLayerChange={handleLayerChange}
-				onClearLayer={clearLayer}
-				onBaseMapChange={handleBaseMapChange}
-				showLegend={showLegend}
-				onLegendChange={handleLegendChange}
-			/>
+			{interactive ? (
+				<MapControls
+					layer={layer}
+					weatherLayerVisible={weatherLayerVisible}
+					onLayerChange={handleLayerChange}
+					onClearLayer={handleClearLayer}
+					onBaseMapChange={handleBaseMapChange}
+					showLegend={showLegend}
+					onLegendChange={handleLegendChange}
+				/>
+			) : (
+				<>
+					<CompactCredits />
+					<View className="absolute right-4 bottom-4 gap-2">
+						<WeatherLayerButtons compact onLayerChange={handleLayerChange} />
+					</View>
+				</>
+			)}
 		</View>
 	);
 };
