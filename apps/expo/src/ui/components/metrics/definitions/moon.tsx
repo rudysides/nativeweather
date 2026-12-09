@@ -44,17 +44,6 @@ interface MoonSummaryProps {
 
 const getFullIn = ({ t }: MetricContext) => t('moon.fullin', { count: getDaysToFullMoon() });
 
-const MoonCardExtra = ({ astro, context }: MoonSummaryProps) => (
-	<View className="flex-row justify-between gap-3">
-		<Text type="body" className="shrink" numberOfLines={1}>
-			{getMoonTimes(astro, context)}
-		</Text>
-		<Text type="body" className="shrink" numberOfLines={1}>
-			{getFullIn(context)}
-		</Text>
-	</View>
-);
-
 const MoonNow = ({ astro, context }: MoonSummaryProps) => {
 	const { t } = context;
 	const { moonPhase, moonIllumination } = astro;
@@ -112,12 +101,11 @@ export const moon: MetricDefinition = {
 			description: t(`moon.phase.${phaseKey(astro.moonPhase)}`),
 			descriptionClassName: 'text-metric-moon',
 			aside: isMoonPhase(astro.moonPhase) && <MoonPhase phase={astro.moonPhase} size={72} />,
-			squareExtra: (
+			extra: (
 				<Text type="body" numberOfLines={1}>
 					{getFullIn(context)}
 				</Text>
 			),
-			extra: <MoonCardExtra astro={astro} context={context} />,
 		};
 	},
 	Modal: MoonModal,

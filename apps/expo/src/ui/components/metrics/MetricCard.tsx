@@ -65,8 +65,7 @@ interface MetricCardProps {
 
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
 	const { Icon, wide, squareOnPhones, wideOnPhones } = definition;
-	const squareExtra = layout === 'column' && content.squareExtra;
-	const aside = !squareExtra && content.aside;
+	const aside = layout !== 'column' && content.aside;
 	const [, number = content.value, unit] = /^([\d.,:]+)(.*)$/.exec(content.value) ?? [];
 
 	return (
@@ -104,7 +103,7 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 						{aside}
 					</View>
 				</View>
-				{squareExtra || content.extra}
+				{content.extra}
 			</Pressable>
 		</View>
 	);

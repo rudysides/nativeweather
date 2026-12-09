@@ -16,7 +16,6 @@ export interface MetricCardContent {
 	descriptionColor?: string;
 	extra?: ReactNode;
 	aside?: ReactNode;
-	squareExtra?: ReactNode;
 }
 
 export interface MetricModalProps {
