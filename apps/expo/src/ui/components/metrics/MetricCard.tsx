@@ -70,13 +70,7 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 
 	return (
 		<View className={metricCellClassName(layout, { wide, squareOnPhones, wideOnPhones })}>
-			<Pressable
-				onPress={onPress}
-				className={clsx(
-					'grow justify-between rounded-3xl border border-hairline p-4',
-					layout === 'row' && wide && !squareOnPhones && 'gap-6 sm:gap-0'
-				)}
-			>
+			<Pressable onPress={onPress} className="grow justify-between rounded-3xl border border-hairline p-4">
 				<View className={clsx('min-w-0 gap-2', aside && 'grow')}>
 					<CardHeader icon={<Icon />} header={title} />
 					<View className={clsx('flex-row items-center justify-between gap-3', aside && 'grow')}>
