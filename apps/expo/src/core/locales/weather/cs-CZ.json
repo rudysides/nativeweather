@@ -237,7 +237,7 @@
 		"title": "Vlhkost"
 	},
 	"localtime": "Místní čas",
-	"remainingtime": "Za {time}",
+	"remainingtime": "Za {hours} h {minutes} min",
 	"suneventday": {
 		"today": "Dnes",
 		"tomorrow": "Zítra"

@@ -237,7 +237,7 @@
 		"title": "Wilgotność"
 	},
 	"localtime": "Czas lokalny",
-	"remainingtime": "Za {time}",
+	"remainingtime": "Za {hours} godz. {minutes} min",
 	"suneventday": {
 		"today": "Dziś",
 		"tomorrow": "Jutro"

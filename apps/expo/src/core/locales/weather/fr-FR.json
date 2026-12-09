@@ -237,7 +237,7 @@
 		"title": "Humidité"
 	},
 	"localtime": "Heure locale",
-	"remainingtime": "Dans {time}",
+	"remainingtime": "Dans {hours} h {minutes} min",
 	"suneventday": {
 		"today": "Aujourd'hui",
 		"tomorrow": "Demain"

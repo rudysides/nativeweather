@@ -237,7 +237,7 @@
 		"title": "Luftfeuchte"
 	},
 	"localtime": "Ortszeit",
-	"remainingtime": "In {time}",
+	"remainingtime": "In {hours} Std. {minutes} Min.",
 	"suneventday": {
 		"today": "Heute",
 		"tomorrow": "Morgen"

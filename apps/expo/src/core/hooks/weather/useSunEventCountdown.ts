@@ -44,10 +44,5 @@ export const useSunEventCountdown = ({ data, tomorrowData, timeZone }: SunEventP
 	if (!nextEvent.isValid) return null;
 
 	const minutesRemaining = Math.ceil((nextEvent.toMillis() - currentTime.toMillis()) / 60_000);
-	const hours = Math.floor(minutesRemaining / 60);
-	const minutes = minutesRemaining % 60;
-
-	const time = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
-
-	return { time };
+	return { hours: Math.floor(minutesRemaining / 60), minutes: minutesRemaining % 60 };
 };

@@ -237,7 +237,7 @@
 		"title": "Umidità"
 	},
 	"localtime": "Ora locale",
-	"remainingtime": "Tra {time}",
+	"remainingtime": "Tra {hours} h {minutes} min",
 	"suneventday": {
 		"today": "Oggi",
 		"tomorrow": "Domani"
