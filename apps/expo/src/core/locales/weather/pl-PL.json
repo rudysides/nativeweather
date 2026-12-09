@@ -31,8 +31,8 @@
 			"euaqi": "Indeks europejski",
 			"no2": "Dwutlenek azotu",
 			"ozone": "Ozon",
-			"pm10": "Pył zawieszony PM10",
-			"pm25": "Pył drobny PM2,5",
+			"pm10": "Pył PM10",
+			"pm25": "Pył PM2,5",
 			"usaqi": "Indeks amerykański"
 		},
 		"no2": {

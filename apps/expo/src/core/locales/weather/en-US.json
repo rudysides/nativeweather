@@ -31,8 +31,8 @@
 			"euaqi": "European index",
 			"no2": "Nitrogen Dioxide",
 			"ozone": "Ozone",
-			"pm10": "Fine particles < 10 µm",
-			"pm25": "Fine particles < 2.5 µm",
+			"pm10": "Particles < 10 µm",
+			"pm25": "Particles < 2.5 µm",
 			"usaqi": "United States index"
 		},
 		"no2": {
