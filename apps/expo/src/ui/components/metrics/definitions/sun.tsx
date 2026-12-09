@@ -52,19 +52,24 @@ const createSunEvent = (
 	return {
 		Icon,
 		titleKey: `${event}.title`,
-		card: ({ weather: { forecast, location }, language }) => {
+		card: ({ weather: { forecast, location }, language, t }) => {
 			const [today, tomorrow] = forecast.forecastday;
 			const next = tomorrow && hasSunEventPassed(today.astro[event], location.tzId) ? tomorrow : today;
 
 			return {
 				value: formatTime(next.astro[event], language),
-				extra: (
+				description: (
 					<Countdown
 						data={today.astro[event]}
 						tomorrowData={tomorrow?.astro[event]}
 						timeZone={location.tzId}
 						color={color}
 					/>
+				),
+				extra: (
+					<Text type="body" numberOfLines={1}>
+						{t(next === today ? 'suneventday.today' : 'suneventday.tomorrow')}
+					</Text>
 				),
 			};
 		},

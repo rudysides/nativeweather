@@ -236,6 +236,10 @@
 	},
 	"localtime": "Místní čas",
 	"remainingtime": "Za {time}",
+	"suneventday": {
+		"today": "Dnes",
+		"tomorrow": "Zítra"
+	},
 	"localweather": {
 		"error": {
 			"permission": {

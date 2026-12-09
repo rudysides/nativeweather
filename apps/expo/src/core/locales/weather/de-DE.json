@@ -236,6 +236,10 @@
 	},
 	"localtime": "Ortszeit",
 	"remainingtime": "In {time}",
+	"suneventday": {
+		"today": "Heute",
+		"tomorrow": "Morgen"
+	},
 	"localweather": {
 		"error": {
 			"permission": {

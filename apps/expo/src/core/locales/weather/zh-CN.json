@@ -236,6 +236,10 @@
 	},
 	"localtime": "当地时间",
 	"remainingtime": "还有 {time}",
+	"suneventday": {
+		"today": "今天",
+		"tomorrow": "明天"
+	},
 	"localweather": {
 		"error": {
 			"permission": {

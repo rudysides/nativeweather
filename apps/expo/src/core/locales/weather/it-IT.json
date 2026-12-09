@@ -236,6 +236,10 @@
 	},
 	"localtime": "Ora locale",
 	"remainingtime": "Tra {time}",
+	"suneventday": {
+		"today": "Oggi",
+		"tomorrow": "Domani"
+	},
 	"localweather": {
 		"error": {
 			"permission": {
