@@ -143,5 +143,7 @@
 	"precip_total_3": "Prognoza podaje {amount} opadów, ale nie określa ich rodzaju.",
 	"precip_unknown": "Prognoza obejmuje warunki, których nie można jeszcze sklasyfikować.",
 	"precip_thunder": "Prognoza przewiduje burze; godzinowa prognoza wskazuje czas i rodzaj opadów.",
-	"precip_possible": "Możliwe są przelotne opady, ale ich czas i ilość są niepewne."
+	"precip_possible": "Możliwe są przelotne opady, ale ich czas i ilość są niepewne.",
+	"stat_sun": "Słońce {hours} godz.",
+	"stat_feels": "Odczuwalna {temp}"
 }

@@ -143,5 +143,7 @@
 	"precip_total_3": "预报显示总降水量为 {amount}，但未明确类型。",
 	"precip_unknown": "预报包含暂时无法分类的天气状况。",
 	"precip_thunder": "预报有雷暴；降水时间和类型请查看逐小时预报。",
-	"precip_possible": "可能出现零星降水，但时间和降水量尚不确定。"
+	"precip_possible": "可能出现零星降水，但时间和降水量尚不确定。",
+	"stat_sun": "日照 {hours} 小时",
+	"stat_feels": "体感 {temp}"
 }

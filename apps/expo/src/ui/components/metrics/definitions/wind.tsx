@@ -137,21 +137,24 @@ export const wind: MetricDefinition = {
 	titleKey: 'wind.title',
 	usesDate: true,
 	card: ({ weather, t, isMetric }, dayIndex) => {
-		const day = dayIndex === null ? null : weather.forecast.forecastday[dayIndex]?.day;
+		const forecastDay = dayIndex === null ? null : weather.forecast.forecastday[dayIndex];
+		const day = forecastDay?.day;
+		const strongestHour = [...(forecastDay?.hour ?? [])].sort((first, second) => second.windKph - first.windKph)[0];
+		const degree = strongestHour?.windDegree ?? weather.current.windDegree;
 		const currentSpeed = isMetric ? weather.current.windKph : weather.current.windMph;
 		const daySpeed = day && (isMetric ? day.maxWindKph : day.maxWindMph);
 		const speed = Math.round(daySpeed ?? currentSpeed);
 		const bounds = isMetric ? metricBounds.windKph : metricBounds.windMph;
 		const level = getRangeIndex(speed, bounds);
 		const unit = isMetric ? 'km/h' : 'mph';
-		const direction = getDirection(weather.current.windDegree, 'short', t);
+		const direction = getDirection(degree, 'short', t);
 
 		return {
 			value: `${speed}${unit}`,
 			description: t(`description.windspeed.${level}`),
 			descriptionClassName: 'text-metric-wind',
 			descriptionColor: beaufortScale[level]?.color,
-			extra: !day && <WindDirection degree={weather.current.windDegree} label={direction} />,
+			extra: <WindDirection degree={degree} label={direction} />,
 		};
 	},
 	Modal: WindModal,

@@ -143,5 +143,7 @@
 	"precip_total_3": "Le previsioni indicano {amount} di precipitazioni senza indicarne il tipo.",
 	"precip_unknown": "Le previsioni includono una condizione non ancora classificabile.",
 	"precip_thunder": "Sono previsti temporali; l’orario e il tipo di precipitazione sono indicati nelle previsioni orarie.",
-	"precip_possible": "Sono possibili precipitazioni sparse, ma tempi e quantità sono incerti."
+	"precip_possible": "Sono possibili precipitazioni sparse, ma tempi e quantità sono incerti.",
+	"stat_sun": "Sole {hours} h",
+	"stat_feels": "Percepita {temp}"
 }

@@ -143,5 +143,7 @@
 	"precip_total_3": "Předpověď uvádí {amount} srážek bez určení druhu.",
 	"precip_unknown": "Předpověď obsahuje stav, který zatím nelze klasifikovat.",
 	"precip_thunder": "Předpověď zahrnuje bouřky; čas a druh srážek upřesňuje hodinová předpověď.",
-	"precip_possible": "Je možný místy se vyskytující déšť nebo sníh, jeho čas a množství jsou nejisté."
+	"precip_possible": "Je možný místy se vyskytující déšť nebo sníh, jeho čas a množství jsou nejisté.",
+	"stat_sun": "Slunce {hours} h",
+	"stat_feels": "Pocitově {temp}"
 }

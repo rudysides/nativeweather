@@ -219,7 +219,6 @@
 			"9": "Burrasca forte"
 		}
 	},
-	"feelslike": "Percepita:",
 	"hourlyforecast": {
 		"now": "Ora",
 		"title": "Previsioni orarie"
@@ -448,12 +447,14 @@
 			"4": "È necessaria una protezione solare completa. Non restare all’aperto senza protezione."
 		},
 		"max": {
-			"label": "Max oggi:"
+			"label": "Max oggi:",
+			"day": "Max:"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Min oggi:"
+			"label": "Min oggi:",
+			"day": "Min:"
 		},
 		"text": "La visibilità indica la distanza massima alla quale gli oggetti possono essere distinti a occhio nudo. È influenzata da nebbia, umidità, inquinamento e precipitazioni. È importante per la sicurezza stradale, aerea e marittima.",
 		"title": "Visibilità",

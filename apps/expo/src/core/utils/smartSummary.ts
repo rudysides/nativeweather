@@ -185,3 +185,15 @@ export const getSmartSummary = ({
 		...candidates.filter((candidate) => selected.includes(candidate)).map(({ key, params }) => ({ key, params })),
 	];
 };
+
+export const getSummaryStats = ({ day, hour }: ForecastDay) => {
+	if (!hour.length) return null;
+
+	const coldest = hour.reduce((extreme, current) => (current.feelsLikeC < extreme.feelsLikeC ? current : extreme));
+	const warmest = hour.reduce((extreme, current) => (current.feelsLikeC > extreme.feelsLikeC ? current : extreme));
+
+	return {
+		sunHours: hour.filter(({ isDay, cloudCover }) => isDay && cloudCover < 30).length,
+		feelsLike: day.maxTempC < 10 ? coldest : warmest,
+	};
+};

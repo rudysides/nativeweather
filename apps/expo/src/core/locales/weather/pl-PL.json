@@ -219,7 +219,6 @@
 			"9": "Silny wicher"
 		}
 	},
-	"feelslike": "Odczuwalna:",
 	"hourlyforecast": {
 		"now": "Teraz",
 		"title": "Prognoza godzinowa"
@@ -448,12 +447,14 @@
 			"4": "Potrzebna jest pełna ochrona przed słońcem. Nie przebywaj na zewnątrz bez zabezpieczenia."
 		},
 		"max": {
-			"label": "Dziś maks.:"
+			"label": "Dziś maks.:",
+			"day": "Maks.:"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Dziś min.:"
+			"label": "Dziś min.:",
+			"day": "Min.:"
 		},
 		"text": "Widoczność określa maksymalną odległość, z której można rozpoznać obiekty gołym okiem. Wpływają na nią mgła, wilgotność, zanieczyszczenie i opady. Jest ważna dla bezpieczeństwa ruchu drogowego, lotnictwa i żeglugi.",
 		"title": "Widoczność",

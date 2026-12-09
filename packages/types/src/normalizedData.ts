@@ -65,6 +65,8 @@ export interface NormalizedData {
 				time: string;
 				tempC: number;
 				tempF: number;
+				feelsLikeC: number;
+				feelsLikeF: number;
 				isDay: 0 | 1;
 				uv: number;
 				chanceOfRain: number;
@@ -79,6 +81,7 @@ export interface NormalizedData {
 				cloudCover: number;
 				windKph: number;
 				windMph: number;
+				windDegree: number;
 				condition: {
 					code: number;
 				};

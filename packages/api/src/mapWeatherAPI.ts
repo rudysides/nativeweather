@@ -67,6 +67,8 @@ export const mapWeatherApi = (data: WeatherAPIResponse) => {
 					time: hour.time,
 					tempC: hour.temp_c,
 					tempF: hour.temp_f,
+					feelsLikeC: hour.feelslike_c,
+					feelsLikeF: hour.feelslike_f,
 					isDay: hour.is_day,
 					uv: hour.uv,
 					chanceOfRain: hour.chance_of_rain,
@@ -81,6 +83,7 @@ export const mapWeatherApi = (data: WeatherAPIResponse) => {
 					cloudCover: hour.cloud,
 					windKph: hour.wind_kph,
 					windMph: hour.wind_mph,
+					windDegree: hour.wind_degree,
 					condition: mapCondition(hour.condition),
 				})),
 				astro: {

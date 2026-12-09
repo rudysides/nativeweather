@@ -219,7 +219,6 @@
 			"9": "Vichřice"
 		}
 	},
-	"feelslike": "Pocitově:",
 	"hourlyforecast": {
 		"now": "Teď",
 		"title": "Hodinová předpověď"
@@ -448,12 +447,14 @@
 			"4": "Chraňte se před sluncem, bez ochrany nevycházejte ven."
 		},
 		"max": {
-			"label": "Dnes max:"
+			"label": "Dnes max:",
+			"day": "Max:"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Dnes min:"
+			"label": "Dnes min:",
+			"day": "Min:"
 		},
 		"text": "Dohlednost udává maximální vzdálenost, na kterou lze rozeznat objekty pouhým okem. Je ovlivněna mlhou, vlhkostí vzduchu, znečištěním a srážkami. Dohlednost je důležitá pro bezpečnost v dopravě, letectví a námořní plavbě.",
 		"title": "Dohled",

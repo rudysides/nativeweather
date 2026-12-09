@@ -143,5 +143,7 @@
 	"precip_total_3": "Le total prévu est de {amount}, sans indication du type.",
 	"precip_unknown": "Les prévisions incluent une condition qui ne peut pas encore être classée.",
 	"precip_thunder": "Des orages sont prévus ; consultez les prévisions horaires pour connaître leur horaire et le type de précipitations.",
-	"precip_possible": "Des précipitations éparses sont possibles, mais leur horaire et leur quantité restent incertains."
+	"precip_possible": "Des précipitations éparses sont possibles, mais leur horaire et leur quantité restent incertains.",
+	"stat_sun": "Soleil {hours} h",
+	"stat_feels": "Ressenti {temp}"
 }

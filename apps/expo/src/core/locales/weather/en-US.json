@@ -219,7 +219,6 @@
 			"9": "Strong gale"
 		}
 	},
-	"feelslike": "Feels like:",
 	"hourlyforecast": {
 		"now": "Now",
 		"title": "Hourly forecast"
@@ -448,12 +447,14 @@
 			"4": "Completely protect yourself from the sun, without any protection do not stay outside."
 		},
 		"max": {
-			"label": "Max today:"
+			"label": "Max today:",
+			"day": "Max:"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Min today:"
+			"label": "Min today:",
+			"day": "Min:"
 		},
 		"text": "Range indicates the maximum distance at which objects can be seen with the naked eye. It is affected by fog, humidity, pollution, and precipitation. Range is important for safety in transportation, aviation, and maritime navigation.",
 		"title": "Range",

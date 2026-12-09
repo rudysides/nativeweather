@@ -57,7 +57,11 @@ export const uv: MetricDefinition = {
 	wide: true,
 	squareOnPhones: true,
 	card: ({ weather, t }, dayIndex) => {
-		const dayUv = dayIndex === null ? weather.current.uv : (weather.forecast.forecastday[dayIndex]?.day.uv ?? 0);
+		const forecastDay = weather.forecast.forecastday[dayIndex ?? 0];
+		const dayUv = dayIndex === null ? weather.current.uv : (forecastDay?.day.uv ?? 0);
+		const maxUv = Math.round(
+			dayIndex === null ? (forecastDay?.day.uv ?? 0) : Math.max(0, ...(forecastDay?.hour.map((hour) => hour.uv) ?? []))
+		);
 		const index = Math.round(dayUv);
 		const level = getRangeIndex(index, metricBounds.uv);
 
@@ -72,11 +76,9 @@ export const uv: MetricDefinition = {
 							<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />
 						</View>
 					)}
-					{dayIndex === null && (
-						<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
-							{t('uv.max.label')} {Math.round(weather.forecast.forecastday[0]?.day.uv ?? 0)}
-						</Text>
-					)}
+					<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
+						{t(dayIndex === null ? 'uv.max.label' : 'uv.max.day')} {maxUv}
+					</Text>
 				</View>
 			),
 		};

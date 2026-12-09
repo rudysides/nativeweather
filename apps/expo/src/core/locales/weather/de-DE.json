@@ -219,7 +219,6 @@
 			"9": "Sturm"
 		}
 	},
-	"feelslike": "Gefühlt:",
 	"hourlyforecast": {
 		"now": "Jetzt",
 		"title": "Stundenvorhersage"
@@ -448,12 +447,14 @@
 			"4": "Umfassender Sonnenschutz ist erforderlich. Halte dich nicht ungeschützt im Freien auf."
 		},
 		"max": {
-			"label": "Heute max.:"
+			"label": "Heute max.:",
+			"day": "Max.:"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Heute min.:"
+			"label": "Heute min.:",
+			"day": "Min.:"
 		},
 		"text": "Die Sichtweite beschreibt die größte Entfernung, aus der Objekte mit bloßem Auge erkennbar sind. Sie wird durch Nebel, Luftfeuchtigkeit, Luftverschmutzung und Niederschlag beeinflusst. Gute Sicht ist für die Sicherheit im Straßenverkehr, in der Luftfahrt und auf See wichtig.",
 		"title": "Sichtweite",

@@ -28,7 +28,6 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 	const mainTemperature = isCurrent
 		? temperature(weather.current.tempC, weather.current.tempF)
 		: day && temperature(day.maxTempC, day.maxTempF);
-	const feelsLike = temperature(weather.current.feelsLikeC, weather.current.feelsLikeF);
 	const condition = t(getConditionLabelKey(code, isDay));
 
 	return (
@@ -71,11 +70,6 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 								</Text>
 							</View>
 						</View>
-					)}
-					{isCurrent && (
-						<Text type="body" className="text-white" style={textOutline}>
-							{t('feelslike')} {feelsLike}
-						</Text>
 					)}
 				</View>
 			</View>

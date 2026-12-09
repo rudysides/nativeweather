@@ -13,7 +13,7 @@ export { getDirection } from './mappings/windDirection';
 export { getConditionLabelKey } from './mappings/conditionLabel';
 export { formatHourLabel, getNext24Hours } from './hourlyForecast';
 export type { ForecastHour } from './hourlyForecast';
-export { getSmartSummary } from './smartSummary';
+export { getSmartSummary, getSummaryStats } from './smartSummary';
 export { formatDayTitle, formatWeekday } from './formatting/formatDate';
 export { getChartScale } from './chartScale';
 export type { ChartScaleOptions } from './chartScale';

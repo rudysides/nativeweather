@@ -219,7 +219,6 @@
 			"9": "Fort coup de vent"
 		}
 	},
-	"feelslike": "Ressenti :",
 	"hourlyforecast": {
 		"now": "Maint.",
 		"title": "Prévisions horaires"
@@ -448,12 +447,14 @@
 			"4": "Une protection solaire complète est nécessaire. Ne restez pas dehors sans protection."
 		},
 		"max": {
-			"label": "Max aujourd'hui :"
+			"label": "Max aujourd'hui :",
+			"day": "Max :"
 		}
 	},
 	"range": {
 		"min": {
-			"label": "Min aujourd'hui :"
+			"label": "Min aujourd'hui :",
+			"day": "Min :"
 		},
 		"text": "La visibilité indique la distance maximale à laquelle les objets peuvent être distingués à l’œil nu. Elle est influencée par le brouillard, l’humidité, la pollution et les précipitations. Elle est importante pour la sécurité routière, aérienne et maritime.",
 		"title": "Visibilité",

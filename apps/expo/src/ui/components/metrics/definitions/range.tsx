@@ -38,12 +38,13 @@ export const range: MetricDefinition = {
 		const level = getRangeIndex(distance, bounds);
 		const unit = isMetric ? 'km' : 'mi';
 		const nowEpoch = Date.now() / 1000 - 3600;
-		const todayMin = Math.round(
+		const hours = day
+			? (weather.forecast.forecastday[dayIndex ?? 0]?.hour ?? [])
+			: (weather.forecast.forecastday[0]?.hour ?? []).filter((hour) => hour.timeEpoch > nowEpoch);
+		const minimum = Math.round(
 			Math.min(
-				isMetric ? weather.current.rangeKm : weather.current.rangeMiles,
-				...(weather.forecast.forecastday[0]?.hour ?? [])
-					.filter((hour) => hour.timeEpoch > nowEpoch)
-					.map((hour) => (isMetric ? hour.rangeKm : hour.rangeMiles))
+				...(day ? [] : [isMetric ? weather.current.rangeKm : weather.current.rangeMiles]),
+				...hours.map((hour) => (isMetric ? hour.rangeKm : hour.rangeMiles))
 			)
 		);
 
@@ -51,9 +52,9 @@ export const range: MetricDefinition = {
 			value: `${distance}${unit}`,
 			description: t(`description.range.${level}`),
 			descriptionClassName: 'text-metric-range',
-			extra: dayIndex === null && (
+			extra: Number.isFinite(minimum) && (
 				<Text type="body" numberOfLines={1}>
-					{t('range.min.label')} {`${todayMin}${unit}`}
+					{t(day ? 'range.min.day' : 'range.min.label')} {`${minimum}${unit}`}
 				</Text>
 			),
 		};

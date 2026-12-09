@@ -143,5 +143,7 @@
 	"precip_total_3": "Die Vorhersage nennt {amount} Niederschlag, aber keine Niederschlagsart.",
 	"precip_unknown": "Die Vorhersage enthält eine Bedingung, die noch nicht eingeordnet werden kann.",
 	"precip_thunder": "Gewitter sind vorhergesagt; Zeitpunkt und Niederschlagsart stehen in der Stundenprognose.",
-	"precip_possible": "Vereinzelte Niederschläge sind möglich, Zeitpunkt und Menge sind unsicher."
+	"precip_possible": "Vereinzelte Niederschläge sind möglich, Zeitpunkt und Menge sind unsicher.",
+	"stat_sun": "Sonne {hours} Std.",
+	"stat_feels": "Gefühlt {temp}"
 }
