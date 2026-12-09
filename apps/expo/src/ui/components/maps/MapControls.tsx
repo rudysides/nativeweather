@@ -3,8 +3,9 @@ import { useTranslate } from '@tolgee/react';
 import { CloudOff, Copyright, Info, Locate, Minus, Plus, X } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking, Pressable as NativePressable, View } from 'react-native';
 import { withUniwind } from 'uniwind';
+import { CardHeader } from '../common/CardHeader';
 import { Pressable } from '../common/Pressable';
 import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
@@ -87,13 +88,15 @@ const LegendPanel = ({ layer, onClose }: LegendPanelProps) => {
 	return (
 		<View className="absolute right-4 bottom-4 max-md:left-4">
 			<RoundView className="w-full p-4 md:w-96">
-				<View className="w-full flex-row items-center justify-between">
-					<Text type="body" className="font-semibold">
-						{t('maps.legend.title')}
-					</Text>
-					<MapButton label="Close" onPress={onClose}>
-						<CloseIcon colorClassName="accent-label" size={22} />
-					</MapButton>
+				<View className="min-w-0 flex-row items-center justify-between">
+					<CardHeader header={t('maps.legend.title')} className="flex-1" />
+					<NativePressable
+						onPress={onClose}
+						accessibilityLabel="Close"
+						className="shrink-0 cursor-pointer web:hover:opacity-60"
+					>
+						<CloseIcon colorClassName="accent-label" size={20} />
+					</NativePressable>
 				</View>
 				<MapsLegend layer={layer} />
 			</RoundView>

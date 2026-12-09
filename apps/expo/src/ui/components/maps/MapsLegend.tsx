@@ -80,7 +80,7 @@ const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: Gradie
 		<View className="w-full">
 			<View className="relative mt-2 h-14 w-full overflow-hidden rounded-2xl">
 				<View style={{ flex: 1, backgroundImage: `linear-gradient(90deg, ${gradientStops})` }}>
-					<View className="mr-6 ml-1 flex-1 md:mr-7">
+					<View className="mr-6 ml-1 flex-1 justify-center md:mr-7">
 						{labelStops.map((stop) => (
 							<LegendLabel key={stop.value} label={formatLabel(stop.value)} left={location(stop.value)} />
 						))}
