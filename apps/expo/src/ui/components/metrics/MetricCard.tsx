@@ -49,28 +49,6 @@ export const metricCellClassName = (
 	return clsx('grow p-2', cell, hiddenOnPhones && 'hidden sm:flex');
 };
 
-interface MetricCardBodyProps {
-	content: MetricCardContent;
-}
-
-const MetricCardBody = ({ content }: MetricCardBodyProps) => {
-	return (
-		<View className="min-w-0">
-			{content.description && (
-				<Text
-					type="body"
-					className={clsx('font-medium', content.descriptionClassName)}
-					style={content.descriptionColor ? { color: content.descriptionColor } : undefined}
-					numberOfLines={1}
-				>
-					{content.description}
-				</Text>
-			)}
-			{content.extra}
-		</View>
-	);
-};
-
 interface MetricCardProps {
 	definition: MetricDefinition;
 	title: string;
@@ -93,16 +71,35 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 					layout === 'row' && wide && !squareOnPhones && 'gap-6 sm:gap-0'
 				)}
 			>
-				<CardHeader icon={<Icon />} header={title} />
-				{squareContent || <MetricCardBody content={content} />}
-				<Text type="data" className="w-full text-right" numberOfLines={1}>
-					{number}
-					{unit && (
-						<Text type="body" className="font-normal">
-							{unit}
-						</Text>
+				<View className={clsx('min-w-0 gap-3', content.aside && 'grow pb-3')}>
+					<CardHeader icon={<Icon />} header={title} />
+					{!squareContent && (
+						<View className={clsx('flex-row items-center justify-between gap-3', content.aside && 'grow')}>
+							<View className="min-w-0 flex-1">
+								<Text type="data" numberOfLines={1}>
+									{number}
+									{unit && (
+										<Text type="body" className="font-normal">
+											{unit}
+										</Text>
+									)}
+								</Text>
+								{content.description && (
+									<Text
+										type="body"
+										className={clsx('font-medium', content.descriptionClassName)}
+										style={content.descriptionColor ? { color: content.descriptionColor } : undefined}
+										numberOfLines={1}
+									>
+										{content.description}
+									</Text>
+								)}
+							</View>
+							{content.aside}
+						</View>
 					)}
-				</Text>
+				</View>
+				{squareContent || content.extra}
 			</Pressable>
 		</View>
 	);

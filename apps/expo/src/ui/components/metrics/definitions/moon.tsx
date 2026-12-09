@@ -23,24 +23,11 @@ interface MoonSummaryProps {
 	context: MetricContext;
 }
 
-const MoonCardExtra = ({ astro, context }: MoonSummaryProps) => {
-	const { moonPhase, moonIllumination } = astro;
-	const moonTimes = getMoonTimes(astro, context);
-
-	return (
-		<View className="flex-row items-center gap-4">
-			{isMoonPhase(moonPhase) && <MoonPhase phase={moonPhase} size={64} />}
-			<View className="min-w-0 flex-1">
-				<Text type="body" numberOfLines={1}>
-					{context.t('moon.illumination')} {moonIllumination}%
-				</Text>
-				<Text type="body" numberOfLines={1}>
-					{moonTimes}
-				</Text>
-			</View>
-		</View>
-	);
-};
+const MoonCardExtra = ({ astro, context }: MoonSummaryProps) => (
+	<Text type="body" numberOfLines={1}>
+		{getMoonTimes(astro, context)}
+	</Text>
+);
 
 const MoonNow = ({ astro, context }: MoonSummaryProps) => {
 	const { t } = context;
@@ -94,10 +81,16 @@ export const moon: MetricDefinition = {
 		const astro = weather.forecast.forecastday[0].astro;
 
 		return {
-			value: t(`moon.phase.${phaseKey(astro.moonPhase)}`),
+			value: `${astro.moonIllumination}%`,
+			description: t(`moon.phase.${phaseKey(astro.moonPhase)}`),
+			descriptionClassName: 'text-metric-moon',
+			aside: isMoonPhase(astro.moonPhase) && <MoonPhase phase={astro.moonPhase} size={72} />,
 			squareContent: isMoonPhase(astro.moonPhase) && (
-				<View className="items-center">
+				<View className="items-center gap-2">
 					<MoonPhase phase={astro.moonPhase} size={64} />
+					<Text type="body" numberOfLines={1}>
+						{t(`moon.phase.${phaseKey(astro.moonPhase)}`)}
+					</Text>
 				</View>
 			),
 			extra: <MoonCardExtra astro={astro} context={context} />,
