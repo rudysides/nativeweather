@@ -37,7 +37,6 @@ interface SettingTile {
 interface SettingOption {
 	storageKey: StorageStringKey;
 	titleKey: string;
-	pageTitleKey?: string;
 	tile: SettingTile;
 	valueTileClassName: string;
 	values: SettingValue[];
@@ -109,7 +108,6 @@ const settingOptions: Record<SettingOptionKey, SettingOption> = {
 	aqi: {
 		storageKey: 'currentAQI',
 		titleKey: 'airquality.title',
-		pageTitleKey: 'airquality.titlefull',
 		tile: { icon: <AirQualitySettingsIcon />, className: blue },
 		valueTileClassName: flagTile,
 		values: [

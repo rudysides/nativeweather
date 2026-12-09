@@ -11,7 +11,6 @@
 		"pm10": "Particolato PM10",
 		"pm25": "Polveri sottili PM2,5",
 		"title": "Qualità dell’aria",
-		"titlefull": "Indice di qualità dell’aria",
 		"titleshort": "Qualità dell’aria"
 	},
 	"datasource": {

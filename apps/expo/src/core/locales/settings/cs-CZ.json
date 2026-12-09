@@ -11,7 +11,6 @@
 		"pm10": "Jemné částice < 10 µm",
 		"pm25": "Jemné částice < 2,5 µm",
 		"title": "Kvalita ovzduší",
-		"titlefull": "Index kvality ovzduší",
 		"titleshort": "IKO"
 	},
 	"datasource": {

@@ -10,8 +10,8 @@ export default function SettingOptionModal() {
 
 	if (!isSettingOptionKey(option)) return <Redirect href="/" />;
 
-	const { titleKey, pageTitleKey } = getSettingOption(option);
-	const header = t(pageTitleKey ?? titleKey);
+	const { titleKey } = getSettingOption(option);
+	const header = t(titleKey);
 
 	return (
 		<ModalScreen size="narrow" header={header} stacked={stacked} onBack={onBack} onClose={onClose}>

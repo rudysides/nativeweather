@@ -8,8 +8,8 @@ export default function SettingOptionScreen() {
 
 	if (!isSettingOptionKey(option)) return <Redirect href="/settings" />;
 
-	const { titleKey, pageTitleKey } = getSettingOption(option);
-	const title = t(pageTitleKey ?? titleKey);
+	const { titleKey } = getSettingOption(option);
+	const title = t(titleKey);
 
 	return (
 		<>
