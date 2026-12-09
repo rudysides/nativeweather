@@ -20,7 +20,7 @@ const OptionRow = ({ option, onPress, border }: OptionRowProps) => {
 	const { storageKey, titleKey, tile, values } = getSettingOption(option);
 	const [current] = useStorageString(storageKey);
 	const selected = values.find((item) => item.value === current);
-	const value = selected && optionLabel(t, selected);
+	const value = selected && (selected.shortName ?? optionLabel(t, selected));
 
 	return (
 		<SettingsRow

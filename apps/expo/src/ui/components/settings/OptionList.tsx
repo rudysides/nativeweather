@@ -20,7 +20,7 @@ export const OptionList = ({ option }: OptionListProps) => {
 				<SettingsRow
 					key={item.value}
 					icon={item.icon}
-					tileClassName={valueTileClassName}
+					tileClassName={item.tileClassName ?? valueTileClassName}
 					title={optionLabel(t, item) + (item.hint ?? '')}
 					selected={current === item.value}
 					border={index < values.length - 1}

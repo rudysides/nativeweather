@@ -127,6 +127,9 @@
 		"severity.unknown": "Inconnue"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "Dans 3 h :"
+		},
 		"percentage": {
 			"text": "En météorologie, la nébulosité correspond à la part du ciel couverte par les nuages. Les professionnels utilisent les octas, mais des pourcentages ou des descriptions sont souvent employés pour faciliter la lecture.",
 			"title": "Couverture nuageuse en pourcentage",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Cycle lunaire",
 		"description": "La Lune suit un cycle régulier de huit phases qui dure environ 29,5 jours. Ces phases apparaissent au fil de son orbite autour de la Terre, lorsque l’angle d’éclairage par le Soleil change. Chaque phase correspond à une portion différente de la surface éclairée visible depuis la Terre. Les phases de la Lune influencent les marées.",
+		"fullin": "{count, plural, =0 {Pleine lune aujourd’hui} one {Pleine lune dans : # jour} other {Pleine lune dans : # jours}}",
 		"illumination": "Illumination :",
 		"moonrise": "Lever de lune :",
 		"moonset": "Coucher de lune :",
@@ -442,9 +446,15 @@
 			"2": "Portez un chapeau et des lunettes de soleil. Utilisez une crème solaire SPF 30 ou plus, évitez le soleil à la mi-journée et restez à l’ombre. Une peau non protégée peut brûler en 15 à 20 minutes.",
 			"3": "Portez un chapeau, des lunettes de soleil et des vêtements protecteurs. Utilisez une crème solaire SPF 50 ou plus et limitez les sorties à la mi-journée. Une peau non protégée peut brûler en moins de 15 minutes.",
 			"4": "Une protection solaire complète est nécessaire. Ne restez pas dehors sans protection."
+		},
+		"max": {
+			"label": "Max aujourd'hui :"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Min aujourd'hui :"
+		},
 		"text": "La visibilité indique la distance maximale à laquelle les objets peuvent être distingués à l’œil nu. Elle est influencée par le brouillard, l’humidité, la pollution et les précipitations. Elle est importante pour la sécurité routière, aérienne et maritime.",
 		"title": "Visibilité",
 		"values": "Échelle de visibilité"

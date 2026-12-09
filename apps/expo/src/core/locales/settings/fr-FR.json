@@ -4,8 +4,12 @@
 		"title": "À propos"
 	},
 	"airquality": {
-		"american": "Américain",
-		"european": "Européen",
+		"american": "Indice américain",
+		"european": "Indice européen",
+		"no2": "Dioxyde d’azote",
+		"ozone": "Ozone",
+		"pm10": "Particules PM10",
+		"pm25": "Particules fines PM2,5",
 		"title": "Qualité de l’air",
 		"titlefull": "Indice de qualité de l’air",
 		"titleshort": "Qualité de l’air"

@@ -127,6 +127,9 @@
 		"severity.unknown": "Unbekannt"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "In 3 Std.:"
+		},
 		"percentage": {
 			"text": "In der Meteorologie gibt der Bewölkungsgrad an, welcher Anteil des Himmels von Wolken bedeckt ist. Fachleute verwenden dafür Achtel. Zur leichteren Einordnung werden häufig Prozentwerte oder beschreibende Begriffe genutzt.",
 			"title": "Bewölkungsgrad",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Mondzyklus",
 		"description": "Der Mond durchläuft einen regelmäßigen Zyklus aus acht Phasen, der etwa 29,5 Tage dauert. Die Phasen entstehen, während der Mond die Erde umkreist und sich der Winkel seiner Beleuchtung durch die Sonne verändert. Je nach Phase sehen wir von der Erde aus unterschiedlich große Teile der beleuchteten Mondoberfläche. Die Mondphasen beeinflussen die Gezeiten.",
+		"fullin": "{count, plural, =0 {Heute Vollmond} one {Vollmond in: # Tag} other {Vollmond in: # Tagen}}",
 		"illumination": "Beleuchtung:",
 		"moonrise": "Mondaufgang:",
 		"moonset": "Monduntergang:",
@@ -442,9 +446,15 @@
 			"2": "Trage eine Kopfbedeckung und eine Sonnenbrille. Verwende Sonnencreme mit LSF 30 oder höher und halte dich mittags im Schatten auf. Ungeschützte Haut kann innerhalb von 15 bis 20 Minuten einen Sonnenbrand bekommen.",
 			"3": "Trage eine Kopfbedeckung, eine Sonnenbrille und schützende Kleidung. Verwende Sonnencreme mit LSF 50 oder höher und beschränke Aufenthalte im Freien um die Mittagszeit. Ungeschützte Haut kann in weniger als 15 Minuten einen Sonnenbrand bekommen.",
 			"4": "Umfassender Sonnenschutz ist erforderlich. Halte dich nicht ungeschützt im Freien auf."
+		},
+		"max": {
+			"label": "Heute max.:"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Heute min.:"
+		},
 		"text": "Die Sichtweite beschreibt die größte Entfernung, aus der Objekte mit bloßem Auge erkennbar sind. Sie wird durch Nebel, Luftfeuchtigkeit, Luftverschmutzung und Niederschlag beeinflusst. Gute Sicht ist für die Sicherheit im Straßenverkehr, in der Luftfahrt und auf See wichtig.",
 		"title": "Sichtweite",
 		"values": "Skalenwerte"

@@ -4,8 +4,12 @@
 		"title": "关于"
 	},
 	"airquality": {
-		"american": "美国标准",
-		"european": "欧洲标准",
+		"american": "美国指数",
+		"european": "欧洲指数",
+		"no2": "二氧化氮",
+		"ozone": "臭氧",
+		"pm10": "颗粒物 PM10",
+		"pm25": "细颗粒物 PM2.5",
 		"title": "空气质量",
 		"titlefull": "空气质量指数",
 		"titleshort": "空气质量"

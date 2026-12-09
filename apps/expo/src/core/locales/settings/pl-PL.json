@@ -4,8 +4,12 @@
 		"title": "O aplikacji"
 	},
 	"airquality": {
-		"american": "Amerykański",
-		"european": "Europejski",
+		"american": "Amerykański indeks",
+		"european": "Europejski indeks",
+		"no2": "Dwutlenek azotu",
+		"ozone": "Ozon",
+		"pm10": "Pył zawieszony PM10",
+		"pm25": "Pył drobny PM2,5",
 		"title": "Jakość powietrza",
 		"titlefull": "Indeks jakości powietrza",
 		"titleshort": "Jakość powietrza"

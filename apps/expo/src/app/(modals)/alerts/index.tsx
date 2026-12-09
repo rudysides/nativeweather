@@ -10,13 +10,13 @@ const openAlert = (alert: WeatherAlert) =>
 
 export default function AlertsModal() {
 	const { t } = useTranslate('weather');
-	const { alerts } = useAlerts();
+	const { alerts, mostSevere } = useAlerts();
 	const { onClose } = useStackedModal();
 
 	if (!alerts.length) return <Redirect href="/" />;
 
 	return (
-		<ModalScreen header={t('alerts.modaltitle')} icon={<AlertCircleIcon />} onClose={onClose}>
+		<ModalScreen header={t('alerts.modaltitle')} icon={<AlertCircleIcon severity={mostSevere?.severity} />} onClose={onClose}>
 			<AlertList alerts={alerts} onOpen={openAlert} />
 		</ModalScreen>
 	);

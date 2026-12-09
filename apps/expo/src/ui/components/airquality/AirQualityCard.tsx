@@ -9,9 +9,9 @@ import { Text } from '../common/Text';
 import { AirQualityIcon } from '../icons/main/AirQualityIcon';
 import { levelTextClass } from '../../utils/mappings/levelClasses';
 import { ScaleBar } from '../weather/ScaleBar';
-import { pollutants } from './pollutants';
+import { isPollutant, pollutants } from './pollutants';
 
-const scaleMax = { euaqi: 100, usaqi: 300 };
+const scaleTypes = { euaqi: 'eu-aqi', usaqi: 'us-aqi' } as const;
 
 interface AirQualityCardProps {
 	onPress: () => void;
@@ -24,20 +24,26 @@ export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 
 	if (!current) return <Skeleton className="h-32" />;
 
-	const index = currentAQI === 'EU' ? 'euaqi' : 'usaqi';
-	const { label, levelKey, value: getValue } = pollutants[index];
+	const index = isPollutant(currentAQI) ? currentAQI : currentAQI === 'EU' ? 'euaqi' : 'usaqi';
+	const { itemKey, label, levelKey, units, value: getValue } = pollutants[index];
 	const value = getValue(current);
-	const band = getRangeIndex(value, getAirQualityScale(index).bounds);
-	const scaleType = index === 'euaqi' ? 'eu-aqi' : 'us-aqi';
-	const position = value / scaleMax[index];
+	const { bounds } = getAirQualityScale(index);
+	const band = getRangeIndex(value, bounds);
+	const scaleType = index === 'euaqi' || index === 'usaqi' ? scaleTypes[index] : index;
+	const position = value / (bounds.at(-1) ?? 1);
 
 	return (
 		<Pressable onPress={onPress} className="w-full grow justify-between rounded-3xl border border-hairline p-4">
-			<View className="gap-3">
+			<View className="gap-2">
 				<CardHeader icon={<AirQualityIcon />} header={t('airquality.title')} />
 				<View>
 					<Text type="data" numberOfLines={1}>
 						{value}
+						{units && (
+							<Text type="body" className="font-normal">
+								{units}
+							</Text>
+						)}
 					</Text>
 					<Text
 						type="body"
@@ -48,10 +54,12 @@ export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 					</Text>
 				</View>
 			</View>
-			<View className="grow pt-3">
-				<ScaleBar type={scaleType} label={t('airquality.title')} position={position} />
-				<Text type="body" className="mt-3">
-					{label}
+			<View className="grow justify-end pt-2">
+				<View className="my-2 grow md:my-0">
+					<ScaleBar type={scaleType} label={t('airquality.title')} position={position} />
+				</View>
+				<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
+					{index === 'o3' ? t(`airquality.item.${itemKey}`) : label}
 				</Text>
 			</View>
 		</Pressable>

@@ -4,8 +4,12 @@
 		"title": "Über die App"
 	},
 	"airquality": {
-		"american": "Amerikanisch",
-		"european": "Europäisch",
+		"american": "Amerikanischer Index",
+		"european": "Europäischer Index",
+		"no2": "Stickstoffdioxid",
+		"ozone": "Ozon",
+		"pm10": "Feinstaub PM10",
+		"pm25": "Feinstaub PM2,5",
 		"title": "Luftqualität",
 		"titlefull": "Luftqualitätsindex",
 		"titleshort": "AQI"

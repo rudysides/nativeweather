@@ -1,4 +1,5 @@
 import { getRangeIndex, metricBounds } from '@/core';
+import { Text } from '../../common/Text';
 import { RangeIcon } from '../../icons/main/RangeIcon';
 import { MetricModal } from '../MetricModal';
 import type { MetricDefinition } from '../types';
@@ -36,11 +37,25 @@ export const range: MetricDefinition = {
 		const bounds = isMetric ? metricBounds.rangeKm : metricBounds.rangeMiles;
 		const level = getRangeIndex(distance, bounds);
 		const unit = isMetric ? 'km' : 'mi';
+		const nowEpoch = Date.now() / 1000 - 3600;
+		const todayMin = Math.round(
+			Math.min(
+				isMetric ? weather.current.rangeKm : weather.current.rangeMiles,
+				...(weather.forecast.forecastday[0]?.hour ?? [])
+					.filter((hour) => hour.timeEpoch > nowEpoch)
+					.map((hour) => (isMetric ? hour.rangeKm : hour.rangeMiles))
+			)
+		);
 
 		return {
 			value: `${distance}${unit}`,
 			description: t(`description.range.${level}`),
 			descriptionClassName: 'text-metric-range',
+			extra: dayIndex === null && (
+				<Text type="body" numberOfLines={1}>
+					{t('range.min.label')} {`${todayMin}${unit}`}
+				</Text>
+			),
 		};
 	},
 	Modal: RangeModal,

@@ -76,6 +76,7 @@ export interface NormalizedData {
 				pressureInHg: number;
 				rangeKm: number;
 				rangeMiles: number;
+				cloudCover: number;
 				windKph: number;
 				windMph: number;
 				condition: {

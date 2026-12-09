@@ -127,6 +127,9 @@
 		"severity.unknown": "Sconosciuta"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "Tra 3 h:"
+		},
 		"percentage": {
 			"text": "In meteorologia, la copertura nuvolosa indica la parte del cielo coperta dalle nuvole. I professionisti usano gli ottavi, ma spesso si ricorre a percentuali o descrizioni per facilitarne la lettura.",
 			"title": "Copertura nuvolosa in percentuale",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Ciclo lunare",
 		"description": "La Luna segue un ciclo regolare di otto fasi che dura circa 29,5 giorni. Le fasi cambiano mentre la Luna orbita intorno alla Terra e varia l’angolo con cui viene illuminata dal Sole. Ogni fase corrisponde a una diversa porzione della superficie illuminata visibile dalla Terra. Le fasi lunari influenzano le maree.",
+		"fullin": "{count, plural, =0 {Luna piena oggi} one {Luna piena tra: # giorno} other {Luna piena tra: # giorni}}",
 		"illumination": "Illuminazione:",
 		"moonrise": "Sorgere della Luna:",
 		"moonset": "Tramonto della Luna:",
@@ -442,9 +446,15 @@
 			"2": "Indossa un cappello e occhiali da sole. Usa una crema solare con SPF 30 o superiore e resta all’ombra nelle ore centrali della giornata. La pelle non protetta può scottarsi in 15–20 minuti.",
 			"3": "Indossa un cappello, occhiali da sole e abiti protettivi. Usa una crema solare con SPF 50 o superiore e limita il tempo all’aperto nelle ore centrali della giornata. La pelle non protetta può scottarsi in meno di 15 minuti.",
 			"4": "È necessaria una protezione solare completa. Non restare all’aperto senza protezione."
+		},
+		"max": {
+			"label": "Max oggi:"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Min oggi:"
+		},
 		"text": "La visibilità indica la distanza massima alla quale gli oggetti possono essere distinti a occhio nudo. È influenzata da nebbia, umidità, inquinamento e precipitazioni. È importante per la sicurezza stradale, aerea e marittima.",
 		"title": "Visibilità",
 		"values": "Scala della visibilità"

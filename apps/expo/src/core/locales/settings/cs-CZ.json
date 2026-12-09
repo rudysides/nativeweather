@@ -4,8 +4,12 @@
 		"title": "O aplikaci"
 	},
 	"airquality": {
-		"american": "Americký",
-		"european": "Evropský",
+		"american": "Americký index",
+		"european": "Evropský index",
+		"no2": "Oxid dusičitý",
+		"ozone": "Ozon",
+		"pm10": "Jemné částice < 10 µm",
+		"pm25": "Jemné částice < 2,5 µm",
 		"title": "Kvalita ovzduší",
 		"titlefull": "Index kvality ovzduší",
 		"titleshort": "IKO"

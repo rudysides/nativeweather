@@ -1,6 +1,7 @@
 import { getRangeIndex, metricBounds } from '@/core';
 import { View } from 'react-native';
 import { UVIcon } from '../../icons/main/MetricIcons';
+import { Text } from '../../common/Text';
 import { ScaleBar } from '../../weather/ScaleBar';
 import { WeatherChart } from '../../weather/WeatherChart';
 import { MetricModal } from '../MetricModal';
@@ -64,9 +65,18 @@ export const uv: MetricDefinition = {
 			value: String(index),
 			description: t(`description.uv.${level}`),
 			descriptionClassName: uvLevels[level]?.className,
-			extra: index > 0 && (
-				<View className="grow pt-3">
-					<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />
+			extra: (
+				<View className="grow justify-end pt-2">
+					{index > 0 && (
+						<View className="grow">
+							<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />
+						</View>
+					)}
+					{dayIndex === null && (
+						<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
+							{t('uv.max.label')} {Math.round(weather.forecast.forecastday[0]?.day.uv ?? 0)}
+						</Text>
+					)}
 				</View>
 			),
 		};

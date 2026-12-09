@@ -127,6 +127,9 @@
 		"severity.unknown": "Unknown"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "In 3 h:"
+		},
 		"percentage": {
 			"text": "In meteorology, cloud cover is measured by the percentage of the sky that is covered by clouds. Professional meteorologists use octas, but percentages or verbal descriptions are often used for easier reference.",
 			"title": "Percentage of cloud cover",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Moon cycle",
 		"description": "The moon goes through a regular cycle of eight phases, which lasts approximately 29.5 days. The phases occur as the moon orbits the Earth and the angle at which it is illuminated by the sun changes. Each phase represents a different amount of the moon's illuminated surface that we see from Earth. The phases of the moon affect the tides.",
+		"fullin": "{count, plural, =0 {Full moon today} one {Full in: # day} other {Full in: # days}}",
 		"illumination": "Illumination:",
 		"moonrise": "Moonrise:",
 		"moonset": "Moonset:",
@@ -442,9 +446,15 @@
 			"2": "Wear a hat and sunglasses. Protect yourself with SPF 30+ sunscreen, avoid the sun at midday and stay in shadows. You can burn yourself in 15 to 20 minutes.",
 			"3": "Wear a hat, sunglasses, and other protective gear. Protect yourself with SPF 50+ sunscreen and limit your time outdoors during midday. You will burn yourself in less then 15 minutes.",
 			"4": "Completely protect yourself from the sun, without any protection do not stay outside."
+		},
+		"max": {
+			"label": "Max today:"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Min today:"
+		},
 		"text": "Range indicates the maximum distance at which objects can be seen with the naked eye. It is affected by fog, humidity, pollution, and precipitation. Range is important for safety in transportation, aviation, and maritime navigation.",
 		"title": "Range",
 		"values": "Range scale"

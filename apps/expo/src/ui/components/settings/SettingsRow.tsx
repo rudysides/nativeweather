@@ -41,8 +41,8 @@ const Trailing = ({ toggle, selected, value }: TrailingProps) => {
 	if (value === undefined) return chevron;
 
 	return (
-		<View className="flex-row items-center gap-1">
-			<Text type="body" className="opacity-70">
+		<View className="min-w-0 shrink flex-row items-center gap-1">
+			<Text type="body" className="shrink opacity-70" numberOfLines={1}>
 				{value}
 			</Text>
 			{chevron}
@@ -73,10 +73,10 @@ export const SettingsRow = ({
 }: SettingsRowProps) => {
 	const row = (
 		<View
-			className={clsx('w-full flex-row items-center justify-between pb-4', border && 'border-b border-separator')}
+			className={clsx('w-full flex-row items-center justify-between gap-3 pb-4', border && 'border-b border-separator')}
 			style={border ? { borderBottomWidth: StyleSheet.hairlineWidth } : undefined}
 		>
-			<View className="flex-row items-center gap-3">
+			<View className="shrink-0 flex-row items-center gap-3">
 				<View className={clsx('rounded-xl p-2', tileClassName)}>{icon}</View>
 				<Text type="body" className="font-semibold">
 					{title}

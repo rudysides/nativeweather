@@ -78,6 +78,7 @@ export const mapWeatherApi = (data: WeatherAPIResponse) => {
 					pressureInHg: hour.pressure_in,
 					rangeKm: hour.vis_km,
 					rangeMiles: hour.vis_miles,
+					cloudCover: hour.cloud,
 					windKph: hour.wind_kph,
 					windMph: hour.wind_mph,
 					condition: mapCondition(hour.condition),

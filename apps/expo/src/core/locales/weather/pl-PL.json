@@ -127,6 +127,9 @@
 		"severity.unknown": "Nieznany"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "Za 3 godz.:"
+		},
 		"percentage": {
 			"text": "W meteorologii zachmurzenie oznacza część nieba pokrytą chmurami. W obserwacjach profesjonalnych używa się oktantów, ale dla ułatwienia często stosuje się procenty lub opisy słowne.",
 			"title": "Zachmurzenie w procentach",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Cykl Księżyca",
 		"description": "Księżyc przechodzi regularny cykl ośmiu faz, który trwa około 29,5 dnia. Fazy zmieniają się, gdy Księżyc obiega Ziemię i zmienia się kąt oświetlenia przez Słońce. W każdej fazie widzimy inną część oświetlonej powierzchni Księżyca. Fazy Księżyca wpływają na pływy.",
+		"fullin": "{count, plural, =0 {Pełnia dziś} one {Pełnia za: # dzień} few {Pełnia za: # dni} many {Pełnia za: # dni} other {Pełnia za: # dni}}",
 		"illumination": "Oświetlenie:",
 		"moonrise": "Wschód Księżyca:",
 		"moonset": "Zachód Księżyca:",
@@ -442,9 +446,15 @@
 			"2": "Noś nakrycie głowy i okulary przeciwsłoneczne. Używaj kremu z filtrem SPF 30 lub wyższym i w południe przebywaj w cieniu. Niechroniona skóra może ulec poparzeniu w ciągu 15–20 minut.",
 			"3": "Noś nakrycie głowy, okulary przeciwsłoneczne i odzież ochronną. Używaj kremu z filtrem SPF 50 lub wyższym i ogranicz pobyt na zewnątrz w południe. Niechroniona skóra może ulec poparzeniu w mniej niż 15 minut.",
 			"4": "Potrzebna jest pełna ochrona przed słońcem. Nie przebywaj na zewnątrz bez zabezpieczenia."
+		},
+		"max": {
+			"label": "Dziś maks.:"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Dziś min.:"
+		},
 		"text": "Widoczność określa maksymalną odległość, z której można rozpoznać obiekty gołym okiem. Wpływają na nią mgła, wilgotność, zanieczyszczenie i opady. Jest ważna dla bezpieczeństwa ruchu drogowego, lotnictwa i żeglugi.",
 		"title": "Widoczność",
 		"values": "Skala widoczności"

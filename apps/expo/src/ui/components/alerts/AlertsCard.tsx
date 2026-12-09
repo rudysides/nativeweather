@@ -15,7 +15,7 @@ export const AlertsCard = ({ onPress }: AlertsCardProps) => {
 
 	if (!mostSevere) return null;
 
-	const icon = <AlertCircleIcon />;
+	const icon = <AlertCircleIcon severity={mostSevere.severity} />;
 	const header = t('alerts.count', { count: alerts.length });
 
 	return (

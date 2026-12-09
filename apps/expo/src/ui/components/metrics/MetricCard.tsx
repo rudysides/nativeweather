@@ -21,6 +21,8 @@ const cells = {
 
 export const leadCellClassName = 'grow basis-[66.666%] p-2';
 
+export const halfRowClassName = clsx('md:aspect-[2/1]', browser && 'lg:aspect-[3/1]');
+
 const sixTiles = browser ? window.matchMedia('(width >= 70rem)') : undefined;
 
 const subscribe = (onChange: () => void) => {
@@ -63,7 +65,8 @@ interface MetricCardProps {
 
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
 	const { Icon, wide, squareOnPhones, wideOnPhones } = definition;
-	const squareContent = layout === 'column' && content.squareContent;
+	const squareExtra = layout === 'column' && content.squareExtra;
+	const aside = !squareExtra && content.aside;
 	const [, number = content.value, unit] = /^([\d.,:]+)(.*)$/.exec(content.value) ?? [];
 
 	return (
@@ -75,35 +78,33 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 					layout === 'row' && wide && !squareOnPhones && 'gap-6 sm:gap-0'
 				)}
 			>
-				<View className={clsx('min-w-0 gap-3', content.aside && 'grow')}>
+				<View className={clsx('min-w-0 gap-2', aside && 'grow')}>
 					<CardHeader icon={<Icon />} header={title} />
-					{!squareContent && (
-						<View className={clsx('flex-row items-center justify-between gap-3', content.aside && 'grow')}>
-							<View className="min-w-0 flex-1">
-								<Text type="data" numberOfLines={1}>
-									{number}
-									{unit && (
-										<Text type="body" className="font-normal">
-											{unit}
-										</Text>
-									)}
-								</Text>
-								{content.description && (
-									<Text
-										type="body"
-										className={clsx('font-medium', content.descriptionClassName)}
-										style={content.descriptionColor ? { color: content.descriptionColor } : undefined}
-										numberOfLines={1}
-									>
-										{content.description}
+					<View className={clsx('flex-row items-center justify-between gap-3', aside && 'grow')}>
+						<View className="min-w-0 flex-1">
+							<Text type="data" numberOfLines={1}>
+								{number}
+								{unit && (
+									<Text type="body" className="font-normal">
+										{unit}
 									</Text>
 								)}
-							</View>
-							{content.aside}
+							</Text>
+							{content.description && (
+								<Text
+									type="body"
+									className={clsx('font-medium', content.descriptionClassName)}
+									style={content.descriptionColor ? { color: content.descriptionColor } : undefined}
+									numberOfLines={1}
+								>
+									{content.description}
+								</Text>
+							)}
 						</View>
-					)}
+						{aside}
+					</View>
 				</View>
-				{squareContent || content.extra}
+				{squareExtra || content.extra}
 			</Pressable>
 		</View>
 	);

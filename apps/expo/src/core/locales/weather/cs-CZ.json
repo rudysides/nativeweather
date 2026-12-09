@@ -127,6 +127,9 @@
 		"severity.unknown": "Neznámá"
 	},
 	"cloudcover": {
+		"later": {
+			"label": "Za 3 h:"
+		},
 		"percentage": {
 			"text": "Oblačnost se v meteorologii měří podle toho, kolik procent oblohy je pokryto mraky. Profesionální meteorologové používají osminy (oktas), ale pro snadnější orientaci se často uvádějí procenta nebo slovní vyjádření.",
 			"title": "Procentuální oblačnost",
@@ -293,6 +296,7 @@
 	"moon": {
 		"cycle": "Měsíční cyklus",
 		"description": "Měsíc prochází pravidelným cyklem osmi fází, který trvá přibližně 29,5 dne. Fáze vznikají, když Měsíc obíhá kolem Země a mění se úhel, pod kterým je osvětlen Sluncem. Každá fáze představuje jiné množství osvětlené části měsíce, kterou vidíme ze Země. Fáze měsíce ovlivňují mořský příliv a odliv",
+		"fullin": "{count, plural, =0 {Úplněk dnes} one {Úplněk za: # den} few {Úplněk za: # dny} other {Úplněk za: # dní}}",
 		"illumination": "Osvětlení:",
 		"moonrise": "Východ měsíce:",
 		"moonset": "Západ měsíce:",
@@ -442,9 +446,15 @@
 			"2": "Noste klobouk a sluneční brýle. Chraňte se opalovacím krémem s ochranným faktorem SPF 30+, vyhýbejte se slunci v poledne a zůstaňte ve stínu. Můžete se spálit během 15 - 20 minut",
 			"3": "Noste klobouk, sluneční brýle a další ochranné prvky. Chraňte se opalovacím krémem s ochranným faktorem SPF 50+, omezte během poledne pobyt venku. Spálíte se za méně než 15 minut.",
 			"4": "Chraňte se před sluncem, bez ochrany nevycházejte ven."
+		},
+		"max": {
+			"label": "Dnes max:"
 		}
 	},
 	"range": {
+		"min": {
+			"label": "Dnes min:"
+		},
 		"text": "Dohlednost udává maximální vzdálenost, na kterou lze rozeznat objekty pouhým okem. Je ovlivněna mlhou, vlhkostí vzduchu, znečištěním a srážkami. Dohlednost je důležitá pro bezpečnost v dopravě, letectví a námořní plavbě.",
 		"title": "Dohled",
 		"values": "Stupnice dohlednosti"

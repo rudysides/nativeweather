@@ -1,4 +1,5 @@
-import { getRangeIndex, metricBounds } from '@/core';
+import { getNext24Hours, getRangeIndex, metricBounds } from '@/core';
+import { Text } from '../../common/Text';
 import { CloudsIcon } from '../../icons/main/MetricIcons';
 import { MetricModal } from '../MetricModal';
 import type { MetricDefinition } from '../types';
@@ -34,13 +35,20 @@ export const clouds: MetricDefinition = {
 	Icon: CloudsIcon,
 	titleKey: 'cloudcover.title',
 	wideOnPhones: true,
-	card: ({ weather: { current }, t }) => {
+	card: ({ weather, t }) => {
+		const { current } = weather;
 		const level = getRangeIndex(current.cloudCover, metricBounds.cloudCover);
+		const later = getNext24Hours(weather)[3];
 
 		return {
 			value: `${current.cloudCover}%`,
 			description: t(`description.cloudcover.${level}`),
 			descriptionClassName: 'text-metric-clouds',
+			extra: later && (
+				<Text type="body" numberOfLines={1}>
+					{t('cloudcover.later.label')} {`${later.cloudCover}%`}
+				</Text>
+			),
 		};
 	},
 	Modal: CloudsModal,

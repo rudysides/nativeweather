@@ -5,6 +5,7 @@ import { Platform, View } from 'react-native';
 import { AirQualityCard } from '../airquality/AirQualityCard';
 import { AlertsCard } from '../alerts/AlertsCard';
 import { FavoriteStar } from '../home/FavoriteStar';
+import { halfRowClassName } from '../metrics/MetricCard';
 import { MetricCards, MetricCardsSkeleton } from '../metrics/MetricCards';
 import { openMetric } from '@/navigation';
 import { Skeleton } from '../common/Skeleton';
@@ -41,7 +42,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 					<AlertsCard onPress={() => router.push('/alerts')} />
 					<SmartSummary />
 					<HourlyForecast />
-					{!threeColumns && airQuality}
+					{!threeColumns && <View className={halfRowClassName}>{airQuality}</View>}
 				</View>
 				<View className="gap-4 md:flex-1">
 					<DailyForecast onSelectDay={openDay} />

@@ -14,6 +14,7 @@ import { GermanFlag } from '../icons/settings/GermanFlag';
 import { InchesIcon } from '../icons/settings/InchesIcon';
 import { ItalianFlag } from '../icons/settings/ItalianFlag';
 import { MillimetresIcon } from '../icons/settings/MillimetresIcon';
+import { NitrogenDioxideIcon, OzoneIcon, Pm10Icon, Pm25Icon } from '../icons/settings/PollutantIcons';
 import { PolishFlag } from '../icons/settings/PolishFlag';
 import { USAFlag } from '../icons/settings/USAFlag';
 import { TileIcon } from './SettingsRow';
@@ -24,6 +25,8 @@ interface SettingValue {
 	labelKey?: string;
 	name?: string;
 	hint?: string;
+	tileClassName?: string;
+	shortName?: string;
 }
 
 interface SettingTile {
@@ -112,6 +115,16 @@ const settingOptions: Record<SettingOptionKey, SettingOption> = {
 		values: [
 			{ value: 'EU', labelKey: 'airquality.european', icon: <EUFLag /> },
 			{ value: 'US', labelKey: 'airquality.american', icon: <USAFlag /> },
+			{ value: 'pm25', labelKey: 'airquality.pm25', icon: <Pm25Icon />, shortName: 'PM2.5', tileClassName: blue },
+			{ value: 'pm10', labelKey: 'airquality.pm10', icon: <Pm10Icon />, shortName: 'PM10', tileClassName: blue },
+			{ value: 'o3', labelKey: 'airquality.ozone', icon: <OzoneIcon />, shortName: 'O3', tileClassName: blue },
+			{
+				value: 'no2',
+				labelKey: 'airquality.no2',
+				icon: <NitrogenDioxideIcon />,
+				shortName: 'NO2',
+				tileClassName: blue,
+			},
 		],
 	},
 };
