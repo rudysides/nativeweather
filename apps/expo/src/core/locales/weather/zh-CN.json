@@ -237,7 +237,7 @@
 		"title": "湿度"
 	},
 	"localtime": "当地时间",
-	"remainingtime": "还有 {hours} 小时 {minutes} 分钟",
+	"remainingtime": "还有 {hours, plural, =0 {} other {# 小时 }}{minutes} 分钟",
 	"suneventday": {
 		"today": "今天",
 		"tomorrow": "明天"
