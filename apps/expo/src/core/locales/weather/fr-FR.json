@@ -348,6 +348,7 @@
 		}
 	},
 	"pressure": {
+		"sealevel": "Niveau de la mer",
 		"barometricscale": {
 			"text": "L’échelle barométrique classe la pression atmosphérique selon sa valeur et les conditions météo typiques qui lui sont associées. Elle comprend neuf niveaux, chacun correspondant à une plage de pression et à des conditions caractéristiques.",
 			"title": "Échelle barométrique",

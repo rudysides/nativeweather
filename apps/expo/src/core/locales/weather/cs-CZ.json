@@ -348,6 +348,7 @@
 		}
 	},
 	"pressure": {
+		"sealevel": "Hladina moře",
 		"barometricscale": {
 			"text": "Barometrická škála je způsob klasifikace atmosférického tlaku podle jeho hodnot a dopadu na počasí. Škála obsahuje 9 stupňů, kde každý stupeň odpovídá určitému rozsahu tlaku a charakteristickým povětrovým podmínkám.",
 			"title": "Barometrická škála",

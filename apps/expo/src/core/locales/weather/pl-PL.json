@@ -348,6 +348,7 @@
 		}
 	},
 	"pressure": {
+		"sealevel": "Poziom morza",
 		"barometricscale": {
 			"text": "Skala ciśnienia klasyfikuje ciśnienie atmosferyczne według wartości i typowych warunków pogodowych. Obejmuje dziewięć stopni, z których każdy odpowiada określonemu zakresowi ciśnienia i charakterystycznej pogodzie.",
 			"title": "Skala ciśnienia",

@@ -1,4 +1,5 @@
 import { getRangeIndex, metricBounds } from '@/core';
+import { Text } from '../../common/Text';
 import { PressureIcon } from '../../icons/main/PressureIcon';
 import { WeatherChart } from '../../weather/WeatherChart';
 import { MetricModal } from '../MetricModal';
@@ -66,6 +67,11 @@ export const pressure: MetricDefinition = {
 			value,
 			description: t(`description.pressure.${level}`),
 			descriptionColor: barometricScale[level]?.color,
+			extra: (
+				<Text type="body" numberOfLines={1}>
+					{t('pressure.sealevel')}
+				</Text>
+			),
 		};
 	},
 	Modal: PressureModal,
