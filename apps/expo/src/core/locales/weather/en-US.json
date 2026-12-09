@@ -472,21 +472,21 @@
 		"label": {
 			"long": {
 				"E": "east",
-				"ENE": "eastnortheast",
-				"ESE": "eastsoutheast",
+				"ENE": "east-northeast",
+				"ESE": "east-southeast",
 				"N": "north",
 				"NE": "northeast",
-				"NNE": "northnortheast",
-				"NNW": "northnorthwest",
+				"NNE": "north-northeast",
+				"NNW": "north-northwest",
 				"NW": "northwest",
 				"S": "south",
 				"SE": "southeast",
-				"SSE": "southsoutheast",
-				"SSW": "southsouthwest",
+				"SSE": "south-southeast",
+				"SSW": "south-southwest",
 				"SW": "southwest",
 				"W": "west",
-				"WNW": "westnorthwest",
-				"WSW": "westsouthwest"
+				"WNW": "west-northwest",
+				"WSW": "west-southwest"
 			},
 			"short": {
 				"E": "E",

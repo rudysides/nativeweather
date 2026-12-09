@@ -472,8 +472,8 @@
 		"label": {
 			"long": {
 				"E": "východ",
-				"ENE": "východseverovýchod",
-				"ESE": "východjihovýchod",
+				"ENE": "východoseverovýchod",
+				"ESE": "východojihovýchod",
 				"N": "sever",
 				"NE": "severovýchod",
 				"NNE": "severoseverovýchod",
@@ -481,12 +481,12 @@
 				"NW": "severozápad",
 				"S": "jih",
 				"SE": "jihovýchod",
-				"SSE": "jihjihovýchod",
-				"SSW": "jihjihozápad",
+				"SSE": "jihojihovýchod",
+				"SSW": "jihojihozápad",
 				"SW": "jihozápad",
 				"W": "západ",
-				"WNW": "západseverozápad",
-				"WSW": "západjihozápad"
+				"WNW": "západoseverozápad",
+				"WSW": "západojihozápad"
 			},
 			"short": {
 				"E": "V",
@@ -499,12 +499,12 @@
 				"NW": "SZ",
 				"S": "J",
 				"SE": "JV",
-				"SSE": "JJS",
+				"SSE": "JJV",
 				"SSW": "JJZ",
 				"SW": "JZ",
 				"W": "Z",
-				"WNW": "ZSV",
-				"WSW": "ZZJ"
+				"WNW": "ZSZ",
+				"WSW": "ZJZ"
 			}
 		},
 		"title": "Vítr",
