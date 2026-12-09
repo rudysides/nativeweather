@@ -66,7 +66,6 @@ const LegendLabel = ({ label, left }: LegendLabelProps) => (
 		<Text type="caption" className="font-semibold text-black!">
 			{label}
 		</Text>
-		<View className="h-4 w-0.5 bg-black" />
 	</View>
 );
 

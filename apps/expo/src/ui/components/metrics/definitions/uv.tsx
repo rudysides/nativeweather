@@ -65,7 +65,7 @@ export const uv: MetricDefinition = {
 			description: t(`description.uv.${level}`),
 			descriptionClassName: uvLevels[level]?.className,
 			extra: index > 0 && (
-				<View className="mt-3">
+				<View className="grow pt-3">
 					<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />
 				</View>
 			),
