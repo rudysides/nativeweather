@@ -110,17 +110,14 @@ const CityWeather = (params: CityParams) => {
 
 	const [refreshing, setRefreshing] = useState(false);
 	const sky = weather && getLandscapeColor(getLandscapeKey(weather.current.condition.code), weather.current.isDay);
-	const skyOptions = sky && {
-		headerTransparent: Platform.OS === 'ios',
-		headerShadowVisible: false,
-		headerTitleStyle: { color: 'white' },
-		headerStyle: { backgroundColor: sky },
-		headerRight: Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
-	};
 	const screenOptions = {
 		title: weather?.location.name ?? '',
 		headerBackVisible: Platform.OS !== 'ios',
-		...skyOptions,
+		headerTransparent: Boolean(sky) && Platform.OS === 'ios',
+		headerShadowVisible: !sky,
+		headerTitleStyle: sky ? { color: 'white' } : undefined,
+		headerStyle: sky ? { backgroundColor: sky } : undefined,
+		headerRight: sky && Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
 	};
 	const showHead = Platform.OS === 'web' && focused && weather;
 	const showHeaderButtons = Platform.OS === 'ios' && Boolean(weather ?? error);
