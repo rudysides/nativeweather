@@ -61,6 +61,11 @@ export const MoonPhase = ({ phase, size = 70 }: MoonPhaseProps) => {
 	return (
 		<Svg width={size} height={size} viewBox="0 0 75 75" fill="none">
 			<G fill="#743964">
+				{lit < 1 && (
+					<G opacity={0.2}>
+						<LitSurface />
+					</G>
+				)}
 				{lit === 1 && <LitSurface />}
 				{lit > 0 && lit < 1 && (
 					<G clipPath={`url(#${id}lit)`}>
