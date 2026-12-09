@@ -1,6 +1,6 @@
 import Svg, { Path } from 'react-native-svg';
 
-export const PressureIcon = () => {
+export const PressureIcon = ({ color = '#0048FF' }: { color?: string }) => {
 	return (
 		<Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
 			<Path
@@ -13,7 +13,7 @@ export const PressureIcon = () => {
 			/>
 			<Path
 				d="M12 14a2 2 0 100-4 2 2 0 000 4zM13.398 10.6l5.6-5.6"
-				stroke="#0048FF"
+				stroke={color}
 				strokeWidth={2}
 				strokeLinecap="round"
 				strokeLinejoin="round"

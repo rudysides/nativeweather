@@ -55,8 +55,15 @@ const PressureModal = ({ dayIndex, onSelectDay }: MetricModalProps) => {
 	return <MetricModal chart={chart} sections={sections} />;
 };
 
+const PressureLevelIcon = () => {
+	const context = useMetricContext();
+	const level = context && getRangeIndex(Math.round(context.weather.current.pressureMb), metricBounds.pressureMb);
+
+	return <PressureIcon color={level === null ? undefined : barometricScale[level]?.color} />;
+};
+
 export const pressure: MetricDefinition = {
-	Icon: PressureIcon,
+	Icon: PressureLevelIcon,
 	titleKey: 'pressure.title',
 	usesDate: true,
 	card: ({ weather: { current }, t, isMetric }) => {
