@@ -14,7 +14,7 @@ export const formatTime = (timeStr: string, lang = 'en-US') => {
 	date.setHours(hours, minutes, 0);
 
 	return new Intl.DateTimeFormat(lang, {
-		hour: '2-digit',
+		hour: 'numeric',
 		minute: '2-digit',
 		hour12: lang === 'en-US',
 	}).format(date);

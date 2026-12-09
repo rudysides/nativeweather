@@ -82,6 +82,7 @@ interface MetricCardProps {
 export const MetricCard = ({ definition, title, content, onPress, layout }: MetricCardProps) => {
 	const { Icon, wide, squareOnPhones, hiddenOnPhones } = definition;
 	const squareContent = layout === 'column' && content.squareContent;
+	const [, number = content.value, unit] = /^([\d.,:]+)(.*)$/.exec(content.value) ?? [];
 
 	return (
 		<View className={metricCellClassName(layout, { wide, squareOnPhones, hiddenOnPhones })}>
@@ -95,7 +96,12 @@ export const MetricCard = ({ definition, title, content, onPress, layout }: Metr
 				<CardHeader icon={<Icon />} header={title} />
 				{squareContent || <MetricCardBody content={content} />}
 				<Text type="data" className="w-full text-right" numberOfLines={1}>
-					{content.value}
+					{number}
+					{unit && (
+						<Text type="body" className="font-normal">
+							{unit}
+						</Text>
+					)}
 				</Text>
 			</Pressable>
 		</View>
