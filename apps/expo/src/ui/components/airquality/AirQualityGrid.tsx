@@ -1,12 +1,13 @@
-import { getAirQualityLevel, useWeather } from '@/core';
+import { getAirQualityLevel, getAirQualityScale, getRangeIndex, useWeather } from '@/core';
 import type { Pollutant } from '@/core';
 import type { OpenMeteoAQI } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
 import { View } from 'react-native';
 import { clsx } from 'clsx';
+import { CardHeader } from '../common/CardHeader';
 import { Pressable } from '../common/Pressable';
 import { Text } from '../common/Text';
-import { levelBgClass } from '../../utils/mappings/levelClasses';
+import { levelTextClass } from '../../utils/mappings/levelClasses';
 import { pollutantIds, pollutants } from './pollutants';
 
 interface PollutantTileProps {
@@ -17,24 +18,38 @@ interface PollutantTileProps {
 
 const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 	const { t } = useTranslate('weather');
-	const { label, itemKey, value: getValue } = pollutants[id];
+	const { label, itemKey, units, levelKey, value: getValue } = pollutants[id];
 	const value = getValue(current);
+	const band = getRangeIndex(value, getAirQualityScale(id).bounds);
 
 	return (
 		<Pressable
 			onPress={() => onOpen(id)}
-			className="aspect-square grow basis-[40%] justify-between rounded-3xl border border-hairline px-4 py-3 md:basis-[28%]"
+			className="aspect-square grow basis-[40%] justify-between rounded-3xl border border-hairline p-4 md:basis-[28%]"
 		>
-			<View>
-				<Text type="title">{label}</Text>
-				<Text type="caption" className="opacity-70">
-					{t(`airquality.item.${itemKey}`)}
-				</Text>
+			<View className="min-w-0 gap-3">
+				<CardHeader header={label} />
+				<View>
+					<Text type="data" numberOfLines={1}>
+						{value}
+						{units && (
+							<Text type="body" className="font-normal">
+								{units}
+							</Text>
+						)}
+					</Text>
+					<Text
+						type="body"
+						className={clsx('font-medium', levelTextClass[getAirQualityLevel(id, value)])}
+						numberOfLines={1}
+					>
+						{t(`${levelKey}.${band}`)}
+					</Text>
+				</View>
 			</View>
-			<View className="flex-row items-center justify-end gap-2">
-				<Text type="data">{value}</Text>
-				<View className={clsx('h-2.5 w-2.5 rounded-full', levelBgClass[getAirQualityLevel(id, value)])} />
-			</View>
+			<Text type="body" numberOfLines={1}>
+				{t(`airquality.item.${itemKey}`)}
+			</Text>
 		</Pressable>
 	);
 };
