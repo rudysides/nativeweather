@@ -1,13 +1,15 @@
+import type { City } from '@nativeweather/types';
 import { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { type TextInputInstance, View } from 'react-native';
 import { useCitySelection } from '@/hooks/useCitySelection';
 import { CityList } from './CityList';
 import { SearchField } from './SearchField';
 
 export const HeaderSearch = () => {
-	const { query, setQuery, cities, selectCity, submit } = useCitySelection();
+	const { query, setQuery, cities, selectCity, removeCity, submit } = useCitySelection();
 	const [focused, setFocused] = useState(false);
 	const blurTimeout = useRef<number>(undefined);
+	const inputRef = useRef<TextInputInstance>(null);
 
 	useEffect(() => () => clearTimeout(blurTimeout.current), []);
 
@@ -19,12 +21,23 @@ export const HeaderSearch = () => {
 		else blurTimeout.current = setTimeout(() => setFocused(false), 150);
 	};
 
+	const removeAndKeepOpen = (city: City) => {
+		removeCity?.(city);
+		inputRef.current?.focus();
+	};
+
 	return (
 		<>
-			<SearchField value={query} onChangeText={setQuery} onSubmit={() => void submit()} onFocusChange={onFocusChange} />
+			<SearchField
+				ref={inputRef}
+				value={query}
+				onChangeText={setQuery}
+				onSubmit={() => void submit()}
+				onFocusChange={onFocusChange}
+			/>
 			{showResults && (
 				<View className="absolute top-full z-50 mt-3 w-full">
-					<CityList cities={cities} onSelect={selectCity} />
+					<CityList cities={cities} onSelect={selectCity} onRemove={removeCity && removeAndKeepOpen} />
 				</View>
 			)}
 		</>

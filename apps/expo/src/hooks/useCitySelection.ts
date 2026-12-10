@@ -1,5 +1,5 @@
 import { fetchWeather } from '@nativeweather/api';
-import { useCitySearch } from '@/core';
+import { extractCity, useCitySearch } from '@/core';
 import type { City } from '@nativeweather/types';
 import { toast } from '@/ui';
 import { useTranslate } from '@tolgee/react';
@@ -7,7 +7,7 @@ import { openCity } from '@/navigation';
 
 export const useCitySelection = () => {
 	const { t } = useTranslate('common');
-	const { query, setQuery, suggestions, recents, addRecent } = useCitySearch();
+	const { query, setQuery, suggestions, recents, addRecent, removeRecent } = useCitySearch();
 
 	const selectCity = (city: City) => {
 		addRecent(city);
@@ -27,11 +27,14 @@ export const useCitySelection = () => {
 			return;
 		}
 
+		addRecent(extractCity(weather));
 		setQuery('');
 		openCity(weather.location);
 	};
 
-	const cities = query.trim() ? suggestions : recents;
+	const isSearching = Boolean(query.trim());
+	const cities = isSearching ? suggestions : recents;
+	const removeCity = isSearching ? undefined : removeRecent;
 
-	return { query, setQuery, cities, selectCity, submit };
+	return { query, setQuery, cities, selectCity, removeCity, submit };
 };

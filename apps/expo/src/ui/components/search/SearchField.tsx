@@ -1,7 +1,7 @@
 import { useTranslate } from '@tolgee/react';
 import { Search, X } from '@/ui/components/icons/lucide';
-import { useState } from 'react';
-import { Pressable, TextInput } from 'react-native';
+import { type Ref, useState } from 'react';
+import { Pressable, TextInput, type TextInputInstance } from 'react-native';
 import { clsx } from 'clsx';
 import { withUniwind } from 'uniwind';
 import { RoundView } from '../common/RoundView';
@@ -15,9 +15,10 @@ interface SearchFieldProps {
 	onSubmit: () => void;
 	onFocusChange?: (focused: boolean) => void;
 	autoFocus?: boolean;
+	ref?: Ref<TextInputInstance>;
 }
 
-export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, autoFocus }: SearchFieldProps) => {
+export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, autoFocus, ref }: SearchFieldProps) => {
 	const { t } = useTranslate('common');
 	const [focused, setFocused] = useState(false);
 
@@ -37,6 +38,7 @@ export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, auto
 				<SearchIcon size={22} colorClassName={focused ? 'accent-primary-blue' : 'accent-secondary-label'} />
 			</Pressable>
 			<TextInput
+				ref={ref}
 				value={value}
 				autoFocus={autoFocus}
 				onChangeText={onChangeText}
