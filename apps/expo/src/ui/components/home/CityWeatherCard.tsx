@@ -2,6 +2,7 @@ import { formatLocalTime, formatTemperature, getConditionLabelKey, getLandscapeK
 import { useStorageBoolean, useStorageString } from '@/core';
 import type { CityCard } from '@nativeweather/types';
 import { useTolgee, useTranslate } from '@tolgee/react';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { getLandscapeColor } from '../../utils/mappings/landscapeColors';
 import { WeatherIcon } from '../../utils/mappings/weatherIcons';
@@ -14,9 +15,10 @@ interface CityWeatherCardProps {
 	region: string;
 	weather: CityCard;
 	onPress: () => void;
+	accessory?: ReactNode;
 }
 
-export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherCardProps) => {
+export const CityWeatherCard = ({ name, region, weather, onPress, accessory }: CityWeatherCardProps) => {
 	const { t } = useTranslate('weather');
 	const language = useTolgee(['language']).getLanguage() ?? 'en-US';
 	const [currentTemp] = useStorageString('currentTemp');
@@ -52,7 +54,7 @@ export const CityWeatherCard = ({ name, region, weather, onPress }: CityWeatherC
 				</View>
 			</View>
 			<View className="items-center">
-				<WeatherIcon code={current.condition.code} isDay={current.isDay} size={80} strokeWidth={0} />
+				{accessory ?? <WeatherIcon code={current.condition.code} isDay={current.isDay} size={80} strokeWidth={0} />}
 				{showWorldTime && (
 					<Text type="caption" className="text-white opacity-70">
 						{localTime}
