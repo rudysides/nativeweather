@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
+import { clsx } from 'clsx';
 import { RoundView } from './RoundView';
 import { Text } from './Text';
 
@@ -11,10 +12,8 @@ interface ContentRowProps {
 
 export const ContentRow = ({ title, children, className }: ContentRowProps) => {
 	return (
-		<View className={className}>
-			<Text type="sectiontitle" className="pb-2">
-				{title}
-			</Text>
+		<View className={clsx('gap-2', className)}>
+			<Text type="sectiontitle">{title}</Text>
 			<RoundView className="px-4 py-3">{children}</RoundView>
 		</View>
 	);

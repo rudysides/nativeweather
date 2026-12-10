@@ -74,7 +74,7 @@ export const SettingsRow = ({
 }: SettingsRowProps) => {
 	const row = (
 		<View
-			className={clsx('w-full flex-row items-center justify-between gap-3 pb-4', border && 'border-b border-separator')}
+			className={clsx('w-full flex-row items-center justify-between gap-3 pb-4', border && 'border-separator')}
 			style={border ? { borderBottomWidth: StyleSheet.hairlineWidth } : undefined}
 		>
 			<View className="shrink-0 flex-row items-center gap-3">

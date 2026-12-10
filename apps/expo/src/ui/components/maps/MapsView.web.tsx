@@ -15,8 +15,8 @@ export const MapsView = () => {
 	const icon = <MapIcon />;
 
 	return (
-		<RoundView className="min-h-[280px] w-full flex-grow p-4 max-md:h-[450px]">
-			<View className="mb-3 min-w-0 flex-row items-center justify-between">
+		<RoundView className="min-h-70 w-full grow gap-3 p-4 max-md:h-112.5">
+			<View className="min-w-0 flex-row items-center">
 				<CardHeader icon={icon} header={t('maps.title')} className="flex-1" />
 				<Pressable
 					onPress={() => router.push('/map')}

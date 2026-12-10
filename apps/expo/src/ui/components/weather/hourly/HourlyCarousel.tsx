@@ -88,9 +88,9 @@ export const HourlyCarousel = <T,>({ data, renderItem }: HourlyCarouselProps<T>)
 	const canScroll = canPrev || canNext;
 
 	return (
-		<RoundView className="py-4">
-			<View className="mb-4 flex-row items-center justify-between px-4">
-				<CardHeader icon={<ClockIcon />} header={t('hourlyforecast.title')} className="min-w-0 flex-1" />
+		<RoundView className="gap-3 py-4">
+			<View className="flex-row items-center justify-between px-4">
+				<CardHeader icon={<ClockIcon />} header={t('hourlyforecast.title')} className="flex-1" />
 				{canScroll && (
 					<View className="hidden flex-row gap-2 web:pointer-fine:flex">
 						<ArrowButton label={t('carousel.previous')} disabled={!canPrev} onPress={() => scrollBy(-1)}>

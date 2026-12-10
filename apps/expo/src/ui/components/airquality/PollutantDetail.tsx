@@ -35,12 +35,14 @@ export const PollutantDetail = ({ pollutant, openUrl = (url) => void Linking.ope
 	return (
 		<View className="gap-4">
 			<ContentRow title={t('modal.description')}>
-				<Text type="body">{t(`airquality.${pollutant}.main`)}</Text>
-				{link && (
-					<Text type="link" className="mt-4" onPress={() => openUrl(link)}>
-						{link}
-					</Text>
-				)}
+				<View className="gap-4">
+					<Text type="body">{t(`airquality.${pollutant}.main`)}</Text>
+					{link && (
+						<Text type="link" onPress={() => openUrl(link)}>
+							{link}
+						</Text>
+					)}
+				</View>
 			</ContentRow>
 			<ContentRow title={units ? `${t(listKey)} (${units})` : t(listKey)}>
 				<ValuesList values={values} />

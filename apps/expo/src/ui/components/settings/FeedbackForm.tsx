@@ -118,7 +118,7 @@ export const FeedbackForm = () => {
 						<TypeOption key={variant} variant={variant} selected={type === variant} onSelect={selectType} />
 					))}
 			</RoundView>
-			<View className="gap-3">
+			<View className="gap-2">
 				<Text type="sectiontitle">{t('feedback.message')}</Text>
 				<TextInput
 					value={message}

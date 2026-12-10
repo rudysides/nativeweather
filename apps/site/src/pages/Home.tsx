@@ -27,12 +27,10 @@ const HomePage = () => {
 						<img src={wordmark} alt="NativeWeather" width="152" height="18" className="h-auto w-42 max-w-full" />
 					</picture>
 				</h1>
-				<div className="flex flex-col gap-2">
-					<Text as="p" className="max-w-xl text-zinc-600 dark:text-zinc-300">
-						NativeWeather is a simple, cross-platform weather application with native features. Get accurate forecasts,
-						local conditions, and your favorite cities in one place.
-					</Text>
-				</div>
+				<Text as="p" className="max-w-xl text-zinc-600 dark:text-zinc-300">
+					NativeWeather is a simple, cross-platform weather application with native features. Get accurate forecasts,
+					local conditions, and your favorite cities in one place.
+				</Text>
 			</div>
 			<div className="flex w-full flex-col gap-4 rounded-3xl bg-card-background p-4">
 				<PlatformCard

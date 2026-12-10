@@ -70,13 +70,13 @@ export const uv: MetricDefinition = {
 			description: t(`description.uv.${level}`),
 			descriptionClassName: uvLevels[level]?.className,
 			extra: (
-				<View className="grow justify-end pt-2">
+				<View className="grow justify-end gap-2 pt-2">
 					{index > 0 && (
 						<View className="grow">
 							<ScaleBar type="uv" label={t('uv.title')} position={index / scaleMax} />
 						</View>
 					)}
-					<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
+					<Text type="body" className="leading-5" numberOfLines={1}>
 						{t(dayIndex === null ? 'uv.max.label' : 'uv.max.day')} {maxUv}
 					</Text>
 				</View>

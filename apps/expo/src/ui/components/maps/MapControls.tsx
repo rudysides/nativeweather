@@ -124,8 +124,8 @@ const LegendPanel = ({ layer, onClose }: LegendPanelProps) => {
 
 	return (
 		<View className="absolute right-4 bottom-4 max-md:left-4">
-			<RoundView className="w-full p-4 md:w-96">
-				<View className="min-w-0 flex-row items-center justify-between">
+			<RoundView className="w-full gap-3 p-4 md:w-96">
+				<View className="min-w-0 flex-row items-center">
 					<CardHeader header={t('maps.legend.title')} className="flex-1" />
 					<NativePressable
 						onPress={onClose}

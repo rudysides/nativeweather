@@ -19,14 +19,14 @@ export const WebShell = ({ search, drawer, onOpenHome, children }: WebShellProps
 	const label = useCssColor('--color-label');
 	const header = (
 		<>
-			<View className="z-10 w-full flex-row flex-wrap items-center justify-between pb-3 md:flex-nowrap min-[104rem]:gap-4">
+			<View className="z-10 w-full flex-row flex-wrap items-center justify-between pb-3 md:flex-nowrap xl:gap-4">
 				<View className="order-1 items-start md:flex-1">
 					<Pressable onPress={onOpenHome} accessibilityRole="link" className="web:cursor-pointer">
 						<NativeWeatherLogo colorClassName="accent-label" />
 					</Pressable>
 				</View>
-				<View className="z-10 order-3 w-full md:order-2 md:w-auto md:flex-2 md:px-1 xl:flex-1 min-[104rem]:px-0">
-					<View className="relative mx-auto w-full md:max-w-xl min-[104rem]:max-w-none">{search}</View>
+				<View className="z-10 order-3 w-full md:order-2 md:w-auto md:flex-2 md:px-1 xl:flex-1 xl:px-0">
+					<View className="relative mx-auto w-full md:max-w-xl xl:max-w-none">{search}</View>
 				</View>
 				<View className="order-2 items-end md:flex-1">
 					<View className="-mr-2">

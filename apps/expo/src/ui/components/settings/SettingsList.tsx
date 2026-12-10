@@ -40,12 +40,7 @@ interface SettingsListProps {
 	twoColumns?: boolean;
 }
 
-export const SettingsList = ({
-	onOpenOption,
-	onOpenAbout,
-	onOpenFeedback,
-	twoColumns = false,
-}: SettingsListProps) => {
+export const SettingsList = ({ onOpenOption, onOpenAbout, onOpenFeedback, twoColumns = false }: SettingsListProps) => {
 	const { t } = useTranslate('settings');
 	const [showLocalWeather, setShowLocalWeather] = useStorageBoolean('showLocalWeather');
 	const [showWorldTime, setShowWorldTime] = useStorageBoolean('showWorldTime');
@@ -99,16 +94,14 @@ export const SettingsList = ({
 	);
 	if (twoColumns) {
 		return (
-			<View className="gap-4">
-				<View className="flex-row items-start gap-4">
-					<View className="flex-1 gap-4">
-						{appearance}
-						{units}
-					</View>
-					<View className="flex-1 gap-4">
-						{toggles}
-						{about}
-					</View>
+			<View className="flex-row items-start gap-4">
+				<View className="flex-1 gap-4">
+					{appearance}
+					{units}
+				</View>
+				<View className="flex-1 gap-4">
+					{toggles}
+					{about}
 				</View>
 			</View>
 		);

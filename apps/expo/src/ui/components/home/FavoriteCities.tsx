@@ -41,8 +41,8 @@ interface FavoriteCardProps extends FavoriteCity {
 
 const getResponsiveColumns = (width: number) => {
 	if (Platform.OS !== 'web') return 1;
-	if (width >= 1280) return 4;
-	if (width >= 1024) return 3;
+	if (width >= 1664) return 4;
+	if (width >= 1120) return 3;
 
 	return width >= 768 ? 2 : 1;
 };

@@ -54,11 +54,11 @@ export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 					</Text>
 				</View>
 			</View>
-			<View className="grow justify-end pt-2">
-				<View className="my-2 grow md:my-0">
+			<View className="grow justify-end gap-4 pt-4 md:gap-2 md:pt-2">
+				<View className="grow">
 					<ScaleBar type={scaleType} label={t('airquality.title')} position={position} />
 				</View>
-				<Text type="body" className="mt-2 leading-5" numberOfLines={1}>
+				<Text type="body" className="leading-5" numberOfLines={1}>
 					{index === 'o3' ? t(`airquality.item.${itemKey}`) : label}
 				</Text>
 			</View>

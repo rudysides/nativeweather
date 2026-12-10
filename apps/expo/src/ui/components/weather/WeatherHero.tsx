@@ -35,7 +35,7 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 					<View>
 						<MainWeather
 							weather={weather}
-							className="-mx-4 -mt-2 rounded-none md:mx-0 md:rounded-3xl web:mx-0 web:mt-0 web:rounded-3xl"
+							className="-mx-4 -mt-2 rounded-none md:mx-0 md:mt-0 md:rounded-3xl web:mx-0 web:mt-0 web:rounded-3xl"
 						/>
 						{isWeb && <FavoriteStar weather={weather} className="absolute right-4 bottom-4 z-10 p-1.5" />}
 					</View>
@@ -73,7 +73,7 @@ export const HeroSkeleton = () => {
 					{isWeb ? (
 						<Skeleton className="h-72" />
 					) : (
-						<View className={clsx('-mx-4 -mt-2 md:mx-0', isIOS ? 'h-58' : 'h-72')}>
+						<View className={clsx('-mx-4 -mt-2 md:mx-0 md:mt-0', isIOS ? 'h-58' : 'h-72')}>
 							<View className={clsx('absolute inset-x-0 bottom-0', bleed ? '-top-60' : 'top-0')}>
 								<Skeleton fill className="rounded-none md:rounded-3xl" />
 							</View>

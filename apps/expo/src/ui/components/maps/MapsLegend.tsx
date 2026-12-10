@@ -76,8 +76,8 @@ const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: Gradie
 	const gradientStops = stops.map((stop) => `${stop.color} ${location(stop.value)}%`).join(', ');
 
 	return (
-		<View className="w-full">
-			<View className="relative mt-2 h-14 w-full overflow-hidden rounded-2xl">
+		<View className="w-full gap-1">
+			<View className="relative h-14 w-full overflow-hidden rounded-2xl">
 				<View style={{ flex: 1, backgroundImage: `linear-gradient(90deg, ${gradientStops})` }}>
 					<View className="mr-6 ml-1 flex-1 justify-center md:mr-7">
 						{labelStops.map((stop) => (
@@ -87,7 +87,7 @@ const GradientLegend = ({ stops, labelStops = stops, formatLabel, unit }: Gradie
 				</View>
 			</View>
 			{!!unit && (
-				<Text type="caption" className="mt-1 text-right opacity-70">
+				<Text type="caption" className="text-right opacity-70">
 					{unit}
 				</Text>
 			)}

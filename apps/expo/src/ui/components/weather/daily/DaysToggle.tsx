@@ -44,7 +44,7 @@ export const DaysToggle = ({ selectedIndex, onSelect }: DaysToggleProps) => {
 	const days = forecastDays?.slice(0, 7) ?? [];
 
 	return (
-		<View className="mb-4 flex-row justify-between gap-2">
+		<View className="mb-4 flex-row gap-2">
 			{days.map(({ date }, index) => (
 				<DayTab key={date} date={date} index={index} selected={index === selectedIndex} onSelect={onSelect} />
 			))}

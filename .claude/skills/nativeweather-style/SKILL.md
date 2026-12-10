@@ -45,3 +45,20 @@ export const Text = ({ type, className, ...rest }: TextProps) => (
 - Styles go straight into the JSX: `className={clsx(…)}`, `style={{ … }}`. Never a `const xClassName`/`xStyle` holding classes or a style object; only variant maps (`textStyles`) and values shared by several files or elements stay as constants.
 - Other derived values get their own named `const` before `return`. Blank line before `return`.
 - A component or function whose whole body is one simple expression keeps the short form: `export const MapsView = () => null;`, `const CardSkeleton = () => <Skeleton className="h-32" />;`. Use a block body with `return` only once there are hooks, derived values or JSX spanning several lines.
+
+## Spacing and layout
+
+1. **The parent spaces its children with `gap`; children get no margins.** No `mt-*`/`mb-*` on siblings and no `pb-2` on a title to push the next element down: `<View className="gap-2"><Text …>{title}</Text>…</View>`.
+2. **A component never sets its own outer margin.** Whoever places it decides the space around it. Known exception: `DaysToggle` keeps `mb-4` because `ModalScreen` toolbars rely on it.
+3. **One child needs a different gap? Group the others in a nested `View` with its own `gap`** instead of adding a compensating margin (see `SmartSummary`, `StatusView`).
+4. **Negative margins only for full-bleed and percentage gutters:** the phone hero (`-mx-4 -mt-2`, cancelling `ScreenWrapper`'s `px-4 pt-2`) and the `-m-2` + `p-2` cell gutter in `MetricCards` (Yoga has no `calc()`, so `gap` can't replace it).
+5. **Only scale values.** Half steps are fine (`pt-3.5`, `h-33.5`); arbitrary `[…px]` only for values off the 0.25rem grid. Breakpoints by name (`md:`, `lg:`, `xl:`), never `min-[104rem]:`.
+6. **Breakpoints in JS match `theme.css`:** `sm` 736px, `md` 768px, `lg` 1120px, `xl` 1664px. `matchMedia`/`useWindowDimensions` thresholds use exactly these.
+7. **Shared values:**
+   - card padding `p-4`, the same at the top and the bottom;
+   - card header → content `gap-2` (8px between boxes, as in `MetricCard`; don't compensate line-height optically);
+   - section title → card `gap-2`;
+   - page title → content `gap-4`;
+   - siblings on a screen and in a column `gap-4`.
+8. **Separators are hairline:** `<Separator />`, or `border-separator` + `style={{ borderBottomWidth: StyleSheet.hairlineWidth }}` when the row draws its own line. Never `border-b`.
+9. **No layout classes without an effect:** no `justify-between` when a child is `flex-1`, no `gap` or wrapper around a single child, no spacer `<View className="h-2" />`. Known exception: `DesktopShell`'s `contentHeader` spacer, kept so `ScreenWrapper` stays free of Tauri checks.

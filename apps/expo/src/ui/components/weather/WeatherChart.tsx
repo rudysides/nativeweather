@@ -64,7 +64,7 @@ interface ChartToggleRowProps {
 
 const ChartToggleRow = ({ toggle, selectedColor }: ChartToggleRowProps) => {
 	return (
-		<View className="flex-1 flex-row items-center justify-between px-4">
+		<View className="flex-row items-center justify-between pr-4 pl-2">
 			<View>
 				<Text type="body" className="font-semibold">
 					{toggle.dailySummary.label}

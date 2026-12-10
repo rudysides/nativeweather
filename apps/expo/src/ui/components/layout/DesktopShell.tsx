@@ -63,10 +63,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 			<View className="w-78 border-r border-hairline bg-sidebar-background lg:w-88 xl:w-100">
 				<View
 					{...dragRegion}
-					className={clsx(
-						'flex-row items-center justify-between px-4 py-4 lg:px-5 xl:px-6',
-						overlayTitleBar && 'pt-10'
-					)}
+					className={clsx('flex-row items-center justify-between p-4 lg:px-5 xl:px-6', overlayTitleBar && 'pt-10')}
 				>
 					{logo}
 					{settingsButton}

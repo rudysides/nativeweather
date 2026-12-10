@@ -61,10 +61,12 @@ export const SmartSummary = ({ dayIndex = 0 }: SmartSummaryProps) => {
 	const stats = getSummaryStats(day);
 
 	return (
-		<RoundView className="w-full gap-2 p-4">
-			<CardHeader icon={<SmartSummaryIcon />} header={t('title')} />
-			<Text type="body">{text}</Text>
-			{stats && <Separator className="my-1" />}
+		<RoundView className="w-full gap-3 p-4">
+			<View className="gap-2.5">
+				<CardHeader icon={<SmartSummaryIcon />} header={t('title')} />
+				<Text type="body">{text}</Text>
+			</View>
+			{stats && <Separator />}
 			{stats && (
 				<View className="flex-row flex-wrap gap-2">
 					<Stat

@@ -69,7 +69,7 @@ export const DailyForecast = ({ onSelectDay }: DailyForecastProps) => {
 	const days = weatherData.forecast.forecastday.slice(0, 7);
 
 	return (
-		<RoundView>
+		<RoundView className="pb-2">
 			<CardHeader icon={<CalendarIcon />} header={t('dailyforecast.title')} className="mb-1 px-4 pt-4" />
 			{days.map((forecastDay, index) => (
 				<DayRow

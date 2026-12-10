@@ -80,7 +80,7 @@ export const ModalScreen = ({
 				>
 					{!native && fixedHeader}
 					{fill ? (
-						<View className={clsx('flex-1 pb-4', native && 'px-4 pt-[14px]')}>
+						<View className={clsx('flex-1 pb-4', native && 'px-4 pt-3.5')}>
 							{native && header}
 							{children}
 						</View>
@@ -89,7 +89,7 @@ export const ModalScreen = ({
 							contentInsetAdjustmentBehavior="automatic"
 							showsVerticalScrollIndicator={false}
 							className="web:overscroll-contain"
-							contentContainerClassName={clsx('pb-4', native && 'px-4 pt-[14px]')}
+							contentContainerClassName={clsx('pb-4', native && 'px-4 pt-3.5')}
 						>
 							{scrollHeader}
 							{children}

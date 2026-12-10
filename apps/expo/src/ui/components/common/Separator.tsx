@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { clsx } from 'clsx';
 
 interface SeparatorProps {
@@ -6,5 +6,5 @@ interface SeparatorProps {
 }
 
 export const Separator = ({ className }: SeparatorProps) => (
-	<View className={clsx('border-b border-separator', className)} />
+	<View className={clsx('border-separator', className)} style={{ borderBottomWidth: StyleSheet.hairlineWidth }} />
 );

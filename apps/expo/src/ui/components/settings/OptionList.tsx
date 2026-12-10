@@ -23,7 +23,7 @@ export const OptionList = ({ option }: OptionListProps) => {
 				const sectionValues = values.filter((item) => item.sectionKey === sectionKey);
 
 				return (
-					<View key={sectionKey ?? option} className="gap-3">
+					<View key={sectionKey ?? option} className="gap-2">
 						{sectionKey && <Text type="sectiontitle">{t(sectionKey)}</Text>}
 						<RoundView>
 							{sectionValues.map((item, index) => (
