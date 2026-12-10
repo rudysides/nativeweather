@@ -79,7 +79,7 @@ export const HeroSkeleton = () => {
 							</View>
 						</View>
 					)}
-					<Skeleton className="h-28" />
+					<Skeleton className="h-48" />
 					<Skeleton className="h-52" />
 					{!threeColumns && <Skeleton className="h-32" />}
 				</View>
