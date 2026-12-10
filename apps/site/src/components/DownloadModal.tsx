@@ -2,7 +2,7 @@ import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Text } from './Text';
 
-const version = '3.0.0';
+const version = '2.0.0';
 const dmgUrl = `/downloads/NativeWeather_${version}_aarch64.dmg`;
 const installCommand = 'xattr -cr /Applications/NativeWeather.app';
 
