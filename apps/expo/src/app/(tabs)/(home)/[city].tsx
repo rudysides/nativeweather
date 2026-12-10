@@ -20,7 +20,7 @@ import { isTauri } from '@tauri-apps/api/core';
 import { router, Stack, Unmatched, useFocusEffect, useIsFocused, useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { useCallback, useState } from 'react';
-import { Platform, RefreshControl, View } from 'react-native';
+import { Platform, RefreshControl, StatusBar, View } from 'react-native';
 import { openCity } from '@/navigation';
 
 interface AndroidHeaderActionsProps {
@@ -141,6 +141,7 @@ const CityWeather = (params: CityParams) => {
 	return (
 		<View className="flex-1 bg-screen-background">
 			<Stack.Screen options={screenOptions} />
+			{focused && Platform.OS === 'ios' && <StatusBar barStyle="light-content" />}
 			{showHead && (
 				<Head>
 					<title>{getCityTitle(weather.location)}</title>
