@@ -52,7 +52,11 @@ export const SearchField = ({ value, onChangeText, onSubmit, onFocusChange, auto
 				className="mx-2 h-11 flex-1 text-[16px] text-label outline-none ios:leading-[20px]"
 			/>
 			{value.length > 0 && (
-				<Pressable onPress={() => onChangeText('')} accessibilityLabel="Clear" className="web:cursor-pointer">
+				<Pressable
+					onPress={() => onChangeText('')}
+					accessibilityLabel="Clear"
+					className="active:opacity-50 web:cursor-pointer web:hover:opacity-50"
+				>
 					<ClearIcon size={22} colorClassName="accent-secondary-label" />
 				</Pressable>
 			)}
