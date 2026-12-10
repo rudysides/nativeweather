@@ -10,7 +10,6 @@ import Sortable from 'react-native-sortables';
 import { withUniwind } from 'uniwind';
 import { CardSkeleton } from '../common/CardSkeleton';
 import { Pressable } from '../common/Pressable';
-import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
 import { EditIcon } from '../icons/ui/EditIcon';
 import { CityWeatherCard, cityCardGrid } from './CityWeatherCard';
@@ -37,6 +36,7 @@ interface FavoriteCitiesProps {
 
 interface FavoriteCardProps extends FavoriteCity {
 	editing: boolean;
+	sortable?: boolean;
 	onOpen: (city: City) => void;
 	onRemove: (city: City) => void;
 }
@@ -51,7 +51,7 @@ const getResponsiveColumns = (width: number) => {
 
 const getCityKey = ({ city }: FavoriteCity) => `${city.name}-${city.region}-${city.country}`;
 
-const FavoriteCard = ({ city, weather, editing, onOpen, onRemove }: FavoriteCardProps) => {
+const FavoriteCard = ({ city, weather, editing, sortable, onOpen, onRemove }: FavoriteCardProps) => {
 	const { t } = useTranslate('common');
 	const region = getCityRegion(city);
 
@@ -73,7 +73,7 @@ const FavoriteCard = ({ city, weather, editing, onOpen, onRemove }: FavoriteCard
 				region={region}
 				weather={weather}
 				onPress={() => !editing && onOpen(city)}
-				accessory={editing ? handle : undefined}
+				accessory={editing && sortable ? handle : undefined}
 			/>
 			{editing && (
 				<NativePressable
@@ -107,6 +107,8 @@ export const FavoriteCities = ({
 	const skeletons = loading && isEmpty ? Array.from({ length: favoriteCount }, (_, index) => index) : [];
 	const toggleEditing = () => setEditing((isEditing) => !isEditing);
 
+	if (editing && favoriteCount === 0) setEditing(false);
+
 	return (
 		<View className="gap-2">
 			<View className="min-h-10 flex-row items-center justify-between">
@@ -126,11 +128,11 @@ export const FavoriteCities = ({
 				)}
 			</View>
 			{isEmpty && !loading && (
-				<RoundView className="w-full items-center px-4 py-3">
+				<View className="w-full items-center px-4 py-3.5">
 					<Text type="body" className="text-center">
 						{emptyMessage}
 					</Text>
-				</RoundView>
+				</View>
 			)}
 			{editing ? (
 				<Sortable.Grid
@@ -141,7 +143,9 @@ export const FavoriteCities = ({
 					columnGap={16}
 					customHandle
 					onDragEnd={({ data }) => handleReorder(data)}
-					renderItem={({ item }) => <FavoriteCard {...item} editing onOpen={onOpen} onRemove={onRemove} />}
+					renderItem={({ item }) => (
+						<FavoriteCard {...item} editing sortable={favoriteCount > 1} onOpen={onOpen} onRemove={onRemove} />
+					)}
 				/>
 			) : (
 				<View className={gridClassName}>
