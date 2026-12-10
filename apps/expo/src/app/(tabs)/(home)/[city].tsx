@@ -53,6 +53,9 @@ const isShownAt = (weather: NormalizedData | null, { city, r, cr }: CityParams) 
 	return route.city === city && route.r === r && route.cr === cr;
 };
 
+const isSameLocation = (first: NormalizedData | null, second: NormalizedData | null) =>
+	first?.location.lat === second?.location.lat && first?.location.lon === second?.location.lon;
+
 interface CityContentProps {
 	weather: NormalizedData | null;
 	error: string | null;
@@ -113,14 +116,14 @@ const CityWeather = (params: CityParams) => {
 	const screenOptions = {
 		title: weather?.location.name ?? '',
 		headerBackVisible: Platform.OS !== 'ios',
-		headerTransparent: Boolean(sky) && Platform.OS === 'ios',
+		headerTransparent: Platform.OS === 'ios' && (Boolean(sky) || !error),
 		headerShadowVisible: !sky,
 		headerTitleStyle: sky ? { color: 'white' } : undefined,
 		headerStyle: sky ? { backgroundColor: sky } : undefined,
 		headerRight: sky && Platform.OS === 'android' ? () => <AndroidHeaderActions weather={weather} /> : undefined,
 	};
 	const showHead = Platform.OS === 'web' && focused && weather;
-	const showHeaderButtons = Platform.OS === 'ios' && Boolean(weather ?? error);
+	const showHeaderButtons = Platform.OS === 'ios';
 	const centered = isTauri() && Boolean(error);
 
 	const onRefresh = async () => {
@@ -149,7 +152,7 @@ const CityWeather = (params: CityParams) => {
 			)}
 			{showHeaderButtons && <CityHeaderButtons weather={weather} />}
 			<ScreenWrapper centered={centered} overscrollColor={sky ?? undefined} refreshControl={refreshControl}>
-				<CityContent weather={weather} error={error} loaded={storeWeather === weather} onRetry={retry} />
+				<CityContent weather={weather} error={error} loaded={isSameLocation(storeWeather, weather)} onRetry={retry} />
 			</ScreenWrapper>
 		</View>
 	);

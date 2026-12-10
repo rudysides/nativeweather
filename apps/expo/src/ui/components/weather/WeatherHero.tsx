@@ -1,7 +1,7 @@
 import type { NormalizedData } from '@nativeweather/types';
 import { clsx } from 'clsx';
 import { router } from 'expo-router';
-import { Platform, View } from 'react-native';
+import { Platform, useWindowDimensions, View } from 'react-native';
 import { AirQualityCard } from '../airquality/AirQualityCard';
 import { AlertsCard } from '../alerts/AlertsCard';
 import { FavoriteStar } from '../home/FavoriteStar';
@@ -61,12 +61,19 @@ export const WeatherHero = ({ weather }: WeatherHeroProps) => {
 
 export const HeroSkeleton = () => {
 	const threeColumns = useThreeColumns();
+	const { width } = useWindowDimensions();
+	const isIOS = Platform.OS === 'ios';
+	const bleed = isIOS && width < 768;
 
 	return (
 		<View className={clsx('gap-4', desktopWidth)} role="status">
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
-					<Skeleton className="h-72" />
+					<View className={clsx('-mx-4 -mt-2 md:mx-0 web:mx-0 web:mt-0', isIOS ? 'h-58' : 'h-72')}>
+						<View className={clsx('absolute inset-x-0 bottom-0', bleed ? '-top-60' : 'top-0')}>
+							<Skeleton fill className="rounded-none md:rounded-3xl web:rounded-3xl" />
+						</View>
+					</View>
 					<Skeleton className="h-20" />
 					<Skeleton className="h-28" />
 					<Skeleton className="h-52" />
