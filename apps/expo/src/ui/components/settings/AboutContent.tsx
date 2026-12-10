@@ -47,7 +47,7 @@ const DataSourceRow = ({ source, onOpen }: DataSourceRowProps) => {
 	const { name, logo, url } = source;
 
 	return (
-		<Pressable onPress={() => onOpen(url)} accessibilityRole="link" className="flex-row items-center gap-3 p-4">
+		<Pressable onPress={() => onOpen(url)} accessibilityRole="link" className="flex-row items-center gap-3 px-4 py-3.5">
 			<View className="size-9 items-center justify-center rounded-xl bg-tertiary-system-background">{logo}</View>
 			<Text type="body" className="min-w-0 flex-1 font-semibold">
 				{name}
@@ -76,7 +76,7 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 			</RoundView>
 			<View className="gap-2">
 				<Text type="sectiontitle">{t('about.description')}</Text>
-				<RoundView className="px-4 py-3">
+				<RoundView className="px-4 py-3.5">
 					<Text type="body">{t('about.aboutapp')}</Text>
 				</RoundView>
 			</View>

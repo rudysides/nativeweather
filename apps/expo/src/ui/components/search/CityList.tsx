@@ -24,7 +24,7 @@ const CityRow = ({ city, onSelect, onRemove }: CityRowProps) => {
 
 	return (
 		<View className="w-full">
-			<Pressable onPress={() => onSelect(city)} className={clsx('p-4', onRemove && 'pr-12')}>
+			<Pressable onPress={() => onSelect(city)} className={clsx('px-4 py-3.5', onRemove && 'pr-12')}>
 				<Text type="body">{city.name}</Text>
 				<Text type="caption" className="opacity-70">
 					{region}

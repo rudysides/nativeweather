@@ -22,7 +22,7 @@ export const AirQualityCard = ({ onPress }: AirQualityCardProps) => {
 	const current = useWeather((state) => state.airQualityData?.current);
 	const [currentAQI] = useStorageString('currentAQI');
 
-	if (!current) return <Skeleton className="h-32" />;
+	if (!current) return <Skeleton fill className="min-h-44.5" />;
 
 	const index = isPollutant(currentAQI) ? currentAQI : currentAQI === 'EU' ? 'euaqi' : 'usaqi';
 	const { itemKey, label, levelKey, units, value: getValue } = pollutants[index];

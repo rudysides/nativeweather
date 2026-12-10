@@ -74,7 +74,7 @@ export const SettingsRow = ({
 }: SettingsRowProps) => {
 	const row = (
 		<View
-			className={clsx('w-full flex-row items-center justify-between gap-3 pb-4', border && 'border-separator')}
+			className={clsx('w-full flex-row items-center justify-between gap-3 pb-3.5', border && 'border-separator')}
 			style={border ? { borderBottomWidth: StyleSheet.hairlineWidth } : undefined}
 		>
 			<View className="shrink-0 flex-row items-center gap-3">
@@ -87,10 +87,10 @@ export const SettingsRow = ({
 		</View>
 	);
 
-	if (toggle || !onPress) return <View className="px-4 pt-4 select-none">{row}</View>;
+	if (toggle || !onPress) return <View className="px-4 pt-3.5 select-none">{row}</View>;
 
 	return (
-		<Pressable onPress={onPress} accessibilityRole="button" className="px-4 pt-4 select-none">
+		<Pressable onPress={onPress} accessibilityRole="button" className="px-4 pt-3.5 select-none">
 			{row}
 		</Pressable>
 	);

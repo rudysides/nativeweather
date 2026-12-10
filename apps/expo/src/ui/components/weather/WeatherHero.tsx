@@ -81,7 +81,11 @@ export const HeroSkeleton = () => {
 					)}
 					<Skeleton className="h-48" />
 					<Skeleton className="h-52" />
-					{!threeColumns && <Skeleton className="h-32" />}
+					{!threeColumns && (
+						<View className={halfRowClassName}>
+							<Skeleton fill className="min-h-44.5" />
+						</View>
+					)}
 				</View>
 				<View className="gap-4 md:flex-1">
 					<Skeleton className="h-96" />

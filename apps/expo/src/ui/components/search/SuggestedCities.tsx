@@ -27,7 +27,7 @@ export const SuggestedCities = ({ onOpen }: SuggestedCitiesProps) => {
 					key={label}
 					onPress={() => onOpen(city)}
 					accessibilityRole="link"
-					className="rounded-3xl bg-primary-blue px-4 py-3 active:opacity-80 web:cursor-pointer web:hover:opacity-90"
+					className="rounded-3xl bg-primary-blue px-4 py-3.5 active:opacity-80 web:cursor-pointer web:hover:opacity-90"
 				>
 					<Text type="body" className="font-medium text-ui-foreground">
 						{label}

@@ -23,7 +23,7 @@ const AlertRow = ({ alert, onOpen }: AlertRowProps) => {
 	const hasAreas = alert.areas.length > 0;
 
 	return (
-		<Pressable onPress={() => onOpen(alert)} className="w-full flex-row items-center gap-2 p-4">
+		<Pressable onPress={() => onOpen(alert)} className="w-full flex-row items-center gap-2 px-4 py-3.5">
 			<SeverityDot severity={alert.severity} />
 			<View className="flex-1">
 				<Text type="sectiontitle">{alert.event}</Text>

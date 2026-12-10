@@ -14,7 +14,7 @@ export const ContentRow = ({ title, children, className }: ContentRowProps) => {
 	return (
 		<View className={clsx('gap-2', className)}>
 			<Text type="sectiontitle">{title}</Text>
-			<RoundView className="px-4 py-3">{children}</RoundView>
+			<RoundView className="px-4 py-3.5">{children}</RoundView>
 		</View>
 	);
 };
