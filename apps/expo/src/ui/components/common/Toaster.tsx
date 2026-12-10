@@ -8,6 +8,8 @@ export { toast };
 
 const offset = Platform.OS === 'web' ? 16 : 64;
 
+const toastStyle = { borderRadius: 24, boxShadow: '0 8px 24px rgb(0 0 0 / 0.15)' };
+
 const toastIcons = { success: Check, error: X };
 
 interface FavoriteIconProps {
@@ -39,7 +41,7 @@ export const favoriteToast = (type: 'add' | 'remove', message: string) => {
 export const Toaster = () => {
 	const { theme } = useUniwind();
 	const [background, text, muted, border, success, error] = useCssColors([
-		'--color-system-background',
+		'--color-toast-background',
 		'--color-label',
 		'--color-secondary-label',
 		'--color-hairline',
@@ -50,6 +52,13 @@ export const Toaster = () => {
 	const colors = { background, text, muted, border, success, error };
 
 	return (
-		<CrispyToaster position="bottom-right" offset={offset} theme={toasterTheme} colors={colors} icons={toastIcons} />
+		<CrispyToaster
+			position="bottom-right"
+			offset={offset}
+			theme={toasterTheme}
+			colors={colors}
+			icons={toastIcons}
+			toastStyle={toastStyle}
+		/>
 	);
 };
