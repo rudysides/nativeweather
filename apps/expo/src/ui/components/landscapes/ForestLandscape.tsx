@@ -4,7 +4,6 @@ import { getLandscapeColor, getLandscapeHills } from '../../utils/mappings/lands
 
 type Tone =
 	| 'hill'
-	| 'foreground'
 	| 'shade'
 	| 'leafLight'
 	| 'leafGold'
@@ -133,7 +132,6 @@ const layers: Layer[] = [
 	{ tone: 'hill', d: forest.d },
 	...treeRow(4, 0, 'pineBack'),
 	...treeRow(15, 7, 'pineFront'),
-	{ tone: 'foreground', d: foreground.d },
 	{ tone: 'bush', d: bushes },
 	{ tone: 'shade', d: edgeTrees.map(([x, radius]) => trunk(x, foreground.heightAt(x) + 6, radius)).join('') },
 	{ tone: 'edgeLeaf', d: edgeTrees.map(([x, radius]) => crown(x, foreground.heightAt(x) + 6, radius)).join('') },
@@ -165,7 +163,6 @@ export const ForestLandscape = ({ landscape, isDay }: ForestLandscapeProps) => {
 	const shade = mix(hills.foreground, '#000000', isDaytime ? 0.2 : 0.3);
 	const tones: Record<Tone, string> = {
 		hill: hills.hill,
-		foreground: hills.foreground,
 		shade,
 		leafLight: mix(hills.hill, shade, isDaytime ? 0.35 : 0.4),
 		leafGold: isDaytime ? mix(hills.hill, '#C9B24A', 0.4) : mix(hills.hill, shade, 0.4),
