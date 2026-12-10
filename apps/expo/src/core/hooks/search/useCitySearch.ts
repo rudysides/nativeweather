@@ -31,5 +31,7 @@ export const useCitySearch = () => {
 	const addRecent = (city: City) =>
 		setRecents([city, ...recents.filter((recent) => !isSameCity(recent, city))].slice(0, maxRecents));
 
-	return { query, setQuery, suggestions: query.trim() ? suggestions : [], recents, addRecent };
+	const removeRecent = (city: City) => setRecents(recents.filter((recent) => !isSameCity(recent, city)));
+
+	return { query, setQuery, suggestions: query.trim() ? suggestions : [], recents, addRecent, removeRecent };
 };
