@@ -6,5 +6,8 @@ interface SeparatorProps {
 }
 
 export const Separator = ({ className }: SeparatorProps) => (
-	<View className={clsx('border-separator', className)} style={{ borderBottomWidth: StyleSheet.hairlineWidth }} />
+	<View
+		className={clsx('h-px bg-separator', className)}
+		style={{ transform: [{ scaleY: StyleSheet.hairlineWidth }] }}
+	/>
 );
