@@ -33,14 +33,10 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 
 	return (
 		<View
-			className={clsx(
-				'items-center gap-2 overflow-hidden rounded-3xl px-4 pt-3 pb-4',
-				!isCurrent && 'gap-0',
-				className
-			)}
+			className={clsx('items-center overflow-hidden rounded-3xl px-4 pt-3 pb-4', className)}
 		>
 			<View pointerEvents="none" className="absolute inset-0 items-center">
-				<View className="absolute -bottom-6 scale-x-200 web:-bottom-2.5">
+				<View className="absolute -bottom-6 scale-x-200">
 					<WeatherLandscape code={code} isDay={isDay} />
 				</View>
 			</View>
@@ -56,7 +52,7 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 				</View>
 			)}
 
-			<View className="mb-14 flex-row items-center justify-center gap-4">
+			<View className="mb-16 flex-row items-center justify-center gap-4 web:mb-12">
 				<WeatherIcon code={code} isDay={isDay} size={100} strokeWidth={0} />
 				<View className="items-center">
 					<Text type="display" className="pl-3 text-white" style={textOutline}>
