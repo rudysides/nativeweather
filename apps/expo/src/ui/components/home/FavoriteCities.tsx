@@ -2,7 +2,7 @@ import { getCityRegion } from '@/core';
 import type { FavoriteCity } from '@/core';
 import type { City } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
-import { Check, GripVertical, Trash2 } from '@/ui/components/icons/lucide';
+import { ArrowUpDown, Check, Minus } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
 import { Platform, Pressable as NativePressable, useWindowDimensions, View } from 'react-native';
 import Sortable from 'react-native-sortables';
@@ -15,8 +15,8 @@ import { EditIcon } from '../icons/ui/EditIcon';
 import { CityWeatherCard, cityCardGrid } from './CityWeatherCard';
 
 const CheckIcon = withUniwind(Check);
-const TrashIcon = withUniwind(Trash2);
-const GripIcon = withUniwind(GripVertical);
+const MinusIcon = withUniwind(Minus);
+const ReorderIcon = withUniwind(ArrowUpDown);
 
 interface FavoritesState {
 	favoritesData: FavoriteCity[];
@@ -53,24 +53,35 @@ const FavoriteCard = ({ city, weather, editing, onOpen, onRemove }: FavoriteCard
 	const { t } = useTranslate('common');
 	const region = getCityRegion(city);
 
+	const handle = (
+		<Sortable.Handle>
+			<View
+				accessibilityLabel={t('favorites.reorder')}
+				className="size-20 items-center justify-center web:cursor-grab web:active:cursor-grabbing"
+			>
+				<ReorderIcon colorClassName="accent-white" size={32} />
+			</View>
+		</Sortable.Handle>
+	);
+
 	return (
 		<View>
-			<CityWeatherCard name={city.name} region={region} weather={weather} onPress={() => !editing && onOpen(city)} />
-			{editing && (
-				<Sortable.Handle style={{ position: 'absolute', left: 0, bottom: -9 }}>
-					<View className="rounded-full bg-system-gray p-1 web:cursor-grab web:active:cursor-grabbing">
-						<GripIcon colorClassName="accent-ui-foreground" size={22} />
-					</View>
-				</Sortable.Handle>
-			)}
+			<CityWeatherCard
+				name={city.name}
+				region={region}
+				weather={weather}
+				onPress={() => !editing && onOpen(city)}
+				accessory={editing ? handle : undefined}
+			/>
 			{editing && (
 				<NativePressable
 					onPress={() => onRemove(city)}
+					hitSlop={10}
 					accessibilityRole="button"
 					accessibilityLabel={t('favorites.delete')}
-					className="absolute right-0 -bottom-[9px] rounded-full bg-system-red p-1 web:cursor-pointer web:hover:opacity-80"
+					className="absolute -top-2 left-0 rounded-full bg-system-red p-1 web:cursor-pointer web:hover:brightness-90"
 				>
-					<TrashIcon colorClassName="accent-ui-foreground" size={22} />
+					<MinusIcon colorClassName="accent-white" size={18} strokeWidth={3} />
 				</NativePressable>
 			)}
 		</View>

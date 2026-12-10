@@ -1,4 +1,5 @@
 export type { LucideIcon, LucideProps } from 'lucide-react-native';
+export { default as ArrowUpDown } from 'lucide-react-native/icons/arrow-up-down';
 export { default as Bug } from 'lucide-react-native/icons/bug';
 export { default as Check } from 'lucide-react-native/icons/check';
 export { default as ChevronDown } from 'lucide-react-native/icons/chevron-down';
@@ -13,7 +14,6 @@ export { default as Cog } from 'lucide-react-native/icons/cog';
 export { default as Copyright } from 'lucide-react-native/icons/circle-letter-c';
 export { default as Droplet } from 'lucide-react-native/icons/droplet';
 export { default as FileText } from 'lucide-react-native/icons/file-text';
-export { default as GripVertical } from 'lucide-react-native/icons/grip-vertical';
 export { default as Gauge } from 'lucide-react-native/icons/gauge';
 export { default as Info } from 'lucide-react-native/icons/info';
 export { default as Languages } from 'lucide-react-native/icons/languages';
