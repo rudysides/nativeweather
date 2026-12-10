@@ -6,6 +6,7 @@ import { clsx } from 'clsx';
 import { ArrowDownIcon } from '../icons/ui/ArrowDownIcon';
 import { ArrowUpIcon } from '../icons/ui/ArrowUpIcon';
 import { Text } from '../common/Text';
+import { ConditionPill } from './ConditionPill';
 import { WeatherIcon } from '../../utils/mappings/weatherIcons';
 import { WeatherLandscape } from '../../utils/mappings/landscapes';
 
@@ -31,7 +32,13 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 	const condition = t(getConditionLabelKey(code, isDay));
 
 	return (
-		<View className={clsx('items-center gap-2 overflow-hidden rounded-3xl p-4', !isCurrent && 'gap-0', className)}>
+		<View
+			className={clsx(
+				'items-center gap-2 overflow-hidden rounded-3xl px-4 pt-3 pb-4',
+				!isCurrent && 'gap-0',
+				className
+			)}
+		>
 			<View pointerEvents="none" className="absolute inset-0 items-center">
 				<View className="absolute -bottom-6 scale-x-200 web:-bottom-2.5">
 					<WeatherLandscape code={code} isDay={isDay} />
@@ -49,7 +56,7 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 				</View>
 			)}
 
-			<View className="flex-row items-center justify-center gap-4">
+			<View className="mb-14 flex-row items-center justify-center gap-4">
 				<WeatherIcon code={code} isDay={isDay} size={100} strokeWidth={0} />
 				<View className="items-center">
 					<Text type="display" className="pl-3 text-white" style={textOutline}>
@@ -74,11 +81,7 @@ export const MainWeather = ({ weather, dayIndex, className }: MainWeatherProps) 
 				</View>
 			</View>
 
-			<View className="rounded-3xl border border-white/20 bg-white/15 px-4 py-2 web:backdrop-blur-lg">
-				<Text type="title" className="text-white" style={textOutline}>
-					{condition}
-				</Text>
-			</View>
+			<ConditionPill condition={condition} />
 		</View>
 	);
 };
