@@ -27,7 +27,7 @@ const PollutantTile = ({ id, current, onOpen }: PollutantTileProps) => {
 			onPress={() => onOpen(id)}
 			className="aspect-square grow basis-[40%] justify-between rounded-3xl border border-hairline p-4 md:basis-[28%]"
 		>
-			<View className="min-w-0 gap-3">
+			<View className="min-w-0 gap-2">
 				<CardHeader header={label} />
 				<View>
 					<Text type="data" numberOfLines={1}>
