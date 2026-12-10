@@ -17,9 +17,6 @@
 		"titleshort": "IKO"
 	},
 	"datasource": {
-		"weatherapi": "Aktuální počasí",
-		"openmeteo": "Meteorologická data a počasí",
-		"openfreemap": "Mapové podklady",
 		"title": "Zdroje dat"
 	},
 	"feedback": {
@@ -45,7 +42,7 @@
 		"title": "Jazyk"
 	},
 	"legal": {
-		"title": "Právní informace"
+		"title": "Soukromí a podmínky"
 	},
 	"localweather": "Místní počasí",
 	"privacyPolicy": "Ochrana osobních údajů",

@@ -17,9 +17,6 @@
 		"titleshort": "AQI"
 	},
 	"datasource": {
-		"weatherapi": "Aktuelles Wetter",
-		"openmeteo": "Wetterdaten",
-		"openfreemap": "Kartendaten",
 		"title": "Datenquellen"
 	},
 	"feedback": {
@@ -45,7 +42,7 @@
 		"title": "Sprache"
 	},
 	"legal": {
-		"title": "Rechtliches"
+		"title": "Datenschutz & Bedingungen"
 	},
 	"localweather": "Mein Standort",
 	"privacyPolicy": "Datenschutz",

@@ -17,9 +17,6 @@
 		"titleshort": "Qualité de l’air"
 	},
 	"datasource": {
-		"weatherapi": "Météo actuelle",
-		"openmeteo": "Données météorologiques et météo",
-		"openfreemap": "Fonds de carte",
 		"title": "Sources de données"
 	},
 	"feedback": {
@@ -45,7 +42,7 @@
 		"title": "Langue"
 	},
 	"legal": {
-		"title": "Informations légales"
+		"title": "Confidentialité et conditions"
 	},
 	"localweather": "Météo locale",
 	"privacyPolicy": "Politique de confidentialité",
