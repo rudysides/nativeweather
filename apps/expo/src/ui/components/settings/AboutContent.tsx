@@ -16,7 +16,6 @@ import { SettingsRow, TileIcon } from './SettingsRow';
 
 interface DataSource {
 	name: string;
-	subtitleKey: string;
 	logo: ReactNode;
 	url: string;
 }
@@ -24,19 +23,16 @@ interface DataSource {
 const dataSources: DataSource[] = [
 	{
 		name: 'Weather API',
-		subtitleKey: 'datasource.weatherapi',
 		logo: <WeatherAPILogo />,
 		url: 'https://www.weatherapi.com/',
 	},
 	{
 		name: 'OpenMeteo API',
-		subtitleKey: 'datasource.openmeteo',
 		logo: <OpenMeteoLogo colorClassName="accent-label" />,
 		url: 'https://open-meteo.com/',
 	},
 	{
 		name: 'OpenFreeMap',
-		subtitleKey: 'datasource.openfreemap',
 		logo: <OpenFreeMapLogo />,
 		url: 'https://openfreemap.org/',
 	},
@@ -48,18 +44,14 @@ interface DataSourceRowProps {
 }
 
 const DataSourceRow = ({ source, onOpen }: DataSourceRowProps) => {
-	const { t } = useTranslate('settings');
-	const { name, subtitleKey, logo, url } = source;
+	const { name, logo, url } = source;
 
 	return (
-		<Pressable onPress={() => onOpen(url)} accessibilityRole="link" className="flex-row items-center gap-4 p-4">
-			<View className="w-10 items-center">{logo}</View>
-			<View className="min-w-0 flex-1 gap-1">
-				<Text type="sectiontitle">{name}</Text>
-				<Text type="caption" className="opacity-70">
-					{t(subtitleKey)}
-				</Text>
-			</View>
+		<Pressable onPress={() => onOpen(url)} accessibilityRole="link" className="flex-row items-center gap-3 p-4">
+			<View className="size-9 items-center justify-center rounded-xl bg-tertiary-system-background">{logo}</View>
+			<Text type="body" className="min-w-0 flex-1 font-semibold">
+				{name}
+			</Text>
 			<ChevronIcon colorClassName="accent-label" size={26} />
 		</Pressable>
 	);

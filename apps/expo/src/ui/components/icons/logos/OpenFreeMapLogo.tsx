@@ -2,7 +2,7 @@ import Svg, { Path } from 'react-native-svg';
 
 export const OpenFreeMapLogo = () => {
 	return (
-		<Svg width={35} height={35} viewBox="0 0 150 150">
+		<Svg width={20} height={20} viewBox="0 0 150 150">
 			<Path
 				fill="rgb(192,157,107)"
 				stroke="rgb(192,157,107)"
