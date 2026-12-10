@@ -13,10 +13,10 @@
 		"windows": [
 			{
 				"title": "NativeWeather",
-				"width": 1164,
-				"height": 786,
-				"minWidth": 1024,
-				"minHeight": 640,
+				"width": 1180,
+				"height": 827,
+				"minWidth": 1180,
+				"minHeight": 827,
 				"titleBarStyle": "Overlay",
 				"hiddenTitle": true,
 				"trafficLightPosition": { "x": 18, "y": 29 }

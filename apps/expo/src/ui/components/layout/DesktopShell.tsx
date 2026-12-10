@@ -60,7 +60,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 
 	return (
 		<View className="flex-1 flex-row bg-screen-background">
-			<View className="w-85 border-r border-hairline bg-sidebar-background lg:w-96 xl:w-112">
+			<View className="w-78 border-r border-hairline bg-sidebar-background lg:w-88 xl:w-100">
 				<View
 					{...dragRegion}
 					className={clsx(
