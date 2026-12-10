@@ -1,5 +1,4 @@
 import type { City } from '@nativeweather/types';
-import { useTranslate } from '@tolgee/react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../common/Text';
 
@@ -21,27 +20,20 @@ interface SuggestedCitiesProps {
 }
 
 export const SuggestedCities = ({ onOpen }: SuggestedCitiesProps) => {
-	const { t } = useTranslate('common');
-
 	return (
-		<View className="items-center gap-3">
-			<Text type="body" className="font-medium">
-				{t('status.suggested')}
-			</Text>
-			<View className="flex-row flex-wrap justify-center gap-2">
-				{suggestedCities.map(({ label, city }) => (
-					<Pressable
-						key={label}
-						onPress={() => onOpen(city)}
-						accessibilityRole="link"
-						className="rounded-3xl bg-primary-blue px-4 py-3 active:opacity-80 web:cursor-pointer web:hover:opacity-90"
-					>
-						<Text type="body" className="text-ui-foreground">
-							{label}
-						</Text>
-					</Pressable>
-				))}
-			</View>
+		<View className="flex-row flex-wrap justify-center gap-2">
+			{suggestedCities.map(({ label, city }) => (
+				<Pressable
+					key={label}
+					onPress={() => onOpen(city)}
+					accessibilityRole="link"
+					className="rounded-3xl bg-primary-blue px-4 py-3 active:opacity-80 web:cursor-pointer web:hover:opacity-90"
+				>
+					<Text type="body" className="font-medium text-ui-foreground">
+						{label}
+					</Text>
+				</Pressable>
+			))}
 		</View>
 	);
 };

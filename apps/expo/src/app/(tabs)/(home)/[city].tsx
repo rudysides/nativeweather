@@ -116,7 +116,7 @@ const CityWeather = (params: CityParams) => {
 	const screenOptions = {
 		title: weather?.location.name ?? '',
 		headerBackVisible: Platform.OS !== 'ios',
-		headerTransparent: Platform.OS === 'ios' && (Boolean(sky) || !error),
+		headerTransparent: Platform.OS === 'ios',
 		headerShadowVisible: !sky,
 		headerTitleStyle: sky ? { color: 'white' } : undefined,
 		headerStyle: sky ? { backgroundColor: sky } : undefined,

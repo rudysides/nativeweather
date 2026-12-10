@@ -36,8 +36,7 @@
 			"title": "Vous êtes hors ligne",
 			"message": "Vérifiez votre connexion Internet et réessayez."
 		},
-		"retry": "Réessayer",
-		"suggested": "Villes suggérées"
+		"retry": "Réessayer"
 	},
 	"tab": {
 		"home": "Accueil",

@@ -36,8 +36,7 @@
 			"title": "您处于离线状态",
 			"message": "请检查网络连接后重试。"
 		},
-		"retry": "重试",
-		"suggested": "推荐城市"
+		"retry": "重试"
 	},
 	"tab": {
 		"home": "首页",

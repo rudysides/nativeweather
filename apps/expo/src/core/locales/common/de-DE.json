@@ -36,8 +36,7 @@
 			"title": "Du bist offline",
 			"message": "Prüfe deine Internetverbindung und versuche es erneut."
 		},
-		"retry": "Erneut versuchen",
-		"suggested": "Vorschläge"
+		"retry": "Erneut versuchen"
 	},
 	"tab": {
 		"home": "Start",

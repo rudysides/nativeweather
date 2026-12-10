@@ -19,7 +19,7 @@ export const StatusView = ({ icon, title, message, children }: StatusViewProps) 
 	const Icon = icons[icon];
 
 	return (
-		<View role="status" className="w-full items-center gap-6 border border-amber-600">
+		<View role="status" className="w-full items-center gap-6">
 			<View className="items-center gap-4">
 				<Icon />
 				<View className="max-w-md items-center gap-2">

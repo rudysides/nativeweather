@@ -36,8 +36,7 @@
 			"title": "You're offline",
 			"message": "Check your internet connection and try again."
 		},
-		"retry": "Try again",
-		"suggested": "Suggested cities"
+		"retry": "Try again"
 	},
 	"tab": {
 		"home": "Home",

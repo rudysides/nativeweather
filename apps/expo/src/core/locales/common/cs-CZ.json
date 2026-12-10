@@ -36,8 +36,7 @@
 			"title": "Jste offline",
 			"message": "Zkontrolujte připojení k internetu a zkuste to znovu."
 		},
-		"retry": "Zkusit znovu",
-		"suggested": "Doporučená města"
+		"retry": "Zkusit znovu"
 	},
 	"tab": {
 		"home": "Domů",
