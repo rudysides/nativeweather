@@ -5,7 +5,7 @@ import { CityList } from './CityList';
 import { SearchField } from './SearchField';
 
 export const HeaderSearch = () => {
-	const { query, setQuery, cities, selectCity, removeCity, submit } = useCitySelection();
+	const { query, setQuery, cities, selectCity, submit } = useCitySelection();
 	const [focused, setFocused] = useState(false);
 	const blurTimeout = useRef<number>(undefined);
 
@@ -24,7 +24,7 @@ export const HeaderSearch = () => {
 			<SearchField value={query} onChangeText={setQuery} onSubmit={() => void submit()} onFocusChange={onFocusChange} />
 			{showResults && (
 				<View className="absolute top-full z-50 mt-3 w-full">
-					<CityList cities={cities} onSelect={selectCity} onRemove={removeCity} />
+					<CityList cities={cities} onSelect={selectCity} />
 				</View>
 			)}
 		</>

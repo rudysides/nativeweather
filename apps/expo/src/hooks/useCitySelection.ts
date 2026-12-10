@@ -7,7 +7,7 @@ import { openCity } from '@/navigation';
 
 export const useCitySelection = () => {
 	const { t } = useTranslate('common');
-	const { query, setQuery, suggestions, recents, addRecent, removeRecent } = useCitySearch();
+	const { query, setQuery, suggestions, recents, addRecent } = useCitySearch();
 
 	const selectCity = (city: City) => {
 		addRecent(city);
@@ -31,9 +31,7 @@ export const useCitySelection = () => {
 		openCity(weather.location);
 	};
 
-	const isSearching = Boolean(query.trim());
-	const cities = isSearching ? suggestions : recents;
-	const removeCity = isSearching ? undefined : removeRecent;
+	const cities = query.trim() ? suggestions : recents;
 
-	return { query, setQuery, cities, selectCity, removeCity, submit };
+	return { query, setQuery, cities, selectCity, submit };
 };

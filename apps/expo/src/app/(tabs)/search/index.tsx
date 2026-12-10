@@ -7,7 +7,7 @@ import { useCitySelection } from '@/hooks/useCitySelection';
 
 export default function SearchScreen() {
 	const { t } = useTranslate('common');
-	const { query, setQuery, cities, selectCity, removeCity, submit } = useCitySelection();
+	const { query, setQuery, cities, selectCity, submit } = useCitySelection();
 	const isWeb = Platform.OS === 'web';
 	const autoFocus = isWeb && isTauri();
 
@@ -16,7 +16,7 @@ export default function SearchScreen() {
 			<View className={clsx('gap-4', desktopWidth)}>
 				{isWeb && <Text type="screentitle">{t('search.title')}</Text>}
 				<SearchField value={query} onChangeText={setQuery} onSubmit={() => void submit()} autoFocus={autoFocus} />
-				<CityList cities={cities} onSelect={selectCity} onRemove={removeCity} />
+				<CityList cities={cities} onSelect={selectCity} />
 			</View>
 		</ScreenWrapper>
 	);
