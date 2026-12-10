@@ -63,18 +63,22 @@ export const HeroSkeleton = () => {
 	const threeColumns = useThreeColumns();
 	const { width } = useWindowDimensions();
 	const isIOS = Platform.OS === 'ios';
+	const isWeb = Platform.OS === 'web';
 	const bleed = isIOS && width < 768;
 
 	return (
 		<View className={clsx('gap-4', desktopWidth)} role="status">
 			<View className="gap-4 md:flex-row">
 				<View className="gap-4 md:flex-1">
-					<View className={clsx('-mx-4 -mt-2 md:mx-0 web:mx-0 web:mt-0', isIOS ? 'h-58' : 'h-72')}>
-						<View className={clsx('absolute inset-x-0 bottom-0', bleed ? '-top-60' : 'top-0')}>
-							<Skeleton fill className="rounded-none md:rounded-3xl web:rounded-3xl" />
+					{isWeb ? (
+						<Skeleton className="h-72" />
+					) : (
+						<View className={clsx('-mx-4 -mt-2 md:mx-0', isIOS ? 'h-58' : 'h-72')}>
+							<View className={clsx('absolute inset-x-0 bottom-0', bleed ? '-top-60' : 'top-0')}>
+								<Skeleton fill className="rounded-none md:rounded-3xl" />
+							</View>
 						</View>
-					</View>
-					<Skeleton className="h-20" />
+					)}
 					<Skeleton className="h-28" />
 					<Skeleton className="h-52" />
 					{!threeColumns && <Skeleton className="h-32" />}
