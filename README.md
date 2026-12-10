@@ -18,7 +18,7 @@
 | iOS      | Coming soon (not on the App Store yet)                                                                    |
 | Android  | Coming soon (not on Google Play yet)                                                                      |
 
-Every platform shares one version (currently 3.0.0). Tauri can also build for Windows and Linux, but those builds are not released.
+Every platform shares one version (currently 2.0.0). Tauri can also build for Windows and Linux, but those builds are not released.
 
 ## Project Structure
 
