@@ -121,7 +121,7 @@ export const AboutContent = ({ openUrl = (url) => void Linking.openURL(url) }: A
 				<Text type="caption">© {year}</Text>
 				<NativePressable onPress={() => openUrl('https://bitwebs.pages.dev')} accessibilityRole="link">
 					<Text type="caption" className="web:hover:underline">
-						bitwebs
+						BitWebs
 					</Text>
 				</NativePressable>
 			</View>

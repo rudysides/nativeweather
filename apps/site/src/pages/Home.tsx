@@ -87,7 +87,7 @@ const HomePage = () => {
 			<Text as="p" className="text-sm opacity-60">
 				© {currentYear}{' '}
 				<a href="https://bitwebs.pages.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
-					bitwebs
+					BitWebs
 				</a>
 			</Text>
 			<DownloadModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
