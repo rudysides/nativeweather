@@ -1,6 +1,6 @@
 {
 	"name": "nativeweather",
-	"version": "2.1.2",
+	"version": "3.0.0",
 	"private": true,
 	"scripts": {
 		"lint": "pnpm --recursive --if-present run lint",
