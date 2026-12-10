@@ -23,7 +23,13 @@ export const DesktopSidebar = () => {
 	return (
 		<>
 			{showLocalWeather && <LocalWeather error={error} onOpen={openCity} gridClassName={sidebarGrid} />}
-			<FavoriteCities favorites={favorites} onOpen={openCity} onRemove={onRemove} gridClassName={sidebarGrid} />
+			<FavoriteCities
+				favorites={favorites}
+				onOpen={openCity}
+				onRemove={onRemove}
+				gridClassName={sidebarGrid}
+				columns={1}
+			/>
 		</>
 	);
 };

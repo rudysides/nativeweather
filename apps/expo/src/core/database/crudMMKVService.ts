@@ -75,3 +75,9 @@ export const removeFavoriteCity = (city: City) => {
 	saveFavoriteCities(updatedFavorites);
 	return true;
 };
+
+export const reorderFavoriteCities = (cities: City[]) => {
+	const missing = getFavoriteCities().filter((fav) => !cities.some((city) => isSameCity(city, fav)));
+
+	saveFavoriteCities([...cities, ...missing]);
+};

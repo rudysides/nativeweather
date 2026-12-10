@@ -2,9 +2,10 @@ import { getCityRegion } from '@/core';
 import type { FavoriteCity } from '@/core';
 import type { City } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
-import { Check, Trash2 } from '@/ui/components/icons/lucide';
+import { Check, GripVertical, Trash2 } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
-import { Pressable as NativePressable, View } from 'react-native';
+import { Platform, Pressable as NativePressable, useWindowDimensions, View } from 'react-native';
+import Sortable from 'react-native-sortables';
 import { withUniwind } from 'uniwind';
 import { CardSkeleton } from '../common/CardSkeleton';
 import { Pressable } from '../common/Pressable';
@@ -15,11 +16,13 @@ import { CityWeatherCard, cityCardGrid } from './CityWeatherCard';
 
 const CheckIcon = withUniwind(Check);
 const TrashIcon = withUniwind(Trash2);
+const GripIcon = withUniwind(GripVertical);
 
 interface FavoritesState {
 	favoritesData: FavoriteCity[];
 	favoriteCount: number;
 	loading: boolean;
+	handleReorder: (data: FavoriteCity[]) => void;
 }
 
 interface FavoriteCitiesProps {
@@ -27,6 +30,7 @@ interface FavoriteCitiesProps {
 	onOpen: (city: City) => void;
 	onRemove: (city: City) => void;
 	gridClassName?: string;
+	columns?: number;
 }
 
 interface FavoriteCardProps extends FavoriteCity {
@@ -35,19 +39,36 @@ interface FavoriteCardProps extends FavoriteCity {
 	onRemove: (city: City) => void;
 }
 
+const getResponsiveColumns = (width: number) => {
+	if (Platform.OS !== 'web') return 1;
+	if (width >= 1280) return 4;
+	if (width >= 1024) return 3;
+
+	return width >= 768 ? 2 : 1;
+};
+
+const getCityKey = ({ city }: FavoriteCity) => `${city.name}-${city.region}-${city.country}`;
+
 const FavoriteCard = ({ city, weather, editing, onOpen, onRemove }: FavoriteCardProps) => {
 	const { t } = useTranslate('common');
 	const region = getCityRegion(city);
 
 	return (
 		<View>
-			<CityWeatherCard name={city.name} region={region} weather={weather} onPress={() => onOpen(city)} />
+			<CityWeatherCard name={city.name} region={region} weather={weather} onPress={() => !editing && onOpen(city)} />
+			{editing && (
+				<Sortable.Handle style={{ position: 'absolute', left: 0, bottom: -9 }}>
+					<View className="rounded-full bg-system-gray p-1 web:cursor-grab web:active:cursor-grabbing">
+						<GripIcon colorClassName="accent-ui-foreground" size={22} />
+					</View>
+				</Sortable.Handle>
+			)}
 			{editing && (
 				<NativePressable
 					onPress={() => onRemove(city)}
 					accessibilityRole="button"
 					accessibilityLabel={t('favorites.delete')}
-					className="absolute right-0 -bottom-2 rounded-full bg-system-red p-1 web:cursor-pointer web:hover:opacity-80"
+					className="absolute right-0 -bottom-[9px] rounded-full bg-system-red p-1 web:cursor-pointer web:hover:opacity-80"
 				>
 					<TrashIcon colorClassName="accent-ui-foreground" size={22} />
 				</NativePressable>
@@ -56,10 +77,17 @@ const FavoriteCard = ({ city, weather, editing, onOpen, onRemove }: FavoriteCard
 	);
 };
 
-export const FavoriteCities = ({ favorites, onOpen, onRemove, gridClassName = cityCardGrid }: FavoriteCitiesProps) => {
+export const FavoriteCities = ({
+	favorites,
+	onOpen,
+	onRemove,
+	gridClassName = cityCardGrid,
+	columns,
+}: FavoriteCitiesProps) => {
 	const { t } = useTranslate('common');
+	const { width } = useWindowDimensions();
 	const [editing, setEditing] = useState(false);
-	const { favoritesData, favoriteCount, loading } = favorites;
+	const { favoritesData, favoriteCount, loading, handleReorder } = favorites;
 	const isEmpty = favoritesData.length === 0;
 	const emptyMessage = t(favoriteCount > 0 ? 'favorites.error' : 'favorites.nosaved');
 	const skeletons = loading && isEmpty ? Array.from({ length: favoriteCount }, (_, index) => index) : [];
@@ -90,21 +118,27 @@ export const FavoriteCities = ({ favorites, onOpen, onRemove, gridClassName = ci
 					</Text>
 				</RoundView>
 			)}
-			<View className={gridClassName}>
-				{skeletons.map((index) => (
-					<CardSkeleton key={index} />
-				))}
-				{favoritesData.map(({ city, weather }) => (
-					<FavoriteCard
-						key={`${city.name}-${city.region}-${city.country}`}
-						city={city}
-						weather={weather}
-						editing={editing}
-						onOpen={onOpen}
-						onRemove={onRemove}
-					/>
-				))}
-			</View>
+			{editing ? (
+				<Sortable.Grid
+					data={favoritesData}
+					keyExtractor={getCityKey}
+					columns={columns ?? getResponsiveColumns(width)}
+					rowGap={16}
+					columnGap={16}
+					customHandle
+					onDragEnd={({ data }) => handleReorder(data)}
+					renderItem={({ item }) => <FavoriteCard {...item} editing onOpen={onOpen} onRemove={onRemove} />}
+				/>
+			) : (
+				<View className={gridClassName}>
+					{skeletons.map((index) => (
+						<CardSkeleton key={index} />
+					))}
+					{favoritesData.map((item) => (
+						<FavoriteCard key={getCityKey(item)} {...item} editing={false} onOpen={onOpen} onRemove={onRemove} />
+					))}
+				</View>
+			)}
 		</View>
 	);
 };

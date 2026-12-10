@@ -1,5 +1,10 @@
 import { fetchWeather } from '@nativeweather/api';
-import { getFavoriteCities, isSameCity, removeFavoriteCity } from '../../database/crudMMKVService';
+import {
+	getFavoriteCities,
+	isSameCity,
+	removeFavoriteCity,
+	reorderFavoriteCities,
+} from '../../database/crudMMKVService';
 import { useFavoriteCitiesValue, useStorageBoolean } from '../../database/useStorage';
 import type { City, CityCard } from '@nativeweather/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -77,6 +82,11 @@ export const useFavoriteCityWeather = ({ refresh = false }: UseFavoriteCityWeath
 		return removeFavoriteCity(city);
 	};
 
+	const handleReorder = (data: FavoriteCity[]) => {
+		setFavoritesData(data);
+		reorderFavoriteCities(data.map(({ city }) => city));
+	};
+
 	useEffect(() => {
 		if (!refresh || favoriteCitiesValue === undefined) return;
 		const timeout = setTimeout(() => void refreshFavoriteCities({ showLoading: false }), 0);
@@ -93,5 +103,6 @@ export const useFavoriteCityWeather = ({ refresh = false }: UseFavoriteCityWeath
 		loading,
 		refreshFavoriteCities,
 		handleRemoveCity,
+		handleReorder,
 	};
 };

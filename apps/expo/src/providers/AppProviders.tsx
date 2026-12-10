@@ -16,6 +16,7 @@ import { Tolgee, TolgeeProvider } from '@tolgee/react';
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Uniwind, useUniwind } from 'uniwind';
 import { useCssColors } from '@/ui/utils/useCssColors';
 
@@ -97,12 +98,14 @@ export const AppProviders = ({ children }: AppProvidersProps) => {
 	useEffect(initStorageDefaults, []);
 
 	return (
-		<I18nProvider>
-			<AppThemeProvider>
-				{children}
-				<WidgetSync />
-				<Toaster />
-			</AppThemeProvider>
-		</I18nProvider>
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<I18nProvider>
+				<AppThemeProvider>
+					{children}
+					<WidgetSync />
+					<Toaster />
+				</AppThemeProvider>
+			</I18nProvider>
+		</GestureHandlerRootView>
 	);
 };
