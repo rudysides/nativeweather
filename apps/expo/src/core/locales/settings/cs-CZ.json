@@ -7,10 +7,12 @@
 	"airquality": {
 		"american": "Americký index",
 		"european": "Evropský index",
+		"indexes": "Indexy",
 		"no2": "Oxid dusičitý",
 		"ozone": "Ozon",
 		"pm10": "Jemné částice < 10 µm",
 		"pm25": "Jemné částice < 2,5 µm",
+		"pollutants": "Znečišťující látky",
 		"title": "Kvalita ovzduší",
 		"titleshort": "IKO"
 	},

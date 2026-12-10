@@ -27,6 +27,7 @@ interface SettingValue {
 	hint?: string;
 	tileClassName?: string;
 	shortName?: string;
+	sectionKey?: string;
 }
 
 interface SettingTile {
@@ -111,17 +112,39 @@ const settingOptions: Record<SettingOptionKey, SettingOption> = {
 		tile: { icon: <AirQualitySettingsIcon />, className: blue },
 		valueTileClassName: flagTile,
 		values: [
-			{ value: 'EU', labelKey: 'airquality.european', icon: <EUFLag /> },
-			{ value: 'US', labelKey: 'airquality.american', icon: <USAFlag /> },
-			{ value: 'pm25', labelKey: 'airquality.pm25', icon: <Pm25Icon />, shortName: 'PM2.5', tileClassName: blue },
-			{ value: 'pm10', labelKey: 'airquality.pm10', icon: <Pm10Icon />, shortName: 'PM10', tileClassName: blue },
-			{ value: 'o3', labelKey: 'airquality.ozone', icon: <OzoneIcon />, shortName: 'O3', tileClassName: blue },
+			{ value: 'EU', labelKey: 'airquality.european', icon: <EUFLag />, sectionKey: 'airquality.indexes' },
+			{ value: 'US', labelKey: 'airquality.american', icon: <USAFlag />, sectionKey: 'airquality.indexes' },
+			{
+				value: 'pm25',
+				labelKey: 'airquality.pm25',
+				icon: <Pm25Icon />,
+				shortName: 'PM2.5',
+				tileClassName: blue,
+				sectionKey: 'airquality.pollutants',
+			},
+			{
+				value: 'pm10',
+				labelKey: 'airquality.pm10',
+				icon: <Pm10Icon />,
+				shortName: 'PM10',
+				tileClassName: blue,
+				sectionKey: 'airquality.pollutants',
+			},
+			{
+				value: 'o3',
+				labelKey: 'airquality.ozone',
+				icon: <OzoneIcon />,
+				shortName: 'O3',
+				tileClassName: blue,
+				sectionKey: 'airquality.pollutants',
+			},
 			{
 				value: 'no2',
 				labelKey: 'airquality.no2',
 				icon: <NitrogenDioxideIcon />,
 				shortName: 'NO2',
 				tileClassName: blue,
+				sectionKey: 'airquality.pollutants',
 			},
 		],
 	},

@@ -7,10 +7,12 @@
 	"airquality": {
 		"american": "Amerykański indeks",
 		"european": "Europejski indeks",
+		"indexes": "Indeksy",
 		"no2": "Dwutlenek azotu",
 		"ozone": "Ozon",
 		"pm10": "Pył zawieszony PM10",
 		"pm25": "Pył drobny PM2,5",
+		"pollutants": "Zanieczyszczenia",
 		"title": "Jakość powietrza",
 		"titleshort": "Jakość powietrza"
 	},

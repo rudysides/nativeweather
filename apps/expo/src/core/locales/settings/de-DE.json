@@ -7,10 +7,12 @@
 	"airquality": {
 		"american": "Amerikanischer Index",
 		"european": "Europäischer Index",
+		"indexes": "Indizes",
 		"no2": "Stickstoffdioxid",
 		"ozone": "Ozon",
 		"pm10": "Feinstaub PM10",
 		"pm25": "Feinstaub PM2,5",
+		"pollutants": "Schadstoffe",
 		"title": "Luftqualität",
 		"titleshort": "AQI"
 	},

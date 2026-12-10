@@ -7,10 +7,12 @@
 	"airquality": {
 		"american": "American index",
 		"european": "European index",
+		"indexes": "Indexes",
 		"no2": "Nitrogen Dioxide",
 		"ozone": "Ozone",
 		"pm10": "Fine particles < 10 µm",
 		"pm25": "Fine particles < 2.5 µm",
+		"pollutants": "Pollutants",
 		"title": "Air quality",
 		"titleshort": "AQI"
 	},
