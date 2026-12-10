@@ -4,6 +4,7 @@ import type { City } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
 import { ArrowUpDown, Check, Minus } from '@/ui/components/icons/lucide';
 import { useState } from 'react';
+import { clsx } from 'clsx';
 import { Platform, Pressable as NativePressable, useWindowDimensions, View } from 'react-native';
 import Sortable from 'react-native-sortables';
 import { withUniwind } from 'uniwind';
@@ -31,6 +32,7 @@ interface FavoriteCitiesProps {
 	onRemove: (city: City) => void;
 	gridClassName?: string;
 	columns?: number;
+	editButtonClassName?: string;
 }
 
 interface FavoriteCardProps extends FavoriteCity {
@@ -94,6 +96,7 @@ export const FavoriteCities = ({
 	onRemove,
 	gridClassName = cityCardGrid,
 	columns,
+	editButtonClassName = 'border border-hairline',
 }: FavoriteCitiesProps) => {
 	const { t } = useTranslate('common');
 	const { width } = useWindowDimensions();
@@ -112,7 +115,7 @@ export const FavoriteCities = ({
 					<Pressable
 						onPress={toggleEditing}
 						accessibilityRole="button"
-						className="items-center justify-center rounded-full border border-hairline p-1.5"
+						className={clsx('items-center justify-center rounded-full p-1.5', editButtonClassName)}
 					>
 						{editing ? (
 							<CheckIcon colorClassName="accent-label" size={24} />

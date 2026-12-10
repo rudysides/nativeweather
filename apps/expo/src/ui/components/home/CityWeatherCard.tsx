@@ -32,7 +32,7 @@ export const CityWeatherCard = ({ name, region, weather, onPress, accessory }: C
 	return (
 		<Pressable
 			onPress={onPress}
-			className="min-h-33.5 w-full flex-row items-center gap-4 rounded-3xl p-4 select-none active:opacity-80 web:hover:opacity-90"
+			className="min-h-32 w-full flex-row items-center gap-4 rounded-3xl px-4 py-3 select-none active:opacity-80 web:hover:opacity-90"
 			style={{ backgroundColor: `${sky}E6` }}
 		>
 			<View className="flex-1 gap-1">

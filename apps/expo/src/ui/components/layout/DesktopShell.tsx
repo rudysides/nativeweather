@@ -13,7 +13,6 @@ const SettingsIcon = withUniwind(Settings);
 
 interface DesktopShellProps {
 	sidebar: ReactNode;
-	onOpenHome: () => void;
 	onOpenSearch: () => void;
 	onOpenSettings: () => void;
 	children: ReactNode;
@@ -32,12 +31,15 @@ const IconButton = ({ children, label, onPress, className }: IconButtonProps) =>
 			onPress={onPress}
 			accessibilityRole="button"
 			accessibilityLabel={label}
-			className={clsx('size-10 items-center justify-center rounded-full border border-hairline', className)}
+			className={clsx('items-center justify-center rounded-full', sidebarButton, className)}
 		>
 			{children}
 		</Pressable>
 	);
 };
+
+export const sidebarButton =
+	'size-9 border border-hairline bg-secondary-system-background dark:bg-tertiary-system-background web:hover:opacity-80';
 
 const overlayTitleBar = typeof navigator !== 'undefined' && (navigator.userAgent?.includes('Mac') ?? false);
 
@@ -45,13 +47,8 @@ const dragRegion = { dataSet: { tauriDragRegion: 'deep' } };
 
 const contentHeader = <View className="h-2" />;
 
-export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings, children }: DesktopShellProps) => {
+export const DesktopShell = ({ sidebar, onOpenSearch, onOpenSettings, children }: DesktopShellProps) => {
 	const { t } = useTranslate('common');
-	const logo = (
-		<Pressable onPress={onOpenHome} accessibilityRole="link" className="bg-transparent">
-			<NativeWeatherLogo colorClassName="accent-label" />
-		</Pressable>
-	);
 	const settingsButton = (
 		<IconButton label={t('tab.settings')} onPress={onOpenSettings}>
 			<SettingsIcon colorClassName="accent-label" size={22} />
@@ -65,7 +62,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 					{...dragRegion}
 					className={clsx('flex-row items-center justify-between p-4 lg:px-5 xl:px-6', overlayTitleBar && 'pt-10')}
 				>
-					{logo}
+					<NativeWeatherLogo colorClassName="accent-label" />
 					{settingsButton}
 				</View>
 				<ScrollView className="flex-1" contentContainerClassName="gap-4 px-4 lg:px-5 xl:px-6 pb-20">
@@ -76,7 +73,7 @@ export const DesktopShell = ({ sidebar, onOpenHome, onOpenSearch, onOpenSettings
 						onPress={onOpenSearch}
 						accessibilityRole="button"
 						accessibilityLabel={t('tab.search')}
-						className="size-12 items-center justify-center rounded-full bg-primary-blue active:opacity-80 web:cursor-pointer web:hover:opacity-90"
+						className="size-12 items-center justify-center rounded-full border border-hairline bg-primary-blue active:opacity-80 web:cursor-pointer web:hover:opacity-90"
 					>
 						<SearchIcon colorClassName="accent-ui-foreground" size={24} />
 					</NativePressable>

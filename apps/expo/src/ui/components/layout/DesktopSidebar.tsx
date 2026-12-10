@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { create } from 'zustand';
 import { FavoriteCities } from '../home/FavoriteCities';
 import { LocalWeather } from '../home/LocalWeather';
+import { sidebarButton } from './DesktopShell';
 import { useHomeLists } from '@/hooks/useHomeLists';
 import { openCity, replaceWithCity } from '@/navigation';
 
@@ -29,6 +30,7 @@ export const DesktopSidebar = () => {
 				onRemove={onRemove}
 				gridClassName={sidebarGrid}
 				columns={1}
+				editButtonClassName={sidebarButton}
 			/>
 		</>
 	);

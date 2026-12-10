@@ -14,12 +14,7 @@ export default function TabsLayout() {
 
 	if (isTauri()) {
 		return (
-			<DesktopShell
-				sidebar={<DesktopSidebar />}
-				onOpenHome={openHome}
-				onOpenSearch={openSearch}
-				onOpenSettings={openSettings}
-			>
+			<DesktopShell sidebar={<DesktopSidebar />} onOpenSearch={openSearch} onOpenSettings={openSettings}>
 				<Slot />
 			</DesktopShell>
 		);
