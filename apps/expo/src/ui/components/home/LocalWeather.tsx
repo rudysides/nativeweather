@@ -4,7 +4,6 @@ import type { City } from '@nativeweather/types';
 import { useTranslate } from '@tolgee/react';
 import { View } from 'react-native';
 import { CardSkeleton } from '../common/CardSkeleton';
-import { RoundView } from '../common/RoundView';
 import { Text } from '../common/Text';
 import { CityWeatherCard, cityCardGrid } from './CityWeatherCard';
 
@@ -16,14 +15,14 @@ const LocalWeatherError = ({ error }: LocalWeatherErrorProps) => {
 	const { t } = useTranslate('weather');
 
 	return (
-		<RoundView className="min-h-33.5 justify-center gap-2 p-4">
+		<View className="min-h-32 justify-center gap-2 rounded-3xl border border-system-red/30 bg-system-red/15 p-4">
 			<Text type="body" className="text-center font-semibold text-system-red">
 				{t(`localweather.error.${error}.title`)}
 			</Text>
 			<Text type="body" className="text-center">
 				{t(`localweather.error.${error}.message`)}
 			</Text>
-		</RoundView>
+		</View>
 	);
 };
 
