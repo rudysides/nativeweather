@@ -30,9 +30,10 @@ const loadingPillDelayMs = 2000;
 
 interface MapLibreViewProps {
 	interactive?: boolean;
+	inModal?: boolean;
 }
 
-export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
+export const MapLibreView = ({ interactive = false, inModal = false }: MapLibreViewProps) => {
 	const { t } = useTranslate('weather');
 	const location = useWeather((state) => state.weatherData?.location);
 	const { weatherPoint, requestWeatherPoint, clearWeatherPoint } = useMapWeatherPoint(t('wind.current.gust'));
@@ -138,7 +139,7 @@ export const MapLibreView = ({ interactive = false }: MapLibreViewProps) => {
 					ref={mapRef}
 					initialViewState={initialViewState}
 					mapStyle={getBaseMapUrl(baseMap)}
-					style={{ width: '100%', height: '100%', borderRadius: 24 }}
+					style={{ width: '100%', height: '100%', borderRadius: inModal ? 24 : 16 }}
 					attributionControl={false}
 					dragRotate={interactive}
 					pitchWithRotate={false}

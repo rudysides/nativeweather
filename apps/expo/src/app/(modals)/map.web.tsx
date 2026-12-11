@@ -18,7 +18,7 @@ export default function MapModal() {
 			onBack={onBack}
 			onClose={onClose}
 		>
-			<MapLibreView interactive />
+			<MapLibreView inModal interactive />
 		</ModalScreen>
 	);
 }
