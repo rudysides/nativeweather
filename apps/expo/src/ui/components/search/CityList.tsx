@@ -55,7 +55,7 @@ export const CityList = ({ cities, onSelect, onRemove }: CityListProps) => {
 
 	return (
 		<RoundView>
-			{cities.map((city, index) => (
+			{cities.slice(0, 5).map((city, index) => (
 				<Fragment key={`${city.name}-${city.region}-${city.country}-${index}`}>
 					{index > 0 && <Separator className="mx-4" />}
 					<CityRow city={city} onSelect={onSelect} onRemove={onRemove} />
